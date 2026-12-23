@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
 interface BuildStage {
   index: string;
@@ -67,69 +67,33 @@ const BUILD_STAGES: BuildStage[] = [
 ];
 
 export default function HouseBuildSequence() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [progress, setProgress] = useState(0);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [prevIdx, setPrevIdx] = useState(0);
 
-  useEffect(() => {
-    let rafId = 0;
-
-    const updateProgress = () => {
-      const el = containerRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const totalScrollable = rect.height - window.innerHeight;
-      if (totalScrollable <= 0) return;
-      const current = Math.min(Math.max(-rect.top / totalScrollable, 0), 1);
-      setProgress(current);
-    };
-
-    const onScroll = () => {
-      cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(updateProgress);
-    };
-
-    updateProgress();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
-
-  const totalStages = BUILD_STAGES.length;
-  const scaled = progress * (totalStages - 1);
-  const activeIdx = Math.min(
-    totalStages - 1,
-    Math.max(0, Math.round(scaled))
-  );
   const activeStage = BUILD_STAGES[activeIdx];
-  const completionPct = Math.round(progress * 100);
+  const completionPct = Math.round(
+    ((activeIdx + 1) / BUILD_STAGES.length) * 100
+  );
 
-  const jumpToStage = (idx: number) => {
-    const el = containerRef.current;
-    if (!el) return;
-    const totalScrollable = el.offsetHeight - window.innerHeight;
-    const targetTop =
-      el.offsetTop + (idx / (totalStages - 1)) * totalScrollable;
-    window.scrollTo({ top: targetTop, behavior: "smooth" });
+  const selectStage = (idx: number) => {
+    if (idx === activeIdx) return;
+    setPrevIdx(activeIdx);
+    setActiveIdx(idx);
   };
 
   return (
     <section
       id="process"
-      ref={containerRef}
-      className="relative h-[360vh] bg-[#F6F5F1] text-[#0A0A0A] border-t border-black/8"
-      aria-label="Scroll-driven house construction sequence"
+      className="py-20 md:py-28 px-5 md:px-10 bg-[#F6F5F1] text-[#0A0A0A] border-t border-black/8"
+      aria-label="Interactive house construction sequence"
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between px-5 md:px-10 pt-24 pb-8">
+      <div className="mx-auto max-w-[1400px]">
         {/* Top Header Row */}
-        <div className="mx-auto w-full max-w-[1400px] flex flex-wrap items-end justify-between gap-4">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
           <div>
             <div className="flex items-center gap-2.5 mb-2">
               <span className="h-[2px] w-6 bg-[#FF4D00]" />
-              <span className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#66645E]">
+              <span className="font-body text-xs font-semibold uppercase tracking-[0.16em] text-[#66645E]">
                 Construction Process
               </span>
             </div>
@@ -139,21 +103,39 @@ export default function HouseBuildSequence() {
           </div>
 
           <div className="flex items-baseline gap-2">
-            <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#66645E]">
+            <span className="font-body text-xs font-semibold uppercase tracking-[0.14em] text-[#66645E]">
               Phase
             </span>
             <span className="font-display text-2xl md:text-3xl font-semibold text-[#FF4D00]">
               {activeStage.index}
             </span>
-            <span className="font-mono-tech text-xs text-[#66645E]">
+            <span className="font-body text-xs font-semibold text-[#66645E]">
               / 05
             </span>
           </div>
         </div>
 
-        {/* Main 2-Column Sticky Showcase */}
-        <div className="mx-auto w-full max-w-[1400px] flex-1 my-5 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center min-h-0">
-          {/* Left Minimalist Step List (No heavy boxes, pure Swiss hairlines) */}
+        {/* Mobile Phase Selector Pills */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-4 lg:hidden">
+          {BUILD_STAGES.map((stage, idx) => (
+            <button
+              key={stage.index}
+              type="button"
+              onClick={() => selectStage(idx)}
+              className={`shrink-0 rounded-full px-3.5 py-1.5 font-body text-xs font-medium border transition-colors ${
+                idx === activeIdx
+                  ? "border-[#FF4D00] bg-[#FF4D00] text-white"
+                  : "border-black/15 bg-white text-[#66645E]"
+              }`}
+            >
+              {`${stage.index} · ${stage.label}`}
+            </button>
+          ))}
+        </div>
+
+        {/* Main 2-Column Interactive Selector Showcase */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left Minimalist Phase Selector List */}
           <div className="hidden lg:flex lg:col-span-4 flex-col divide-y divide-black/10 border-y border-black/10">
             {BUILD_STAGES.map((stage, idx) => {
               const isActive = idx === activeIdx;
@@ -161,23 +143,20 @@ export default function HouseBuildSequence() {
                 <button
                   key={stage.index}
                   type="button"
-                  onClick={() => jumpToStage(idx)}
-                  className={`relative text-left py-4 pl-4 pr-2 transition-all duration-300 ${
+                  onClick={() => selectStage(idx)}
+                  className={`relative text-left py-4 pl-4 pr-2 transition-all duration-300 cursor-pointer ${
                     isActive
                       ? "opacity-100"
-                      : "opacity-40 hover:opacity-75"
+                      : "opacity-45 hover:opacity-80"
                   }`}
                 >
-                  {/* Orange active vertical bar */}
                   <span
                     className={`absolute left-0 top-3 bottom-3 w-[3px] rounded-full transition-all duration-300 ${
                       isActive ? "bg-[#FF4D00]" : "bg-transparent"
                     }`}
                   />
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono-tech text-[11px] tracking-[0.16em] text-[#FF4D00]">
-                      {stage.index} · {stage.label}
-                    </span>
+                  <div className="font-body text-xs font-semibold text-[#FF4D00]">
+                    {stage.index} · {stage.label}
                   </div>
                   <div className="mt-1 font-display text-lg font-semibold tracking-[-0.02em] text-[#0A0A0A]">
                     {stage.title}
@@ -192,37 +171,21 @@ export default function HouseBuildSequence() {
             })}
           </div>
 
-          {/* Right Stacked Image Frame (Smooth MotiveOne-style cross-phase) */}
-          <div className="lg:col-span-8 relative h-full min-h-[340px] max-h-[64vh] w-full rounded-[20px] md:rounded-[26px] overflow-hidden bg-white shadow-[0_24px_70px_rgba(0,0,0,0.08)] border border-black/8">
+          {/* Right Stacked Image Frame (Shutter-Wipe Transition on Selection) */}
+          <div className="lg:col-span-8 relative h-[360px] sm:h-[460px] md:h-[520px] w-full rounded-[20px] md:rounded-[26px] overflow-hidden bg-[#0A0A0A] shadow-[0_24px_70px_rgba(0,0,0,0.08)]">
             {BUILD_STAGES.map((stage, idx) => {
-              const distance = scaled - idx;
-              const isBase = idx === 0;
-              const enterProgress = isBase
-                ? 1
-                : Math.min(1, Math.max(0, scaled - (idx - 1)));
-              const exitFade =
-                distance > 0.4 ? Math.max(0, 1 - (distance - 0.4) * 1.4) : 1;
-              const layerOpacity = isBase
-                ? distance > 0.45
-                  ? Math.max(0.15, 1 - (distance - 0.45))
-                  : 1
-                : enterProgress * exitFade;
-
-              const clipBottom = isBase
-                ? 0
-                : Math.max(0, (1 - enterProgress) * 100);
-              const scale = 1.05 - enterProgress * 0.05;
-
+              const isCurrent = idx === activeIdx;
+              const isPrevious = idx === prevIdx && prevIdx !== activeIdx;
               return (
                 <div
                   key={stage.index}
-                  className="absolute inset-0 will-change-transform"
-                  style={{
-                    opacity: layerOpacity,
-                    clipPath: `inset(0 0 ${clipBottom}% 0)`,
-                    transform: `scale(${scale.toFixed(4)}) translateZ(0)`,
-                    zIndex: idx + 1,
-                  }}
+                  className={`absolute inset-0 ${
+                    isCurrent
+                      ? "z-10 animate-shutter-wipe"
+                      : isPrevious
+                        ? "z-[5] opacity-100"
+                        : "z-0 opacity-0 pointer-events-none"
+                  }`}
                 >
                   <Image
                     src={stage.image}
@@ -230,17 +193,17 @@ export default function HouseBuildSequence() {
                     fill
                     sizes="(max-width: 1024px) 100vw, 66vw"
                     className="object-cover"
-                    priority={idx <= 1}
+                    priority={idx === 0}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                 </div>
               );
             })}
 
             {/* Clean Bottom Overlay Pill */}
-            <div className="absolute inset-x-0 bottom-0 z-20 p-5 sm:p-7 flex flex-wrap items-end justify-between gap-4 pointer-events-none">
+            <div className="absolute inset-x-0 bottom-0 z-20 p-5 sm:p-7 pointer-events-none">
               <div className="rounded-xl bg-white/94 backdrop-blur-md px-4 py-3 shadow-lg max-w-md">
-                <div className="font-mono-tech text-[10px] tracking-[0.18em] text-[#FF4D00]">
+                <div className="font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FF4D00]">
                   {activeStage.spec}
                 </div>
                 <div className="font-display text-base sm:text-lg font-semibold text-[#0A0A0A] mt-0.5">
@@ -255,35 +218,18 @@ export default function HouseBuildSequence() {
         </div>
 
         {/* Bottom Progress Track */}
-        <div className="mx-auto w-full max-w-[1400px] flex flex-col gap-3">
-          <div className="flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#66645E]">
-            <span>Scroll to build</span>
-            <span className="text-[#0A0A0A] font-medium">
+        <div className="mt-8 flex flex-col gap-2.5">
+          <div className="flex items-center justify-between font-body text-xs font-medium text-[#66645E]">
+            <span>Select a construction phase</span>
+            <span className="text-[#0A0A0A] font-semibold">
               {completionPct}% Complete
             </span>
           </div>
           <div className="h-[2px] w-full bg-black/10 rounded-full overflow-hidden">
             <div
-              className="h-full bg-[#FF4D00] transition-[width] duration-75"
-              style={{ width: `${Math.max(4, completionPct)}%` }}
+              className="h-full bg-[#FF4D00] transition-all duration-500"
+              style={{ width: `${completionPct}%` }}
             />
-          </div>
-          {/* Mobile Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:hidden">
-            {BUILD_STAGES.map((stage, idx) => (
-              <button
-                key={stage.index}
-                type="button"
-                onClick={() => jumpToStage(idx)}
-                className={`shrink-0 rounded-full px-3 py-1 font-mono-tech text-[10px] tracking-[0.14em] border transition-colors ${
-                  idx === activeIdx
-                    ? "border-[#FF4D00] bg-[#FF4D00] text-white"
-                    : "border-black/15 bg-white text-[#66645E]"
-                }`}
-              >
-                {`${stage.index} ${stage.label}`}
-              </button>
-            ))}
           </div>
         </div>
       </div>

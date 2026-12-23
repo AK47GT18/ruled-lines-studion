@@ -136,10 +136,10 @@ export default function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className={`lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
+            className={`lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors ${
               transparentOverHero
-                ? "border-white/30 text-white hover:border-[#FF4D00]"
-                : "border-black/15 text-[#0A0A0A] hover:border-[#FF4D00] hover:text-[#FF4D00]"
+                ? "text-white hover:text-[#FF4D00]"
+                : "text-[#0A0A0A] hover:text-[#FF4D00]"
             }`}
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
