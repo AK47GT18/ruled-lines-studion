@@ -84,7 +84,7 @@ export default function HeroShowcase() {
           <div className="max-w-3xl">
             <h1
               key={current.slug}
-              className="font-display font-semibold tracking-[-0.035em] leading-[1.02] text-4xl sm:text-5xl md:text-6xl text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]"
+              className="animate-reveal font-display font-semibold tracking-[-0.035em] leading-[1.02] text-4xl sm:text-5xl md:text-6xl text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]"
             >
               {current.headline}
             </h1>

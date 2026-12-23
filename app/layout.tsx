@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import PageTransition from "@/components/PageTransition";
 import CookieConsent from "@/components/CookieConsent";
+import ScrollMotionObserver from "@/components/ScrollMotionObserver";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         suppressHydrationWarning
         className="min-h-full bg-white text-[#0A0A0A] font-body selection:bg-[#FF4D00] selection:text-white overflow-x-clip"
       >
+        <ScrollMotionObserver />
         <PageTransition>{children}</PageTransition>
         <CookieConsent />
       </body>
