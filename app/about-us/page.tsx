@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Compass, Layers } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import CountUp from "@/components/CountUp";
 
 export const metadata: Metadata = {
   title: "About Us — Ruled Lines Studio",
@@ -269,7 +270,8 @@ export default function AboutUsPage() {
             </div>
 
             <h2 className="font-display text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#0A0A0A] max-w-lg">
-              We craft 64+ bespoke residences with millimeter precision
+              We craft <CountUp end={64} suffix="+" /> bespoke residences with
+              millimeter precision
             </h2>
             <p className="mt-3 text-sm text-[#52504B] max-w-md">
               18 years of architectural practice, 11 design awards, and 16

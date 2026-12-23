@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Minus, Plus } from "lucide-react";
 import WaveText from "@/components/WaveText";
+import CountUp from "@/components/CountUp";
 
 const INTERIOR_SLIDES = [
   {
@@ -25,11 +26,11 @@ const INTERIOR_SLIDES = [
 ];
 
 const METRICS = [
-  { value: "18", label: "Years of Practice" },
-  { value: "64", label: "Built Works" },
-  { value: "11", label: "Design Awards" },
-  { value: "09", label: "Partner Studios" },
-  { value: "27", label: "Active Sites" },
+  { value: 18, padZero: false, label: "Years of Practice" },
+  { value: 64, padZero: false, label: "Built Works" },
+  { value: 11, padZero: false, label: "Design Awards" },
+  { value: 9, padZero: true, label: "Partner Studios" },
+  { value: 27, padZero: false, label: "Active Sites" },
 ];
 
 const DISCIPLINES = [
@@ -318,7 +319,7 @@ export default function ProjectsAndStudio() {
             {METRICS.map((m) => (
               <div key={m.label} className="py-8 px-5">
                 <div className="font-display text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-white">
-                  {m.value}
+                  <CountUp end={m.value} padZero={m.padZero} />
                 </div>
                 <div className="mt-2 font-body text-xs font-semibold uppercase tracking-[0.12em] text-[#0A0A0A]">
                   {m.label}

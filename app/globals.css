@@ -56,50 +56,46 @@
   background-size: 64px 64px;
 }
 
-/* 1. Text Drop with Blur-to-Focus */
-@keyframes text-drop-blur {
+/* 1. Crisp Text Drop (No Blur) */
+@keyframes text-drop-clean {
   0% {
     opacity: 0;
-    filter: blur(8px);
-    transform: translate3d(0, -24px, 0);
+    transform: translate3d(0, -18px, 0);
   }
   100% {
     opacity: 1;
-    filter: blur(0);
     transform: translate3d(0, 0, 0);
   }
 }
 
 .animate-reveal,
 .animate-text-drop {
-  animation: text-drop-blur 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: text-drop-clean 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* 2. Architectural Blur-Curtain Open */
+/* 2. Architectural Center-Out Curtain Open (No Blur) */
 @keyframes curtain-open {
   0% {
-    opacity: 0.15;
+    opacity: 0.25;
     clip-path: inset(0 48% 0 48%);
-    filter: blur(18px);
-    transform: scale(1.05);
+    transform: scale(1.03);
   }
   100% {
     opacity: 1;
     clip-path: inset(0 0% 0 0%);
-    filter: blur(0);
     transform: scale(1);
   }
 }
 
 .animate-curtain-open {
-  animation: curtain-open 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: curtain-open 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* 3. Architectural Clip-Shutter Slide Animation */
 @keyframes shutter-wipe {
   0% {
     clip-path: inset(0 0 100% 0);
-    transform: scale(1.08);
+    transform: scale(1.06);
   }
   100% {
     clip-path: inset(0 0 0% 0);
@@ -108,27 +104,23 @@
 }
 
 .animate-shutter-wipe {
-  animation: shutter-wipe 1.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: shutter-wipe 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* 4. Page Transition: Curtain Open + Blur Focus + Orange Progress Sweep */
+/* 4. Page Transition: Crisp Curtain & Slide (No Blur) */
 @keyframes page-architect-enter {
   0% {
-    opacity: 0.25;
-    filter: blur(10px);
-    clip-path: inset(0 0 8% 0);
-    transform: translate3d(0, 16px, 0);
+    opacity: 0.4;
+    transform: translate3d(0, 14px, 0);
   }
   100% {
     opacity: 1;
-    filter: blur(0);
-    clip-path: inset(0 0 0% 0);
     transform: translate3d(0, 0, 0);
   }
 }
 
 .animate-page-enter {
-  animation: page-architect-enter 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: page-architect-enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes route-curtain-sweep {
@@ -143,7 +135,7 @@
 }
 
 .animate-route-curtain {
-  animation: route-curtain-sweep 0.65s cubic-bezier(0.77, 0, 0.175, 1) both;
+  animation: route-curtain-sweep 0.58s cubic-bezier(0.77, 0, 0.175, 1) both;
 }
 
 /* 5. CTA Text Wave Animation */
@@ -159,7 +151,7 @@
 
 .wave-char {
   display: inline-block;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .group:hover .wave-char,
@@ -195,48 +187,34 @@
   animation: form-shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
 
-/* 7. Scroll-Driven Animations: Fade In/Out Blurs, Curtain Open & Text Drop */
+/* 7. Scroll-Driven Animations (Crisp Curtain & Perspective Unveil — Zero Blur) */
 @supports (animation-timeline: view()) {
-  @keyframes scroll-blur-in-out {
-    0% {
-      opacity: 0.2;
-      filter: blur(8px);
-      transform: translate3d(0, 28px, 0);
+  @keyframes scroll-section-rise {
+    from {
+      opacity: 0.7;
+      transform: translate3d(0, 20px, 0);
     }
-    22% {
+    to {
       opacity: 1;
-      filter: blur(0);
       transform: translate3d(0, 0, 0);
-    }
-    78% {
-      opacity: 1;
-      filter: blur(0);
-      transform: translate3d(0, 0, 0);
-    }
-    100% {
-      opacity: 0.3;
-      filter: blur(6px);
-      transform: translate3d(0, -18px, 0);
     }
   }
 
   .scroll-blur-section {
-    animation: scroll-blur-in-out linear both;
+    animation: scroll-section-rise linear both;
     animation-timeline: view();
-    animation-range: entry 0% exit 100%;
+    animation-range: entry 0% cover 24%;
   }
 
   @keyframes scroll-curtain-reveal {
     from {
-      opacity: 0.15;
-      clip-path: inset(0 22% 0 22%);
-      filter: blur(16px);
-      transform: scale(1.03);
+      opacity: 0.35;
+      clip-path: inset(0 18% 0 18%);
+      transform: scale(1.02);
     }
     to {
       opacity: 1;
       clip-path: inset(0 0% 0 0%);
-      filter: blur(0);
       transform: scale(1);
     }
   }
@@ -244,20 +222,18 @@
   .scroll-curtain {
     animation: scroll-curtain-reveal linear both;
     animation-timeline: view();
-    animation-range: entry 4% cover 36%;
+    animation-range: entry 4% cover 34%;
   }
 
   @keyframes scroll-unveil {
     from {
-      opacity: 0.15;
-      clip-path: inset(0 0 14% 0);
-      filter: blur(8px);
-      transform: perspective(900px) rotateX(4deg) translate3d(0, 32px, 0);
+      opacity: 0.25;
+      clip-path: inset(0 0 12% 0);
+      transform: perspective(900px) rotateX(3deg) translate3d(0, 24px, 0);
     }
     to {
       opacity: 1;
       clip-path: inset(0 0 0% 0);
-      filter: blur(0);
       transform: perspective(900px) rotateX(0deg) translate3d(0, 0, 0);
     }
   }
@@ -302,7 +278,6 @@
   .scroll-reveal-card {
     animation: none !important;
     opacity: 1 !important;
-    filter: none !important;
     transform: none !important;
     clip-path: none !important;
   }

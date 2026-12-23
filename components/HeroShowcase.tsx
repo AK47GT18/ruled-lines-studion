@@ -66,6 +66,8 @@ export default function HeroShowcase() {
               alt={slide.alt}
               fill
               priority={idx === 0}
+              loading="eager"
+              quality={78}
               sizes="100vw"
               className="object-cover object-center"
             />
@@ -73,16 +75,16 @@ export default function HeroShowcase() {
         );
       })}
 
-      {/* Top & Bottom Scrim for Transparent Nav & Text Contrast */}
-      <div className="absolute inset-0 z-10 bg-gradient-to-b from-black/50 via-black/10 to-black/70 pointer-events-none" />
+      {/* Top & Bottom Scrim for Transparent Nav & Mobile Text Contrast */}
+      <div className="absolute inset-0 z-10 bg-gradient-to-b from-black/55 via-black/15 to-black/80 pointer-events-none" />
 
-      {/* Foreground Headline */}
-      <div className="absolute inset-x-0 bottom-24 sm:bottom-20 px-5 md:px-10 z-20">
+      {/* Foreground Headline — Always Visible Above Mobile Notch */}
+      <div className="absolute inset-x-0 bottom-28 sm:bottom-20 px-5 md:px-10 z-20">
         <div className="mx-auto max-w-[1400px]">
           <div className="max-w-3xl">
             <h1
               key={current.slug}
-              className="animate-reveal font-display font-semibold tracking-[-0.035em] leading-[0.98] text-3xl sm:text-5xl md:text-6xl text-white"
+              className="font-display font-semibold tracking-[-0.035em] leading-[1.02] text-4xl sm:text-5xl md:text-6xl text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]"
             >
               {current.headline}
             </h1>
