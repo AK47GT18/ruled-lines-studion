@@ -16,9 +16,11 @@ export default function Footer() {
                 Start a Commission
               </span>
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.03em] leading-[1.04] text-[#0A0A0A]">
-              Let’s build something{" "}
-              <span className="text-white">enduring together.</span>
+            <h2 className="group font-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.03em] leading-[1.04] text-[#0A0A0A]">
+              <WaveText text="Let’s build something " scrollWave />
+              <span className="text-white">
+                <WaveText text="enduring together." scrollWave />
+              </span>
             </h2>
           </div>
 
