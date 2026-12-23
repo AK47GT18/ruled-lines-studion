@@ -21,11 +21,6 @@ export default function CountUp({
     const el = ref.current;
     if (!el) return;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setValue(end);
-      return;
-    }
-
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting && !started) {
@@ -37,17 +32,23 @@ export default function CountUp({
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [end, started]);
+  }, [started]);
 
   useEffect(() => {
     if (!started) return;
+
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const effectiveDuration = prefersReduced ? 0 : duration;
 
     let rafId = 0;
     const startTime = performance.now();
 
     const tick = (now: number) => {
       const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
+      const progress =
+        effectiveDuration === 0 ? 1 : Math.min(elapsed / effectiveDuration, 1);
       // Ease-out cubic
       const eased = 1 - Math.pow(1 - progress, 3);
       setValue(Math.round(eased * end));
