@@ -1,0 +1,360 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import { CheckCircle2 } from "lucide-react";
+import Footer from "@/components/Footer";
+
+interface FormErrors {
+  name?: string;
+  email?: string;
+  budget?: string;
+  message?: string;
+}
+
+export function ContactSection({ showMap = false }: { showMap?: boolean }) {
+  const [submitted, setSubmitted] = useState(false);
+  const [shakeKey, setShakeKey] = useState(0);
+  const [errors, setErrors] = useState<FormErrors>({});
+
+  const [name, setName] = useState("");
+  const [company, setCompany] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [budget, setBudget] = useState("");
+  const [message, setMessage] = useState("");
+
+  const validate = (): FormErrors => {
+    const nextErrors: FormErrors = {};
+    if (!name.trim() || name.trim().length < 2) {
+      nextErrors.name = "Please enter your full name.";
+    }
+    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      nextErrors.email = "Please enter a valid email address.";
+    }
+    if (!budget) {
+      nextErrors.budget = "Please select an estimated project budget.";
+    }
+    if (!message.trim() || message.trim().length < 10) {
+      nextErrors.message =
+        "Please describe your project (at least 10 characters).";
+    }
+    return nextErrors;
+  };
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    const nextErrors = validate();
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      setShakeKey((k) => k + 1);
+      return;
+    }
+    setErrors({});
+    setSubmitted(true);
+  };
+
+  return (
+    <>
+      <section
+        id="contact"
+        className="py-16 md:py-24 px-5 md:px-10 bg-white text-[#0A0A0A]"
+      >
+        <div className="mx-auto max-w-[1400px]">
+          <div className="max-w-3xl mb-14 md:mb-20">
+            <h1 className="font-display text-4xl sm:text-6xl md:text-[4.25rem] font-semibold tracking-[-0.035em] leading-[1.02] text-[#0A0A0A]">
+              Let’s make it happen.
+              <span className="block text-[#FF4D00]">Contact us.</span>
+            </h1>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+            {/* Left Info (Unboxed on White Canvas) */}
+            <div className="lg:col-span-5 space-y-8 pb-2">
+              <div>
+                <div className="font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FF4D00] mb-1.5">
+                  (EMAIL)
+                </div>
+                <a
+                  href="mailto:studio@ruledlines.mw"
+                  className="font-display text-lg sm:text-xl font-medium text-[#0A0A0A] hover:text-[#FF4D00] transition-colors"
+                >
+                  studio@ruledlines.mw
+                </a>
+              </div>
+
+              <div>
+                <div className="font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FF4D00] mb-1.5">
+                  (ADDRESS)
+                </div>
+                <div className="font-display text-lg sm:text-xl font-medium text-[#0A0A0A] leading-snug">
+                  Ruled Lines Studio
+                  <br />
+                  Area 47, Sector 4
+                  <br />
+                  Lilongwe, Malawi
+                </div>
+              </div>
+            </div>
+
+            {/* Right Form with Inline Validation & Shake Animation */}
+            <div className="lg:col-span-7">
+              {submitted ? (
+                <div className="rounded-2xl border-2 border-[#0A0A0A] bg-white p-8 flex items-start gap-4">
+                  <CheckCircle2 className="h-6 w-6 text-[#FF4D00] shrink-0 mt-0.5" />
+                  <div>
+                    <h2 className="font-display text-xl font-semibold text-[#0A0A0A]">
+                      Message Sent
+                    </h2>
+                    <p className="mt-1 text-sm text-[#0A0A0A]/80">
+                      Thank you, {name}. A principal at Ruled Lines Studio
+                      Lilongwe will review your inquiry and reply within 48
+                      hours.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSubmitted(false);
+                        setName("");
+                        setCompany("");
+                        setEmail("");
+                        setPhone("");
+                        setBudget("");
+                        setMessage("");
+                        setErrors({});
+                      }}
+                      className="mt-4 font-body text-xs font-semibold uppercase tracking-[0.12em] text-[#FF4D00] underline underline-offset-4"
+                    >
+                      Send another message
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <form
+                  key={shakeKey}
+                  onSubmit={handleSubmit}
+                  noValidate
+                  className={`space-y-7 ${
+                    shakeKey > 0 && Object.keys(errors).length > 0
+                      ? "animate-shake"
+                      : ""
+                  }`}
+                >
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
+                    <div>
+                      <label
+                        htmlFor="contact-name"
+                        className="block font-body text-[11px] font-bold uppercase tracking-[0.12em] text-[#0A0A0A] mb-2"
+                      >
+                        NAME *
+                      </label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        value={name}
+                        onChange={(e) => {
+                          setName(e.target.value);
+                          if (errors.name)
+                            setErrors((prev) => ({ ...prev, name: undefined }));
+                        }}
+                        placeholder="Your Name"
+                        aria-invalid={Boolean(errors.name)}
+                        className={`w-full border-b-2 bg-transparent py-2.5 text-sm font-medium text-[#0A0A0A] placeholder:text-[#0A0A0A]/45 focus:outline-none transition-colors ${
+                          errors.name
+                            ? "border-[#FF4D00]"
+                            : "border-[#0A0A0A] focus:border-[#FF4D00]"
+                        }`}
+                      />
+                      {errors.name && (
+                        <p className="mt-1.5 text-xs font-medium text-[#FF4D00]">
+                          {errors.name}
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-company"
+                        className="block font-body text-[11px] font-bold uppercase tracking-[0.12em] text-[#0A0A0A] mb-2"
+                      >
+                        COMPANY
+                      </label>
+                      <input
+                        id="contact-company"
+                        type="text"
+                        value={company}
+                        onChange={(e) => setCompany(e.target.value)}
+                        placeholder="Company name"
+                        className="w-full border-b-2 border-[#0A0A0A] bg-transparent py-2.5 text-sm font-medium text-[#0A0A0A] placeholder:text-[#0A0A0A]/45 focus:border-[#FF4D00] focus:outline-none transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
+                    <div>
+                      <label
+                        htmlFor="contact-email"
+                        className="block font-body text-[11px] font-bold uppercase tracking-[0.12em] text-[#0A0A0A] mb-2"
+                      >
+                        EMAIL *
+                      </label>
+                      <input
+                        id="contact-email"
+                        type="email"
+                        value={email}
+                        onChange={(e) => {
+                          setEmail(e.target.value);
+                          if (errors.email)
+                            setErrors((prev) => ({
+                              ...prev,
+                              email: undefined,
+                            }));
+                        }}
+                        placeholder="Your email"
+                        aria-invalid={Boolean(errors.email)}
+                        className={`w-full border-b-2 bg-transparent py-2.5 text-sm font-medium text-[#0A0A0A] placeholder:text-[#0A0A0A]/45 focus:outline-none transition-colors ${
+                          errors.email
+                            ? "border-[#FF4D00]"
+                            : "border-[#0A0A0A] focus:border-[#FF4D00]"
+                        }`}
+                      />
+                      {errors.email && (
+                        <p className="mt-1.5 text-xs font-medium text-[#FF4D00]">
+                          {errors.email}
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-phone"
+                        className="block font-body text-[11px] font-bold uppercase tracking-[0.12em] text-[#0A0A0A] mb-2"
+                      >
+                        PHONE NUMBER
+                      </label>
+                      <input
+                        id="contact-phone"
+                        type="tel"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder="+265 999 000 000"
+                        className="w-full border-b-2 border-[#0A0A0A] bg-transparent py-2.5 text-sm font-medium text-[#0A0A0A] placeholder:text-[#0A0A0A]/45 focus:border-[#FF4D00] focus:outline-none transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-budget"
+                      className="block font-body text-[11px] font-bold uppercase tracking-[0.12em] text-[#0A0A0A] mb-2"
+                    >
+                      WHAT’S YOUR PROJECT BUDGET? *
+                    </label>
+                    <select
+                      id="contact-budget"
+                      value={budget}
+                      onChange={(e) => {
+                        setBudget(e.target.value);
+                        if (errors.budget)
+                          setErrors((prev) => ({
+                            ...prev,
+                            budget: undefined,
+                          }));
+                      }}
+                      aria-invalid={Boolean(errors.budget)}
+                      className={`w-full border-b-2 bg-transparent py-2.5 text-sm font-medium text-[#0A0A0A] focus:outline-none transition-colors ${
+                        errors.budget
+                          ? "border-[#FF4D00]"
+                          : "border-[#0A0A0A] focus:border-[#FF4D00]"
+                      }`}
+                    >
+                      <option value="">Select one...</option>
+                      <option value="MWK 250M – MWK 500M">
+                        MWK 250M – MWK 500M
+                      </option>
+                      <option value="MWK 500M – MWK 1B">
+                        MWK 500M – MWK 1B
+                      </option>
+                      <option value="MWK 1B+">MWK 1B+</option>
+                    </select>
+                    {errors.budget && (
+                      <p className="mt-1.5 text-xs font-medium text-[#FF4D00]">
+                        {errors.budget}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-message"
+                      className="block font-body text-[11px] font-bold uppercase tracking-[0.12em] text-[#0A0A0A] mb-2"
+                    >
+                      DESCRIBE YOUR PROJECT AND GOALS *
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      rows={3}
+                      value={message}
+                      onChange={(e) => {
+                        setMessage(e.target.value);
+                        if (errors.message)
+                          setErrors((prev) => ({
+                            ...prev,
+                            message: undefined,
+                          }));
+                      }}
+                      placeholder="Location in Malawi, approximate area (m²), and goals"
+                      aria-invalid={Boolean(errors.message)}
+                      className={`w-full border-b-2 bg-transparent py-2.5 text-sm font-medium text-[#0A0A0A] placeholder:text-[#0A0A0A]/45 focus:outline-none transition-colors resize-none ${
+                        errors.message
+                          ? "border-[#FF4D00]"
+                          : "border-[#0A0A0A] focus:border-[#FF4D00]"
+                      }`}
+                    />
+                    {errors.message && (
+                      <p className="mt-1.5 text-xs font-medium text-[#FF4D00]">
+                        {errors.message}
+                      </p>
+                    )}
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full rounded-full bg-[#FF4D00] py-3.5 font-body text-xs font-semibold uppercase tracking-[0.12em] text-white hover:bg-[#0A0A0A] transition-colors active:scale-[0.99]"
+                  >
+                    Send message
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Compact Full-Section Google Map Centered on Lilongwe, Malawi */}
+      {showMap && (
+        <section
+          aria-label="Studio Google Map"
+          className="w-full h-[300px] md:h-[340px] bg-white border-t border-black/10"
+        >
+          <iframe
+            title="Ruled Lines Studio — Area 47, Lilongwe, Malawi"
+            src="https://maps.google.com/maps?q=Area+47,+Lilongwe,+Malawi&t=&z=14&ie=UTF8&iwloc=&output=embed"
+            className="w-full h-full border-0 block"
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </section>
+      )}
+    </>
+  );
+}
+
+export default function ContactAndFooter() {
+  return (
+    <>
+      <ContactSection />
+      <Footer />
+    </>
+  );
+}
