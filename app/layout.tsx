@@ -3,6 +3,7 @@ import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import PageTransition from "@/components/PageTransition";
 import CookieConsent from "@/components/CookieConsent";
 import ScrollMotionObserver from "@/components/ScrollMotionObserver";
+import ScrollToTop from "@/components/ScrollToTop";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       >
         <ScrollMotionObserver />
         <PageTransition>{children}</PageTransition>
+        <ScrollToTop />
         <CookieConsent />
       </body>
     </html>
