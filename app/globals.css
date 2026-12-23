@@ -187,26 +187,22 @@
   animation: form-shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
 
-/* 7. Cross-Browser Scroll Animations (Works on Mobile Safari, Android & Desktop) */
+/* 7. Non-Blocking Cross-Browser Scroll Animations (Never hides sections at opacity: 0) */
 @keyframes scroll-section-rise {
   from {
-    opacity: 0;
-    transform: translate3d(0, 26px, 0);
+    transform: translate3d(0, 16px, 0);
   }
   to {
-    opacity: 1;
     transform: translate3d(0, 0, 0);
   }
 }
 
 @keyframes scroll-curtain-reveal {
   from {
-    opacity: 0.25;
-    clip-path: inset(0 22% 0 22%);
-    transform: scale(1.03);
+    clip-path: inset(0 12% 0 12%);
+    transform: scale(1.015);
   }
   to {
-    opacity: 1;
     clip-path: inset(0 0% 0 0%);
     transform: scale(1);
   }
@@ -214,13 +210,9 @@
 
 @keyframes scroll-unveil {
   from {
-    opacity: 0;
-    clip-path: inset(0 0 14% 0);
-    transform: perspective(900px) rotateX(4deg) translate3d(0, 26px, 0);
+    transform: perspective(900px) rotateX(2.5deg) translate3d(0, 16px, 0);
   }
   to {
-    opacity: 1;
-    clip-path: inset(0 0 0% 0);
     transform: perspective(900px) rotateX(0deg) translate3d(0, 0, 0);
   }
 }
@@ -228,19 +220,19 @@
 .scroll-blur-section,
 .scroll-curtain,
 .scroll-reveal-card {
-  opacity: 0;
+  opacity: 1;
 }
 
 .scroll-blur-section.in-view {
-  animation: scroll-section-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: scroll-section-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .scroll-curtain.in-view {
-  animation: scroll-curtain-reveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: scroll-curtain-reveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .scroll-reveal-card.in-view {
-  animation: scroll-unveil 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: scroll-unveil 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* Clean scrollbar */

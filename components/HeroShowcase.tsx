@@ -45,20 +45,17 @@ export default function HeroShowcase() {
 
   return (
     <section className="relative h-screen min-h-[640px] w-full overflow-hidden bg-[#0A0A0A]">
-      {/* Architectural Clip-Shutter Slider (prevSlide stays mounted underneath so zero blink) */}
+      {/* Architectural Clip-Shutter Slider (Only mounts active + previous slide for fast initial load) */}
       {HERO_SLIDES.map((slide, idx) => {
         const isCurrent = idx === activeSlide;
         const isPrevious = idx === prevSlide && prevSlide !== activeSlide;
+        if (!isCurrent && !isPrevious) return null;
 
         return (
           <div
             key={slide.slug}
             className={`absolute inset-0 ${
-              isCurrent
-                ? "z-10 animate-shutter-wipe"
-                : isPrevious
-                  ? "z-[5] opacity-100"
-                  : "z-0 opacity-0 pointer-events-none"
+              isCurrent ? "z-10 animate-shutter-wipe" : "z-[5] opacity-100"
             }`}
           >
             <Image
@@ -66,8 +63,7 @@ export default function HeroShowcase() {
               alt={slide.alt}
               fill
               priority={idx === 0}
-              loading="eager"
-              quality={78}
+              quality={75}
               sizes="100vw"
               className="object-cover object-center"
             />

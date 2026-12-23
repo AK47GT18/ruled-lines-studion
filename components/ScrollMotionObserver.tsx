@@ -23,7 +23,7 @@ export default function ScrollMotionObserver() {
           }
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.02, rootMargin: "120px 0px 80px 0px" }
     );
 
     for (const el of elements) {

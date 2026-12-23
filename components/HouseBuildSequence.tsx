@@ -191,9 +191,10 @@ export default function HouseBuildSequence() {
                     src={stage.image}
                     alt={stage.alt}
                     fill
+                    quality={75}
                     sizes="(max-width: 1024px) 100vw, 66vw"
                     className="object-cover"
-                    priority={idx === 0}
+                    loading={idx === 0 ? "eager" : "lazy"}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                 </div>
