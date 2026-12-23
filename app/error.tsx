@@ -3,11 +3,19 @@
 import Link from "next/link";
 
 export default function ErrorPage({
+  retry,
   reset,
 }: {
   error: Error & { digest?: string };
-  reset: () => void;
+  retry?: () => void;
+  reset?: () => void;
 }) {
+  const handleRetry = () => {
+    if (retry) retry();
+    else if (reset) reset();
+    else window.location.reload();
+  };
+
   return (
     <main className="min-h-screen w-full bg-[#0A0A0A] text-white flex flex-col items-center justify-center px-6 py-12 overflow-hidden relative">
       {/* Massive 500 Number */}
@@ -79,7 +87,7 @@ export default function ErrorPage({
         Structural computation interrupted.{" "}
         <button
           type="button"
-          onClick={reset}
+          onClick={handleRetry}
           className="text-[#FF4D00] underline underline-offset-4 hover:text-white transition-colors cursor-pointer"
         >
           Reload blueprint
