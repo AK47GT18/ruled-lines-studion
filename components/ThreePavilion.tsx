@@ -4,26 +4,25 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { Box, Eye, Layers, Play, RotateCw } from "lucide-react";
+import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { Pause, Play, RotateCcw } from "lucide-react";
 
-type ViewMode = "wireframe" | "structural" | "massing";
+const MODEL_PATH = "/images/mid-century-modern-house.glb";
+const FULL_ROTATION_SECONDS = 36;
 
 export default function ThreePavilion() {
+  const sectionRef = useRef<HTMLElement>(null);
   const mountRef = useRef<HTMLDivElement>(null);
-  const [mode, setMode] = useState<ViewMode>("structural");
+
   const [autoRotate, setAutoRotate] = useState(true);
-  const [cinematicActive, setCinematicActive] = useState(false);
-  const [modelSource, setModelSource] = useState<"glb" | "procedural">(
-    "procedural"
-  );
+  const [loadProgress, setLoadProgress] = useState<number>(0);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
-  const modeRef = useRef<ViewMode>(mode);
   const autoRotateRef = useRef<boolean>(autoRotate);
-  const cinematicTriggerRef = useRef<(() => void) | null>(null);
-
-  useEffect(() => {
-    modeRef.current = mode;
-  }, [mode]);
+  const isVisibleRef = useRef<boolean>(true);
+  const resetViewRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     autoRotateRef.current = autoRotate;
@@ -31,242 +30,268 @@ export default function ThreePavilion() {
 
   useEffect(() => {
     const container = mountRef.current;
-    if (!container) return;
+    const section = sectionRef.current;
+    if (!container || !section) return;
 
+    const isMobile = window.innerWidth < 768;
     const width = container.clientWidth || 800;
-    const height = container.clientHeight || 500;
+    const height = container.clientHeight || (isMobile ? 380 : 540);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 200);
-    camera.position.set(12.5, 6.8, 13.5);
+    scene.background = new THREE.Color(0xeceae4);
+
+    const camera = new THREE.PerspectiveCamera(
+      isMobile ? 42 : 34,
+      width / height,
+      0.1,
+      500
+    );
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
-      alpha: true,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(
+      Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2)
+    );
     renderer.setSize(width, height);
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 0.84;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
     container.appendChild(renderer.domElement);
+
+    // Subtle neutral PBR environment for realistic architectural reflections without over-brightening
+    const pmremGenerator = new THREE.PMREMGenerator(renderer);
+    pmremGenerator.compileEquirectangularShader();
+    const roomEnv = new RoomEnvironment();
+    const envTarget = pmremGenerator.fromScene(roomEnv, 0.06);
+    scene.environment = envTarget.texture;
+    roomEnv.dispose();
+
+    // Balanced, low-glare architectural studio lighting
+    const hemiLight = new THREE.HemisphereLight(0xfaf6f0, 0xc8c3b8, 0.36);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfff1de, 1.3);
+    keyLight.position.set(16, 22, 14);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(isMobile ? 1024 : 2048, isMobile ? 1024 : 2048);
+    keyLight.shadow.camera.near = 1;
+    keyLight.shadow.camera.far = 80;
+    const d = 14;
+    keyLight.shadow.camera.left = -d;
+    keyLight.shadow.camera.right = d;
+    keyLight.shadow.camera.top = d;
+    keyLight.shadow.camera.bottom = -d;
+    keyLight.shadow.bias = -0.0004;
+    keyLight.shadow.normalBias = 0.02;
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0xdce5f0, 0.32);
+    fillLight.position.set(-14, 9, -12);
+    scene.add(fillLight);
+
+    // Subtle warm interior-bounce accent light
+    const warmBounce = new THREE.PointLight(0xff8c42, 0.55, 18, 2);
+    warmBounce.position.set(2.5, 2.2, 2.5);
+    scene.add(warmBounce);
+
+    // Architectural matte plinth + ground shadow receiver
+    const plinthGeo = new THREE.CylinderGeometry(7.2, 7.4, 0.14, 64);
+    const plinthMat = new THREE.MeshStandardMaterial({
+      color: 0xe3e0d8,
+      roughness: 0.94,
+      metalness: 0.02,
+    });
+    const plinthMesh = new THREE.Mesh(plinthGeo, plinthMat);
+    plinthMesh.position.y = -0.08;
+    plinthMesh.receiveShadow = true;
+    scene.add(plinthMesh);
+
+    const shadowPlaneGeo = new THREE.PlaneGeometry(80, 80);
+    const shadowPlaneMat = new THREE.ShadowMaterial({
+      color: 0x0a0a0a,
+      opacity: 0.18,
+    });
+    const shadowPlane = new THREE.Mesh(shadowPlaneGeo, shadowPlaneMat);
+    shadowPlane.rotation.x = -Math.PI / 2;
+    shadowPlane.position.y = -0.005;
+    shadowPlane.receiveShadow = true;
+    scene.add(shadowPlane);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
-    controls.dampingFactor = 0.06;
-    controls.maxPolarAngle = Math.PI / 2 - 0.04;
-    controls.minDistance = 5;
-    controls.maxDistance = 30;
-    controls.target.set(0, 1.2, 0);
-    controls.update();
+    controls.dampingFactor = 0.05;
+    controls.enablePan = false;
+    controls.enableZoom = true;
+    controls.minPolarAngle = 0.25;
+    controls.maxPolarAngle = Math.PI / 2 - 0.05;
 
-    const pavilion = new THREE.Group();
-    scene.add(pavilion);
+    const modelPivot = new THREE.Group();
+    scene.add(modelPivot);
 
-    // Architectural Daylight + Warm Interior Bounce
-    const ambientLight = new THREE.AmbientLight(0xffffff, 1.1);
-    scene.add(ambientLight);
+    let defaultCamPos = new THREE.Vector3(14, 7, 14);
+    let defaultTarget = new THREE.Vector3(0, 1.2, 0);
 
-    const keyLight = new THREE.DirectionalLight(0xfff5eb, 1.8);
-    keyLight.position.set(12, 18, 10);
-    keyLight.castShadow = true;
-    keyLight.shadow.mapSize.width = 1024;
-    keyLight.shadow.mapSize.height = 1024;
-    scene.add(keyLight);
+    const frameModel = (root: THREE.Object3D) => {
+      const box = new THREE.Box3().setFromObject(root);
+      const size = box.getSize(new THREE.Vector3());
+      const center = box.getCenter(new THREE.Vector3());
+      const maxDim = Math.max(size.x, size.y, size.z) || 1;
 
-    const rimLight = new THREE.DirectionalLight(0xff4d00, 0.55);
-    rimLight.position.set(-10, 6, -8);
-    scene.add(rimLight);
+      const targetScale = (window.innerWidth < 768 ? 8.2 : 10.2) / maxDim;
+      root.scale.setScalar(targetScale);
 
-    const gridHelper = new THREE.GridHelper(20, 20, 0xff4d00, 0xd8d5ce);
-    gridHelper.position.y = -0.02;
-    scene.add(gridHelper);
+      // Recompute bounds after scaling so base sits cleanly at y = 0 and centered on X/Z
+      const scaledBox = new THREE.Box3().setFromObject(root);
+      const scaledCenter = scaledBox.getCenter(new THREE.Vector3());
+      root.position.set(
+        -scaledCenter.x,
+        -scaledBox.min.y,
+        -scaledCenter.z
+      );
 
-    const solidMat = new THREE.MeshStandardMaterial({
-      color: 0xfaf9f6,
-      roughness: 0.45,
-      metalness: 0.08,
-      transparent: true,
-      opacity: 0.92,
-    });
+      const finalBox = new THREE.Box3().setFromObject(root);
+      const sphere = finalBox.getBoundingSphere(new THREE.Sphere());
+      const fovRad = THREE.MathUtils.degToRad(camera.fov);
+      const fitDist =
+        (sphere.radius / Math.sin(fovRad / 2)) *
+        (window.innerWidth < 768 ? 1.22 : 1.15);
 
-    const darkMat = new THREE.MeshStandardMaterial({
-      color: 0x161618,
-      roughness: 0.5,
-      metalness: 0.25,
-      transparent: true,
-      opacity: 0.92,
-    });
+      defaultTarget = new THREE.Vector3(0, sphere.center.y, 0);
+      defaultCamPos = new THREE.Vector3(
+        fitDist * 0.72,
+        sphere.center.y + fitDist * 0.34,
+        fitDist * 0.72
+      );
 
-    const glassMat = new THREE.MeshStandardMaterial({
-      color: 0xff4d00,
-      roughness: 0.15,
-      metalness: 0.1,
-      transparent: true,
-      opacity: 0.18,
-    });
-
-    const edgeOrangeMat = new THREE.LineBasicMaterial({
-      color: 0xff4d00,
-      transparent: true,
-      opacity: 0.9,
-    });
-
-    const edgeInkMat = new THREE.LineBasicMaterial({
-      color: 0x0a0a0a,
-      transparent: true,
-      opacity: 0.65,
-    });
-
-    const addVolume = (
-      w: number,
-      h: number,
-      d: number,
-      x: number,
-      y: number,
-      z: number,
-      mat: THREE.Material,
-      edgeMat: THREE.LineBasicMaterial
-    ) => {
-      const geom = new THREE.BoxGeometry(w, h, d);
-      const mesh = new THREE.Mesh(geom, mat);
-      mesh.position.set(x, y, z);
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
-      pavilion.add(mesh);
-
-      const edges = new THREE.EdgesGeometry(geom);
-      const line = new THREE.LineSegments(edges, edgeMat);
-      line.position.set(x, y, z);
-      pavilion.add(line);
-      return mesh;
+      camera.position.copy(defaultCamPos);
+      controls.target.copy(defaultTarget);
+      controls.minDistance = sphere.radius * 1.15;
+      controls.maxDistance = sphere.radius * 3.2;
+      controls.update();
     };
 
-    const buildProceduralFallback = () => {
-      addVolume(9.4, 0.24, 6.2, 0, 0.12, 0, darkMat, edgeInkMat);
-      addVolume(5.4, 2.2, 4.2, -1.2, 1.34, -0.4, solidMat, edgeInkMat);
-      addVolume(2.6, 2.2, 3.8, 2.6, 1.34, 0.5, darkMat, edgeOrangeMat);
-      addVolume(3.2, 2.1, 3.4, 0.2, 1.29, 0.4, glassMat, edgeOrangeMat);
-      addVolume(8.2, 0.22, 4.8, 0.8, 2.75, 0.2, darkMat, edgeOrangeMat);
-      addVolume(5.6, 1.8, 3.8, 1.4, 3.76, -0.2, solidMat, edgeInkMat);
-      addVolume(3.6, 1.7, 3.2, 2.2, 3.71, 0.1, glassMat, edgeOrangeMat);
-      addVolume(6.4, 0.2, 4.4, 1.6, 4.76, -0.1, darkMat, edgeOrangeMat);
-      addVolume(2.4, 0.08, 1.8, -2.5, 0.26, 2.1, glassMat, edgeOrangeMat);
+    resetViewRef.current = () => {
+      camera.position.copy(defaultCamPos);
+      controls.target.copy(defaultTarget);
+      modelPivot.rotation.y = 0;
+      controls.update();
     };
 
-    // Attempt to load external GLB architectural model (/models/modern-house.glb);
-    // gracefully fall back to procedural pavilion when not present.
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath(
+      "https://www.gstatic.com/draco/versioned/decoders/1.5.7/"
+    );
+
     const loader = new GLTFLoader();
+    loader.setDRACOLoader(dracoLoader);
+
     let isDisposed = false;
+    let loadedRoot: THREE.Object3D | null = null;
 
     loader.load(
-      "/models/modern-house.glb",
+      MODEL_PATH,
       (gltf) => {
         if (isDisposed) return;
-        const model = gltf.scene;
-        const box = new THREE.Box3().setFromObject(model);
-        const size = box.getSize(new THREE.Vector3());
-        const center = box.getCenter(new THREE.Vector3());
-        const maxDim = Math.max(size.x, size.y, size.z) || 1;
-        const scale = 9.5 / maxDim;
-
-        model.scale.setScalar(scale);
-        model.position.set(
-          -center.x * scale,
-          -box.min.y * scale,
-          -center.z * scale
-        );
-        model.traverse((child) => {
+        loadedRoot = gltf.scene;
+        loadedRoot.traverse((child) => {
           if ((child as THREE.Mesh).isMesh) {
-            child.castShadow = true;
-            child.receiveShadow = true;
+            const mesh = child as THREE.Mesh;
+            mesh.castShadow = true;
+            mesh.receiveShadow = true;
+            if (mesh.material) {
+              const mats = Array.isArray(mesh.material)
+                ? mesh.material
+                : [mesh.material];
+              mats.forEach((mat) => {
+                if ("envMapIntensity" in mat) {
+                  (mat as THREE.MeshStandardMaterial).envMapIntensity = 0.55;
+                }
+              });
+            }
           }
         });
-        pavilion.add(model);
-        setModelSource("glb");
+
+        modelPivot.add(loadedRoot);
+        frameModel(loadedRoot);
+        setLoadProgress(100);
+        setIsLoaded(true);
       },
-      undefined,
+      (xhr) => {
+        if (isDisposed) return;
+        if (xhr.total > 0) {
+          setLoadProgress(Math.min(99, Math.round((xhr.loaded / xhr.total) * 100)));
+        }
+      },
       () => {
         if (isDisposed) return;
-        buildProceduralFallback();
-        setModelSource("procedural");
+        setLoadError("Unable to load 3D architectural model.");
       }
     );
 
-    // Cinematic Approach -> Reveal -> Orbit Camera Path
-    let tourProgress = -1;
-    cinematicTriggerRef.current = () => {
-      tourProgress = 0;
-      setCinematicActive(true);
-    };
+    // Pause rendering when scrolled offscreen
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          isVisibleRef.current = entry.isIntersecting;
+        });
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(section);
 
     const onResize = () => {
       if (!container) return;
+      const mobile = window.innerWidth < 768;
       const w = container.clientWidth || 800;
-      const h = container.clientHeight || 500;
+      const h = container.clientHeight || (mobile ? 380 : 540);
+      camera.fov = mobile ? 42 : 34;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1.5 : 2));
       renderer.setSize(w, h);
     };
     window.addEventListener("resize", onResize);
 
-    let rafId = 0;
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    let lastTime = performance.now();
+    const angularSpeed = (Math.PI * 2) / FULL_ROTATION_SECONDS;
+    let rafId = 0;
+    let isInteracting = false;
+
+    const onStartInteract = () => {
+      isInteracting = true;
+    };
+    const onEndInteract = () => {
+      isInteracting = false;
+    };
+    controls.addEventListener("start", onStartInteract);
+    controls.addEventListener("end", onEndInteract);
+
     const animate = () => {
       rafId = requestAnimationFrame(animate);
+      const now = performance.now();
+      const delta = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
 
-      if (tourProgress >= 0 && tourProgress < 1 && !prefersReduced) {
-        tourProgress += 0.0045;
-        const t = tourProgress;
-        // Phase 1 (Opening -> Approach) then Phase 2 (Reveal Sweep)
-        const angle = t * Math.PI * 1.35 + 0.65;
-        const radius = 17 - t * 6.5;
-        const heightOffset = 7.5 - Math.sin(t * Math.PI) * 3.0;
-        camera.position.set(
-          Math.cos(angle) * radius,
-          heightOffset,
-          Math.sin(angle) * radius
-        );
-        controls.target.set(0, 1.4, 0);
-        if (tourProgress >= 1) {
-          tourProgress = -1;
-          setCinematicActive(false);
-        }
-      } else {
-        controls.autoRotate = autoRotateRef.current && !prefersReduced;
-        controls.autoRotateSpeed = 0.9;
+      if (!isVisibleRef.current) return;
+
+      if (
+        loadedRoot &&
+        autoRotateRef.current &&
+        !isInteracting &&
+        !prefersReduced
+      ) {
+        modelPivot.rotation.y += angularSpeed * delta;
       }
 
       controls.update();
-
-      if (modelSource === "procedural") {
-        const activeMode = modeRef.current;
-        if (activeMode === "wireframe") {
-          solidMat.opacity = 0.06;
-          darkMat.opacity = 0.08;
-          glassMat.opacity = 0.06;
-          edgeOrangeMat.opacity = 1;
-          edgeInkMat.opacity = 0.85;
-        } else if (activeMode === "structural") {
-          solidMat.opacity = 0.68;
-          darkMat.opacity = 0.74;
-          glassMat.opacity = 0.22;
-          edgeOrangeMat.opacity = 0.9;
-          edgeInkMat.opacity = 0.55;
-        } else {
-          solidMat.opacity = 0.98;
-          darkMat.opacity = 0.96;
-          glassMat.opacity = 0.3;
-          edgeOrangeMat.opacity = 0.3;
-          edgeInkMat.opacity = 0.22;
-        }
-      }
-
       renderer.render(scene, camera);
     };
 
@@ -275,106 +300,144 @@ export default function ThreePavilion() {
     return () => {
       isDisposed = true;
       cancelAnimationFrame(rafId);
+      observer.disconnect();
       window.removeEventListener("resize", onResize);
+      controls.removeEventListener("start", onStartInteract);
+      controls.removeEventListener("end", onEndInteract);
       controls.dispose();
+      dracoLoader.dispose();
+
+      // Dispose loaded GLB geometries, materials & textures
+      if (loadedRoot) {
+        loadedRoot.traverse((child) => {
+          if ((child as THREE.Mesh).isMesh) {
+            const mesh = child as THREE.Mesh;
+            mesh.geometry?.dispose();
+            const mats = Array.isArray(mesh.material)
+              ? mesh.material
+              : [mesh.material];
+            mats.forEach((mat) => {
+              if (!mat) return;
+              Object.values(mat).forEach((val) => {
+                if (val && typeof val === "object" && "isTexture" in val) {
+                  (val as THREE.Texture).dispose();
+                }
+              });
+              mat.dispose();
+            });
+          }
+        });
+      }
+
+      plinthGeo.dispose();
+      plinthMat.dispose();
+      shadowPlaneGeo.dispose();
+      shadowPlaneMat.dispose();
+      envTarget.dispose();
+      pmremGenerator.dispose();
       renderer.dispose();
+
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
       }
     };
-  }, [modelSource]);
-
-  const modes: { id: ViewMode; label: string; icon: typeof Box }[] = [
-    { id: "wireframe", label: "Wireframe CAD", icon: Box },
-    { id: "structural", label: "Structural", icon: Layers },
-    { id: "massing", label: "Massing", icon: Eye },
-  ];
+  }, []);
 
   return (
     <section
+      ref={sectionRef}
       id="massing"
-      className="scroll-blur-section py-20 md:py-28 px-5 md:px-10 bg-white text-[#0A0A0A] border-t border-black/8"
+      className="py-20 md:py-28 px-5 md:px-10 bg-white text-[#0A0A0A] border-t border-black/8"
     >
       <div className="mx-auto max-w-[1400px]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-10">
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-7">
             <div className="flex items-center gap-2.5 mb-2">
               <span className="h-[2px] w-6 bg-[#FF4D00]" />
               <span className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#66645E]">
-                Interactive 3D Architecture · GLB / WebGL
+                Interactive 3D Architectural Model
               </span>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-[#0A0A0A]">
-              360° Spatial Massing
+              360° Residence Study
             </h2>
           </div>
 
-          <div className="lg:col-span-6 flex flex-wrap items-center lg:justify-end gap-2">
-            <button
-              type="button"
-              onClick={() => cinematicTriggerRef.current?.()}
-              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono-tech text-[11px] uppercase tracking-[0.12em] border transition-all ${
-                cinematicActive
-                  ? "bg-[#FF4D00] border-[#FF4D00] text-white"
-                  : "bg-[#0A0A0A] border-[#0A0A0A] text-white hover:bg-[#FF4D00] hover:border-[#FF4D00]"
-              }`}
-            >
-              <Play className="h-3.5 w-3.5" />
-              Cinematic Tour
-            </button>
-
-            {modelSource === "procedural" &&
-              modes.map((m) => {
-                const Icon = m.icon;
-                const active = mode === m.id;
-                return (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => setMode(m.id)}
-                    className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono-tech text-[11px] uppercase tracking-[0.12em] border transition-all ${
-                      active
-                        ? "bg-[#0A0A0A] border-[#0A0A0A] text-white"
-                        : "bg-[#F6F5F1] border-black/10 text-[#0A0A0A]/75 hover:border-[#FF4D00] hover:text-[#FF4D00]"
-                    }`}
-                  >
-                    <Icon className="h-3.5 w-3.5" />
-                    {m.label}
-                  </button>
-                );
-              })}
-
+          <div className="lg:col-span-5 flex flex-wrap items-center lg:justify-end gap-2.5">
             <button
               type="button"
               onClick={() => setAutoRotate((r) => !r)}
-              aria-label="Toggle auto rotation"
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 font-mono-tech text-[11px] uppercase tracking-[0.12em] border transition-all ${
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono-tech text-[11px] uppercase tracking-[0.12em] border transition-all ${
                 autoRotate
-                  ? "border-[#FF4D00] text-[#FF4D00] bg-white"
-                  : "border-black/12 text-[#66645E] bg-[#F6F5F1]"
+                  ? "bg-[#0A0A0A] border-[#0A0A0A] text-white hover:bg-[#FF4D00] hover:border-[#FF4D00]"
+                  : "bg-[#F6F5F1] border-black/15 text-[#0A0A0A] hover:border-[#FF4D00] hover:text-[#FF4D00]"
               }`}
             >
-              <RotateCw className="h-3.5 w-3.5" />
-              360° Orbit
+              {autoRotate ? (
+                <>
+                  <Pause className="h-3.5 w-3.5" />
+                  Pause Rotation
+                </>
+              ) : (
+                <>
+                  <Play className="h-3.5 w-3.5" />
+                  Resume Rotation
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => resetViewRef.current?.()}
+              aria-label="Reset camera angle"
+              className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono-tech text-[11px] uppercase tracking-[0.12em] border border-black/12 bg-[#F6F5F1] text-[#0A0A0A]/80 hover:border-[#FF4D00] hover:text-[#FF4D00] transition-all"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              Reset Angle
             </button>
           </div>
         </div>
 
-        {/* Light Architectural 3D Viewport */}
-        <div className="scroll-curtain relative rounded-[20px] md:rounded-[26px] border border-black/10 bg-[#F6F5F1] bg-ruled-grid-light overflow-hidden">
+        {/* Clean Neutral Architectural 3D Viewport */}
+        <div className="relative rounded-[20px] md:rounded-[26px] border border-black/10 bg-[#F6F5F1] overflow-hidden">
           <div
             ref={mountRef}
-            className="h-[420px] sm:h-[520px] w-full cursor-grab active:cursor-grabbing"
+            className="h-[380px] sm:h-[520px] lg:h-[580px] w-full cursor-grab active:cursor-grabbing"
           />
+
+          {/* Polished Loading Overlay */}
+          {!isLoaded && !loadError && (
+            <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#F6F5F1]/90 backdrop-blur-sm px-6">
+              <div className="w-48 h-[3px] rounded-full bg-black/10 overflow-hidden mb-3">
+                <div
+                  className="h-full bg-[#FF4D00] transition-all duration-300"
+                  style={{ width: `${Math.max(12, loadProgress)}%` }}
+                />
+              </div>
+              <span className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#0A0A0A]">
+                Loading 3D Architectural Model · {loadProgress}%
+              </span>
+            </div>
+          )}
+
+          {/* Graceful Error State */}
+          {loadError && (
+            <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#F6F5F1] px-6 text-center">
+              <p className="font-display text-lg font-semibold text-[#0A0A0A]">
+                {loadError}
+              </p>
+              <p className="mt-1 text-xs text-[#66645E]">
+                Please verify {MODEL_PATH} is available.
+              </p>
+            </div>
+          )}
 
           <div className="pointer-events-none absolute top-5 left-5 flex flex-col gap-0.5">
             <span className="font-mono-tech text-[10px] tracking-[0.18em] text-[#FF4D00] font-medium">
-              {modelSource === "glb"
-                ? "GLB MODEL LOADED · /models/modern-house.glb"
-                : "REAL-TIME 3D MASSING · GLB READY"}
+              REAL-TIME 3D GLB ASSET
             </span>
             <span className="font-mono-tech text-xs text-[#66645E]">
-              Drag to orbit 360° · Scroll to zoom · Click Cinematic Tour
+              Drag to orbit 360° · Pinch or scroll to inspect
             </span>
           </div>
         </div>

@@ -58,13 +58,15 @@ export default function Footer() {
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
                   <Link
                     href="/"
-                    className="flex w-fit items-center gap-3 font-display text-2xl font-semibold tracking-[-0.02em] text-white md:text-3xl"
+                    className="inline-flex w-fit items-center"
                   >
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20">
-                      <span className="h-4 w-[2px] bg-[#FF4D00]" />
-                      <span className="ml-1 h-4 w-[2px] bg-white" />
-                    </span>
-                    <span>Ruled Lines Studio</span>
+                    <Image
+                      src="/images/logo.png"
+                      alt="Ruled Lines Studio"
+                      width={190}
+                      height={50}
+                      className="h-10 sm:h-11 w-auto object-contain"
+                    />
                   </Link>
                 </div>
 

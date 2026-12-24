@@ -71,7 +71,7 @@ export default function HeroShowcase() {
 
         return (
           <div
-            key={slide.slug}
+            key={slide.image}
             className={`absolute inset-0 ${
               isCurrent ? "z-10 animate-shutter-wipe" : "z-[5] opacity-100"
             }`}
@@ -97,7 +97,7 @@ export default function HeroShowcase() {
         <div className="mx-auto max-w-[1400px]">
           <div className="max-w-3xl">
             <h1
-              key={current.slug}
+              key={`${current.slug}-${activeSlide}`}
               className="animate-reveal font-display font-semibold tracking-[-0.035em] leading-[1.02] text-4xl sm:text-5xl md:text-6xl text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]"
             >
               {current.headline}

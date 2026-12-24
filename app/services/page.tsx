@@ -56,28 +56,28 @@ const PROBLEMS_SOLVED = [
     num: "01",
     tag: "Complete Envelopes",
     problem:
-      "“My building looks great from the front but feels unfinished everywhere else”",
+      "“My building looks great from the front but feels unfinished everywhere else?”",
     solution:
       "We design complete exterior envelopes — all elevations, not just the face.",
   },
   {
     num: "02",
     tag: "Unified Language",
-    problem: "“My interior and exterior feel like two different buildings”",
+    problem: "“My interior and exterior feel like two different buildings?”",
     solution:
       "We integrate interior architecture and exterior design from day one so the two speak the same language.",
   },
   {
     num: "03",
     tag: "Landscape & Boundary",
-    problem: "“Nobody thought about the landscape until it was too late”",
+    problem: "“Nobody thought about the landscape until it was too late?”",
     solution:
       "Landscape, boundary walls, driveways, and outdoor transitions are part of our design scope from the first sketch.",
   },
   {
     num: "04",
     tag: "Ruled-Line Precision",
-    problem: "“The details on site never matched the vision on paper”",
+    problem: "“The details on site never matched the vision on paper?”",
     solution:
       "We produce precise, fully resolved drawings — ruled lines — so contractors build exactly what was designed.",
   },
@@ -85,7 +85,7 @@ const PROBLEMS_SOLVED = [
     num: "05",
     tag: "Built for Distinction",
     problem:
-      "“I wanted something that stands out but got something that just fits in”",
+      "“I wanted something that stands out but got something that just fits in?”",
     solution:
       "We design for distinction. Every project is built to provoke a reaction, not just pass a glance.",
   },
@@ -121,50 +121,55 @@ export default function ServicesPage() {
         {/* 02 // Interactive Unified Disciplines Split */}
         <ServicesInteractive />
 
-        {/* 03 // What We Do — Open Cardless Architectural Ledger */}
-        <section className="py-20 md:py-28 px-5 md:px-10 bg-white border-t border-black/10">
+        {/* 03 // What We Do — Signal Orange Architectural Ledger */}
+        <section className="py-20 md:py-28 px-5 md:px-10 bg-[#FF4D00] text-[#0A0A0A] border-t border-black/15">
           <div className="mx-auto max-w-[1400px] grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-4 lg:sticky lg:top-28">
               <div className="flex items-center gap-2.5 mb-2">
-                <span className="h-[2px] w-6 bg-[#FF4D00]" />
-                <span className="font-body text-xs font-semibold uppercase tracking-[0.16em] text-[#FF4D00]">
+                <span className="h-[2px] w-6 bg-[#0A0A0A]" />
+                <span className="font-body text-xs font-semibold uppercase tracking-[0.16em] text-white">
                   What We Do
                 </span>
               </div>
               <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#0A0A0A] leading-tight">
-                We solve the problems most design practices leave behind.
+                We solve the problems{" "}
+                <span className="text-white">
+                  most design practices leave behind.
+                </span>
               </h2>
-              <p className="mt-4 text-sm text-[#52504B] leading-relaxed">
+              <p className="mt-4 text-sm text-white/90 leading-relaxed">
                 Every gap between exterior, interior, landscape, and site
-                execution disappears when one studio holds the entire ruled-line
-                drawing set.
+                execution disappears when{" "}
+                <span className="text-[#0A0A0A] font-semibold">
+                  one studio holds the entire ruled-line drawing set.
+                </span>
               </p>
             </div>
 
-            <div className="lg:col-span-8 divide-y divide-black/12 border-y border-black/12">
+            <div className="lg:col-span-8 divide-y divide-black/15 border-y border-black/15">
               {PROBLEMS_SOLVED.map((item) => (
                 <div
                   key={item.num}
-                  className="group relative py-8 pl-6 transition-colors hover:bg-[#FAF9F6]/70"
+                  className="group relative py-8 pl-6 transition-colors hover:bg-black/[0.04]"
                 >
-                  <span className="absolute left-0 top-8 bottom-8 w-[3px] rounded-full bg-transparent group-hover:bg-[#FF4D00] transition-colors" />
+                  <span className="absolute left-0 top-8 bottom-8 w-[3px] rounded-full bg-black/25 group-hover:bg-white transition-colors" />
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <span className="font-mono-tech text-xs font-semibold text-[#FF4D00]">
+                    <span className="font-mono-tech text-xs font-semibold text-white">
                       {item.num}
                     </span>
-                    <span className="font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-[#66645E]">
+                    <span className="font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0A0A0A]">
                       {item.tag}
                     </span>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
-                    <p className="md:col-span-5 font-display text-base font-medium text-[#66645E] italic leading-snug">
+                    <p className="md:col-span-5 font-display text-base font-medium text-[#0A0A0A]/85 italic leading-snug">
                       {item.problem}
                     </p>
                     <div className="md:col-span-1 hidden md:flex justify-center">
-                      <ArrowRight className="h-4 w-4 text-[#FF4D00] transition-transform duration-300 group-hover:translate-x-1" />
+                      <ArrowRight className="h-4 w-4 text-white transition-transform duration-300 group-hover:translate-x-1" />
                     </div>
-                    <p className="md:col-span-6 font-display text-lg font-semibold text-[#0A0A0A] leading-snug">
+                    <p className="md:col-span-6 font-display text-lg font-semibold text-white group-hover:text-[#0A0A0A] transition-colors leading-snug">
                       {item.solution}
                     </p>
                   </div>

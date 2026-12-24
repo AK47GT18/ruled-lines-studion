@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -44,43 +45,19 @@ export default function Navbar() {
       }`}
     >
       <div className="mx-auto max-w-[1400px] px-5 md:px-10 flex items-center justify-between gap-4">
-        {/* Brand Monogram */}
+        {/* Brand Logo */}
         <Link
           href="/"
-          className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D00] rounded-sm shrink-0"
+          className="flex items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D00] rounded-xl transition-all shrink-0"
         >
-          <span
-            className={`flex h-8 w-8 items-center justify-center rounded-[6px] transition-colors ${
-              transparentOverHero
-                ? "bg-white/15 backdrop-blur-md border border-white/25 text-white group-hover:bg-[#FF4D00] group-hover:border-[#FF4D00]"
-                : "bg-[#0A0A0A] text-white group-hover:bg-[#FF4D00]"
-            }`}
-          >
-            <span className="h-4 w-[2px] bg-[#FF4D00] group-hover:bg-white transition-colors" />
-            <span className="ml-1 h-4 w-[2px] bg-white" />
-            <span className="ml-1 h-2 w-[2px] bg-white/70 self-end mb-2" />
-          </span>
-          <div className="flex items-center gap-2.5">
-            <span
-              className={`font-display font-semibold text-[16px] tracking-[-0.02em] transition-colors ${
-                transparentOverHero ? "text-white" : "text-[#0A0A0A]"
-              }`}
-            >
-              Ruled Lines
-            </span>
-            <span
-              className={`hidden sm:inline-block h-3.5 w-[1px] transition-colors ${
-                transparentOverHero ? "bg-white/30" : "bg-black/15"
-              }`}
-            />
-            <span
-              className={`hidden sm:inline-block font-body text-xs font-medium tracking-[0.06em] transition-colors ${
-                transparentOverHero ? "text-white/80" : "text-[#66645E]"
-              }`}
-            >
-              Studio
-            </span>
-          </div>
+          <Image
+            src="/images/logo.png"
+            alt="Ruled Lines Studio"
+            width={170}
+            height={44}
+            priority
+            className="h-9 sm:h-10 w-auto object-contain"
+          />
         </Link>
 
         {/* Centered Pill-Button Selection Navigation */}
@@ -125,7 +102,7 @@ export default function Navbar() {
                 : "bg-[#0A0A0A] text-white hover:bg-[#1C1C1F]"
             }`}
           >
-            <WaveText text="Start a Project" scrollWave />
+            <WaveText text="Start a Project" />
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FF4D00] text-white transition-transform duration-200 group-hover:rotate-45">
               <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.2} />
             </span>
@@ -151,7 +128,7 @@ export default function Navbar() {
       {mobileOpen && (
         <div className="lg:hidden border-t border-black/8 bg-white px-5 py-6 shadow-xl">
           <div className="flex flex-col gap-2.5">
-            {NAV_LINKS.map((item, idx) => {
+            {NAV_LINKS.map((item) => {
               const isActive =
                 item.href === "/"
                   ? pathname === "/"
@@ -168,13 +145,6 @@ export default function Navbar() {
                   }`}
                 >
                   <span>{item.label}</span>
-                  <span
-                    className={`font-body text-xs font-semibold ${
-                      isActive ? "text-white" : "text-[#FF4D00]"
-                    }`}
-                  >
-                    0{idx + 1}
-                  </span>
                 </Link>
               );
             })}

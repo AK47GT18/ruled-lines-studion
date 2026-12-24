@@ -24,6 +24,10 @@ export const metadata: Metadata = {
   title: "Ruled Lines Studio — Architecture & Spatial Engineering, Malawi",
   description:
     "Ruled Lines Studio is a Lilongwe, Malawi architectural practice designing contemporary residences, spatial engineering, and precision-ruled environments.",
+  icons: {
+    icon: "/icon.png",
+    apple: "/icon.png",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

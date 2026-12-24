@@ -283,8 +283,9 @@ export function ContactSection({ showMap = false }: { showMap?: boolean }) {
                     >
                       WHAT’S YOUR PROJECT BUDGET? *
                     </label>
-                    <select
+                    <input
                       id="contact-budget"
+                      type="text"
                       value={budget}
                       onChange={(e) => {
                         setBudget(e.target.value);
@@ -294,22 +295,14 @@ export function ContactSection({ showMap = false }: { showMap?: boolean }) {
                             budget: undefined,
                           }));
                       }}
+                      placeholder="e.g. MWK 350,000,000"
                       aria-invalid={Boolean(errors.budget)}
-                      className={`w-full border-b-2 bg-transparent py-2.5 text-sm font-medium text-[#0A0A0A] focus:outline-none transition-colors ${
+                      className={`w-full border-b-2 bg-transparent py-2.5 text-sm font-medium text-[#0A0A0A] placeholder:text-[#0A0A0A]/45 focus:outline-none transition-colors ${
                         errors.budget
                           ? "border-[#FF4D00]"
                           : "border-[#0A0A0A] focus:border-[#FF4D00]"
                       }`}
-                    >
-                      <option value="">Select one...</option>
-                      <option value="MWK 250M – MWK 500M">
-                        MWK 250M – MWK 500M
-                      </option>
-                      <option value="MWK 500M – MWK 1B">
-                        MWK 500M – MWK 1B
-                      </option>
-                      <option value="MWK 1B+">MWK 1B+</option>
-                    </select>
+                    />
                     {errors.budget && (
                       <p className="mt-1.5 text-xs font-medium text-[#FF4D00]">
                         {errors.budget}

@@ -143,19 +143,21 @@ export default function AboutUsPage() {
           </div>
         </section>
 
-        {/* 03 // 360 Design — Borderless Architectural Staircase Grid */}
-        <section className="py-20 md:py-28 px-5 md:px-10 bg-[#F6F5F1]">
+        {/* 03 // 360 Design — Orange Borderless Architectural Staircase Grid */}
+        <section className="py-20 md:py-28 px-5 md:px-10 bg-[#FF4D00] text-[#0A0A0A]">
           <div className="mx-auto max-w-[1400px]">
             <div className="max-w-2xl mb-14">
               <div className="flex items-center gap-2.5 mb-2">
-                <span className="h-[2px] w-6 bg-[#FF4D00]" />
-                <span className="font-body text-xs font-semibold uppercase tracking-[0.16em] text-[#FF4D00]">
+                <span className="h-[2px] w-6 bg-[#0A0A0A]" />
+                <span className="font-body text-xs font-semibold uppercase tracking-[0.16em] text-white">
                   360 Design · Four Parts. One Design.
                 </span>
               </div>
               <h2 className="mt-2 font-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-[#0A0A0A]">
-                Designed to be seen from every angle. Built to be remembered
-                from all of them.
+                Designed to be seen from every angle.{" "}
+                <span className="text-white">
+                  Built to be remembered from all of them.
+                </span>
               </h2>
             </div>
 
@@ -199,7 +201,7 @@ export default function AboutUsPage() {
                   key={pillar.num}
                   className={`flex flex-col ${pillar.stepClass}`}
                 >
-                  <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-white mb-5">
+                  <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#0A0A0A] mb-5 shadow-[0_14px_34px_rgba(0,0,0,0.18)]">
                     <Image
                       src={pillar.image}
                       alt={pillar.alt}
@@ -209,13 +211,13 @@ export default function AboutUsPage() {
                       className="object-cover"
                     />
                   </div>
-                  <span className="font-mono-tech text-xs font-semibold text-[#FF4D00]">
+                  <span className="font-mono-tech text-xs font-semibold text-white">
                     {pillar.num}
                   </span>
                   <h3 className="mt-1 font-display text-xl font-semibold text-[#0A0A0A]">
                     {pillar.title}
                   </h3>
-                  <p className="mt-2 text-sm text-[#52504B] leading-relaxed">
+                  <p className="mt-2 text-sm text-white/90 leading-relaxed">
                     {pillar.desc}
                   </p>
                 </article>
