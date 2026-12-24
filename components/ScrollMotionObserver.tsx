@@ -9,10 +9,14 @@ export default function ScrollMotionObserver() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
     const elements = Array.from(document.querySelectorAll<HTMLElement>(SELECTOR));
     if (elements.length === 0) return;
+
+    // Respect reduced motion immediately
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      for (const el of elements) el.classList.add("in-view");
+      return;
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -23,12 +27,21 @@ export default function ScrollMotionObserver() {
           }
         }
       },
-      { threshold: 0.02, rootMargin: "120px 0px 80px 0px" }
+      {
+        threshold: 0.05,
+        rootMargin: "0px 0px -8% 0px",
+      }
     );
 
+    // Reveal elements already above the fold immediately without delayed jump
+    const viewportCutoff = window.innerHeight * 0.94;
     for (const el of elements) {
-      el.classList.remove("in-view");
-      observer.observe(el);
+      const rect = el.getBoundingClientRect();
+      if (rect.top < viewportCutoff) {
+        el.classList.add("in-view");
+      } else {
+        observer.observe(el);
+      }
     }
 
     return () => observer.disconnect();
