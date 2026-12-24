@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, MapPin } from "lucide-react";
 import Footer from "@/components/Footer";
 
 interface FormErrors {
@@ -13,6 +13,7 @@ interface FormErrors {
 
 export function ContactSection({ showMap = false }: { showMap?: boolean }) {
   const [submitted, setSubmitted] = useState(false);
+  const [mapLoaded, setMapLoaded] = useState(false);
   const [shakeKey, setShakeKey] = useState(0);
   const [errors, setErrors] = useState<FormErrors>({});
 
@@ -361,16 +362,41 @@ export function ContactSection({ showMap = false }: { showMap?: boolean }) {
       {showMap && (
         <section
           aria-label="Studio Google Map"
-          className="w-full h-[300px] md:h-[340px] bg-white border-t border-black/10"
+          className="relative w-full h-[300px] md:h-[340px] bg-[#F6F5F1] border-t border-black/10 overflow-hidden"
         >
+          {!mapLoaded && (
+            <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#F6F5F1] text-[#0A0A0A]">
+              <div className="w-40 h-[3px] rounded-full bg-black/10 overflow-hidden mb-3">
+                <div className="h-full w-1/2 bg-[#FF4D00] animate-pulse rounded-full" />
+              </div>
+              <span className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#66645E]">
+                Loading Studio Map · Area 47, Lilongwe
+              </span>
+            </div>
+          )}
           <iframe
-            title="Ruled Lines Studio — Area 47, Lilongwe, Malawi"
-            src="https://maps.google.com/maps?q=Area+47,+Lilongwe,+Malawi&t=&z=14&ie=UTF8&iwloc=&output=embed"
-            className="w-full h-full border-0 block"
+            title="Ruled Lines Studio — Area 47, Sector 4, Lilongwe, Malawi"
+            src="https://maps.google.com/maps?q=-13.9626,33.7741+(Ruled+Lines+Studio)&t=&z=15&ie=UTF8&iwloc=B&output=embed"
+            className={`w-full h-full border-0 block transition-opacity duration-500 ${
+              mapLoaded ? "opacity-100" : "opacity-0"
+            }`}
             allowFullScreen
-            loading="lazy"
+            loading="eager"
+            onLoad={() => setMapLoaded(true)}
             referrerPolicy="no-referrer-when-downgrade"
           />
+
+          <a
+            href="https://maps.google.com/?q=-13.9626,33.7741"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="absolute bottom-4 left-4 z-20 inline-flex items-center gap-2.5 rounded-full bg-[#0A0A0A]/92 backdrop-blur-md px-4 py-2 text-white shadow-lg border border-white/15 hover:bg-[#FF4D00] transition-colors"
+          >
+            <MapPin className="h-4 w-4 text-[#FF4D00] shrink-0" />
+            <span className="font-body text-xs font-medium">
+              Ruled Lines Studio · Area 47, Sector 4
+            </span>
+          </a>
         </section>
       )}
     </>
