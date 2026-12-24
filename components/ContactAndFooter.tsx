@@ -13,6 +13,8 @@ interface FormErrors {
 
 export function ContactSection({ showMap = false }: { showMap?: boolean }) {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
   const [mapLoaded, setMapLoaded] = useState(false);
   const [shakeKey, setShakeKey] = useState(0);
   const [errors, setErrors] = useState<FormErrors>({});
@@ -32,8 +34,8 @@ export function ContactSection({ showMap = false }: { showMap?: boolean }) {
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       nextErrors.email = "Please enter a valid email address.";
     }
-    if (!budget) {
-      nextErrors.budget = "Please select an estimated project budget.";
+    if (!budget.trim()) {
+      nextErrors.budget = "Please enter your estimated project budget.";
     }
     if (!message.trim() || message.trim().length < 10) {
       nextErrors.message =
@@ -42,16 +44,56 @@ export function ContactSection({ showMap = false }: { showMap?: boolean }) {
     return nextErrors;
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    setServerError(null);
     const nextErrors = validate();
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
       setShakeKey((k) => k + 1);
       return;
     }
+
     setErrors({});
-    setSubmitted(true);
+    setSubmitting(true);
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          company,
+          email,
+          phone,
+          budget,
+          message,
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        message?: string;
+        errors?: FormErrors;
+      };
+
+      if (!res.ok || !data.ok) {
+        if (data.errors) setErrors(data.errors);
+        setServerError(
+          data.message || "Could not send your message. Please try again."
+        );
+        setShakeKey((k) => k + 1);
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setServerError(
+        "Network error while sending your message. Please try again."
+      );
+      setShakeKey((k) => k + 1);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -345,11 +387,21 @@ export function ContactSection({ showMap = false }: { showMap?: boolean }) {
                     )}
                   </div>
 
+                  {serverError && (
+                    <p
+                      role="alert"
+                      className="rounded-xl border border-[#FF4D00]/40 bg-[#FF4D00]/8 px-4 py-3 text-xs font-medium text-[#FF4D00]"
+                    >
+                      {serverError}
+                    </p>
+                  )}
+
                   <button
                     type="submit"
-                    className="w-full rounded-full bg-[#FF4D00] py-3.5 font-body text-xs font-semibold uppercase tracking-[0.12em] text-white hover:bg-[#0A0A0A] transition-colors active:scale-[0.99]"
+                    disabled={submitting}
+                    className="w-full rounded-full bg-[#FF4D00] py-3.5 font-body text-xs font-semibold uppercase tracking-[0.12em] text-white hover:bg-[#0A0A0A] disabled:opacity-60 disabled:cursor-not-allowed transition-colors active:scale-[0.99]"
                   >
-                    Send message
+                    {submitting ? "Sending message..." : "Send message"}
                   </button>
                 </form>
               )}
