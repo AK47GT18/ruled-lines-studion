@@ -182,9 +182,7 @@ export default function ThreePavilion() {
     };
 
     const dracoLoader = new DRACOLoader();
-    dracoLoader.setDecoderPath(
-      "https://www.gstatic.com/draco/versioned/decoders/1.5.7/"
-    );
+    dracoLoader.setDecoderPath("/draco/");
 
     const loader = new GLTFLoader();
     loader.setDRACOLoader(dracoLoader);
@@ -222,12 +220,14 @@ export default function ThreePavilion() {
       },
       (xhr) => {
         if (isDisposed) return;
-        if (xhr.total > 0) {
-          setLoadProgress(Math.min(99, Math.round((xhr.loaded / xhr.total) * 100)));
-        }
+        const total = xhr.total > 0 ? xhr.total : 1819564;
+        setLoadProgress(
+          Math.min(99, Math.max(5, Math.round((xhr.loaded / total) * 100)))
+        );
       },
-      () => {
+      (err) => {
         if (isDisposed) return;
+        console.error("GLTFLoader error:", err);
         setLoadError("Unable to load 3D architectural model.");
       }
     );

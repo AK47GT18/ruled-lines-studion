@@ -36,15 +36,21 @@ export default function ProjectGallery({
     );
 
   useEffect(() => {
-    if (!isLightboxOpen) return;
+    if (lightboxIdx === null) return;
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setLightboxIdx(null);
-      if (e.key === "ArrowRight") next();
-      if (e.key === "ArrowLeft") prev();
+      if (e.key === "ArrowRight") {
+        setLightboxIdx((p) => (p === null ? 0 : (p + 1) % images.length));
+      }
+      if (e.key === "ArrowLeft") {
+        setLightboxIdx((p) =>
+          p === null ? 0 : (p - 1 + images.length) % images.length
+        );
+      }
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  });
+  }, [lightboxIdx, images.length]);
 
   return (
     <section className="py-16 md:py-24 px-5 md:px-10 bg-white border-t border-black/8">
@@ -221,11 +227,14 @@ export default function ProjectGallery({
               </svg>
             </button>
 
-            <div className="relative w-full h-full max-w-6xl max-h-[70vh]">
+            <div className="relative w-full h-[64vh] sm:h-[70vh] max-w-6xl">
               <Image
+                key={current.src}
                 src={current.src}
                 alt={current.caption}
                 fill
+                priority
+                unoptimized
                 sizes="100vw"
                 className="object-contain"
               />

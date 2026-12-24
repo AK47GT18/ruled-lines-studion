@@ -62,7 +62,7 @@ export default function HeroShowcase() {
   const current = HERO_SLIDES[activeSlide];
 
   return (
-    <section className="relative h-[82vh] sm:h-[88vh] min-h-[520px] max-h-[820px] w-full overflow-hidden bg-[#0A0A0A]">
+    <section className="relative h-[92vh] sm:h-[94vh] min-h-[600px] max-h-[900px] w-full overflow-hidden bg-[#0A0A0A]">
       {/* Architectural Clip-Shutter Slider (Only mounts active + previous slide for fast initial load) */}
       {HERO_SLIDES.map((slide, idx) => {
         const isCurrent = idx === activeSlide;
@@ -81,9 +81,9 @@ export default function HeroShowcase() {
               alt={slide.alt}
               fill
               priority={idx === 0}
-              quality={75}
+              quality={90}
               sizes="100vw"
-              className="object-cover object-center"
+              className="object-cover object-[center_45%]"
             />
           </div>
         );
