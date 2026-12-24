@@ -9,54 +9,54 @@ const DISCIPLINES = [
   {
     num: "01",
     title: "Architectural Design",
-    tagline: "Residences, Pavilions & Site Strategy",
+    tagline: "Residential, Commercial & Institutional",
     description:
-      "Full architectural authorship from topographic site analysis and zoning envelope studies to physical scale models and comprehensive construction administration.",
+      "We design complete exterior envelopes—all elevations, not just the street face. Every residential, commercial, or institutional building is resolved to provoke a reaction from every angle.",
     deliverables: [
-      "Topographic & Solar Analysis",
-      "Schematic Massing & Scale Models",
-      "Municipal Permit Documentation",
+      "Residential, Commercial & Institutional",
+      "All-Elevation Exterior Envelopes",
+      "Design Consulting & Concept Development",
     ],
-    image: "/images/hero-house.jpg",
+    image: "/images/projects/area-43-5-bedroom-renders/05.webp",
   },
   {
     num: "02",
-    title: "Electronic CAD & 3D BIM",
-    tagline: "Digital Twin & Interactive Floor Plans",
+    title: "Interior Architecture & Space Planning",
+    tagline: "Inside & Outside Speaking One Language",
     description:
-      "Every millimeter is coordinated in 3D BIM prior to breaking ground. Clients explore interactive floor plans and daylight simulations throughout design.",
+      "We integrate interior architecture and exterior design from day one so your interiors never feel like a separate building—delivering cohesive space planning, joinery, and atmosphere.",
     deliverables: [
-      "Revit / Rhino 3D BIM",
-      "Interactive Electronic Floor Plans",
-      "Daylight & Shadow Simulation",
+      "Interior Architecture & Space Planning",
+      "Custom Millwork & Lighting Integration",
+      "Material & Finish Continuity",
     ],
-    image: "/images/build-02-plan.jpg",
+    image: "/images/projects/mr-nyasulu-interior-offices/04.webp",
   },
   {
     num: "03",
-    title: "Spatial & Structural Engineering",
-    tagline: "Long-Span Steel & Post-Tensioned Concrete",
+    title: "Exterior, Façade & Boundary Design",
+    tagline: "Walls, Gates, Driveways & Elevations",
     description:
-      "In-house structural engineering enables 6m+ column-free steel cantilevers, razor-thin slab edges, and seismic-resilient detailing.",
+      "Nothing is an afterthought—where the fence gets as much thought as the façade. Boundary walls, gates, driveways, and exterior elevations are resolved together from day one.",
     deliverables: [
-      "Cantilevered Steel Trusses",
-      "Post-Tensioned Concrete Slabs",
-      "Seismic & Lateral Framing",
+      "Exterior & Façade Design",
+      "Boundary, Fence & Gate Design",
+      "Driveway & Arrival Sequencing",
     ],
-    image: "/images/build-03-frame.jpg",
+    image: "/images/projects/area-43-4-bedroom-house-without-swimming-pool/03.webp",
   },
   {
     num: "04",
-    title: "Interior & Landscape Systems",
-    tagline: "Materiality, Lighting & Reflecting Courts",
+    title: "Landscape, Documentation & Supervision",
+    tagline: "From First Sketch to Site Handover",
     description:
-      "Holistic interior architecture and site hardscaping featuring board-formed concrete, smoked oak millwork, basalt water courts, and 2700K cove lighting.",
+      "Landscape and site design are part of our scope from the first sketch, backed by precise ruled-line construction documentation and site supervision so contractors build exactly what was designed.",
     deliverables: [
-      "Custom Millwork & Stone",
-      "2700K Indirect Cove Lighting",
-      "Reflecting Pools & Hardscaping",
+      "Landscape & Site Design",
+      "Construction Documentation (CAD)",
+      "Site Supervision & Quality Control",
     ],
-    image: "/images/build-04-3d.jpg",
+    image: "/images/projects/balaka-landscape-design/02.webp",
   },
 ];
 
@@ -72,11 +72,11 @@ export default function ServicesInteractive() {
             <div className="flex items-center gap-2.5 mb-2">
               <span className="h-[2px] w-6 bg-[#FF4D00]" />
               <span className="font-body text-xs font-semibold uppercase tracking-[0.16em] text-[#66645E]">
-                Disciplines
+                360 Design · Our Services
               </span>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-[#0A0A0A]">
-              One unified studio scope
+              One studio. One drawing set.
             </h2>
           </div>
 
@@ -84,7 +84,7 @@ export default function ServicesInteractive() {
             href="/contact-us"
             className="inline-flex items-center gap-2 rounded-full bg-[#0A0A0A] px-6 py-3 font-body text-xs font-medium text-white hover:bg-[#FF4D00] transition-colors"
           >
-            Request Proposal
+            Let Us Design the Whole Thing
             <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>

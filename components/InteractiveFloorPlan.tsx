@@ -189,7 +189,7 @@ export default function InteractiveFloorPlan() {
             <div className="flex items-center gap-2.5 mb-2">
               <span className="h-[2px] w-6 bg-[#FF4D00]" />
               <span className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#66645E]">
-                Electronic Blueprint · Project №85
+                Electronic Blueprint · 360 Design
               </span>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-[#0A0A0A]">

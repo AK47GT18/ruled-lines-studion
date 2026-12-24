@@ -62,7 +62,7 @@ export function ContactSection({ showMap = false }: { showMap?: boolean }) {
         <div className="mx-auto max-w-[1400px]">
           <div className="max-w-3xl mb-14 md:mb-20">
             <h1 className="font-display text-4xl sm:text-6xl md:text-[4.25rem] font-semibold tracking-[-0.035em] leading-[1.02] text-[#0A0A0A]">
-              Let’s make it happen.
+              Let us design the whole thing.
               <span className="block text-[#FF4D00]">Contact us.</span>
             </h1>
           </div>
@@ -75,16 +75,50 @@ export function ContactSection({ showMap = false }: { showMap?: boolean }) {
                   (EMAIL)
                 </div>
                 <a
-                  href="mailto:studio@ruledlines.mw"
+                  href="mailto:ruledlinesstudio@gmail.com"
                   className="font-display text-lg sm:text-xl font-medium text-[#0A0A0A] hover:text-[#FF4D00] transition-colors"
                 >
-                  studio@ruledlines.mw
+                  ruledlinesstudio@gmail.com
                 </a>
               </div>
 
               <div>
                 <div className="font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FF4D00] mb-1.5">
-                  (ADDRESS)
+                  (CALL STUDIO)
+                </div>
+                <div className="space-y-1 font-display text-lg sm:text-xl font-medium text-[#0A0A0A]">
+                  <a
+                    href="tel:+265991664223"
+                    className="block hover:text-[#FF4D00] transition-colors"
+                  >
+                    +265 991 664 223
+                  </a>
+                  <a
+                    href="tel:+265882011965"
+                    className="block hover:text-[#FF4D00] transition-colors"
+                  >
+                    +265 882 011 965
+                  </a>
+                </div>
+              </div>
+
+              <div>
+                <div className="font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FF4D00] mb-1.5">
+                  (WHATSAPP)
+                </div>
+                <a
+                  href="https://wa.me/265985555854"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-display text-lg sm:text-xl font-medium text-[#0A0A0A] hover:text-[#FF4D00] transition-colors"
+                >
+                  +265 985 555 854
+                </a>
+              </div>
+
+              <div>
+                <div className="font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FF4D00] mb-1.5">
+                  (STUDIO)
                 </div>
                 <div className="font-display text-lg sm:text-xl font-medium text-[#0A0A0A] leading-snug">
                   Ruled Lines Studio

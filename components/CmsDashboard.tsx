@@ -68,6 +68,18 @@ interface ServiceItem {
 }
 
 const ASSET_PICKER = [
+  "/images/projects/area-43-5-bedroom-renders/01.webp",
+  "/images/projects/area-43-4-bedroom-house-without-swimming-pool/01.webp",
+  "/images/projects/commercial-building-in-area-43/01.webp",
+  "/images/projects/mr-nyasulu-interior-offices/01.webp",
+  "/images/projects/p-and-l-kusani-chitedze-4-bedroom-house/01.webp",
+  "/images/projects/bridget-area-43-4-bedroom-house-images/01.webp",
+  "/images/projects/felix-3-bedroom-house/01.webp",
+  "/images/projects/3-bedroom-flats-in-nyambadwe-blantyre/01.webp",
+  "/images/projects/2-bedroom-and-1-bedroom-semi-detached-in-chileka-blantyr/01.webp",
+  "/images/projects/mwatatata-primary-school-luwinga-mzuzu/01.webp",
+  "/images/projects/balaka-landscape-design/01.webp",
+  "/images/projects/illusions-final-images/01.webp",
   "/images/hero-house.jpg",
   "/images/project-01.jpg",
   "/images/build-01-site.jpg",
@@ -117,11 +129,9 @@ export default function CmsDashboard() {
   const [toast, setToast] = useState<string | null>(null);
 
   // Profile & Security Settings
-  const [profileName, setProfileName] = useState("Marcus Lindqvist");
-  const [profileEmail, setProfileEmail] = useState("studio@ruledlines.mw");
-  const [profileRole, setProfileRole] = useState(
-    "Founding Principal · Lead Architect"
-  );
+  const [profileName, setProfileName] = useState("Tamanda Yuna Msiska");
+  const [profileEmail, setProfileEmail] = useState("ruledlinesstudio@gmail.com");
+  const [profileRole, setProfileRole] = useState("Team Lead");
   const [twoFactor, setTwoFactor] = useState(true);
   const [emailAlerts, setEmailAlerts] = useState(true);
   const [cookieBanner, setCookieBanner] = useState(true);
@@ -138,12 +148,10 @@ export default function CmsDashboard() {
 
   // Team Members & Services CRUD State
   const [teamMembers, setTeamMembers] = useState<TeamMemberItem[]>([
-    { id: "t1", name: "Marcus Lindqvist", role: "Founding Principal · Lead Architect", focus: "Residential & Coastal Concrete", image: "/images/team-1.jpg" },
-    { id: "t2", name: "Sora Takahashi", role: "Partner · Structural Engineering", focus: "Long-Span Steel Cantilevers", image: "/images/team-2.jpg" },
-    { id: "t3", name: "Claire Moreau", role: "Director · Interior Architecture", focus: "Board-Formed Concrete & Lighting", image: "/images/team-3.jpg" },
-    { id: "t4", name: "Julian Park", role: "Senior Project Architect", focus: "Permitting & Construction", image: "/images/team-4.jpg" },
-    { id: "t5", name: "Amara Okafor", role: "Lead BIM & 3D Massing", focus: "Electronic CAD & Solar Studies", image: "/images/team-5.jpg" },
-    { id: "t6", name: "Mateo Alvarez", role: "Structural Detailing Engineer", focus: "Foundations & Trusses", image: "/images/team-6.jpg" },
+    { id: "t1", name: "Tamanda Yuna Msiska", role: "Team Lead", focus: "360 Design & Architectural Direction", image: "/images/Tamanda_Yuna_Msiska_Team_Lead.jpg" },
+    { id: "t2", name: "Justina Botha", role: "Project Manager", focus: "Client Delivery & Scheduling", image: "/images/Justina_Botha_Project_Manager.jpg" },
+    { id: "t3", name: "Tayamika Alfazema", role: "Site Engineer", focus: "Site Supervision & Quality Control", image: "/images/Tayamika_Alfazema_Site_Engineer.jpg" },
+    { id: "t4", name: "Mercy Simfukwe", role: "Accountant", focus: "Studio Finance & Procurement", image: "/images/Mercy_Simfukwe_Accountant.jpg" },
   ]);
   const [editingMember, setEditingMember] = useState<TeamMemberItem | null>(null);
 
@@ -159,7 +167,7 @@ export default function CmsDashboard() {
   const [socialAndMap, setSocialAndMap] = useState({
     primaryPhone: "+265 999 440 210",
     whatsappPhone: "+265 888 440 210",
-    studioEmail: "studio@ruledlines.mw",
+    studioEmail: "ruledlinesstudio@gmail.com",
     instagram: "https://instagram.com/ruledlines.mw",
     xUrl: "https://x.com/ruledlines_mw",
     linkedin: "https://linkedin.com/company/ruled-lines-studio",
@@ -506,7 +514,7 @@ export default function CmsDashboard() {
             >
               <span className="relative h-8 w-8 rounded-full overflow-hidden border-2 border-[#FF4D00]/40">
                 <Image
-                  src="/images/team-1.jpg"
+                  src="/images/Tamanda_Yuna_Msiska_Team_Lead.jpg"
                   alt={profileName}
                   fill
                   sizes="32px"
@@ -612,7 +620,11 @@ export default function CmsDashboard() {
                       {projects.length}
                     </span>
                     <div className="flex -space-x-2">
-                      {["team-1.jpg", "team-2.jpg", "team-3.jpg"].map((img) => (
+                      {[
+                        "Tamanda_Yuna_Msiska_Team_Lead.jpg",
+                        "Justina_Botha_Project_Manager.jpg",
+                        "Tayamika_Alfazema_Site_Engineer.jpg",
+                      ].map((img) => (
                         <span
                           key={img}
                           className="relative h-7 w-7 rounded-full overflow-hidden border-2 border-white"

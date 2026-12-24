@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Phone } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import WaveText from "@/components/WaveText";
 
 export default function Footer() {
@@ -41,7 +41,7 @@ export default function Footer() {
         {/* Background Image + Original Dark Tint */}
         <div aria-hidden="true" className="absolute inset-0 z-0">
           <Image
-            src="/images/hero-house.jpg"
+            src="/images/projects/2-bedroom-and-1-bedroom-semi-detached-in-chileka-blantyr/01.webp"
             alt=""
             fill
             sizes="100vw"
@@ -69,16 +69,38 @@ export default function Footer() {
                 </div>
 
                 <p className="max-w-sm font-body text-sm leading-relaxed text-white/75">
-                  An architectural and spatial engineering practice in Lilongwe,
-                  Malawi—sculpting monolithic residences in concrete, blackened
-                  steel, and natural light.
+                  Architecture &amp; Design — Lilongwe, Malawi. Precision in
+                  every direction. We don&apos;t design fronts; we design
+                  wholes—interior, exterior, landscape, and boundary.
                 </p>
               </div>
 
               <ul className="flex items-center gap-3">
                 <li>
                   <a
-                    href="https://instagram.com"
+                    href="https://www.facebook.com/ruledlinesstudio"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook"
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white transition-colors hover:border-[#FF4D00] hover:bg-[#FF4D00]"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      className="h-4 w-4"
+                    >
+                      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                    </svg>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.instagram.com/ruledlinesstudio?jplx=M3N6dmNnNHUxMHNn"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Instagram"
@@ -108,59 +130,38 @@ export default function Footer() {
                 </li>
                 <li>
                   <a
-                    href="https://x.com"
+                    href="https://www.tiktok.com/@yunathearchitect?_r=1&_t=ZS-9CUXXVj8teB"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="X"
+                    aria-label="TikTok"
                     className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white transition-colors hover:border-[#FF4D00] hover:bg-[#FF4D00]"
                   >
                     <svg
                       viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
+                      fill="currentColor"
                       aria-hidden="true"
                       className="h-4 w-4"
                     >
-                      <path d="M4.5 3.75h4.5l10.5 16.5H15L4.5 3.75Z" />
-                      <path d="M10.676 13.456 4.5 20.25" />
-                      <path d="M19.5 3.75 13.324 10.544" />
+                      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.74a4.85 4.85 0 0 1-1.01-.05z" />
                     </svg>
                   </a>
                 </li>
                 <li>
                   <a
-                    href="https://linkedin.com"
+                    href="https://wa.me/265985555854"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="LinkedIn"
+                    aria-label="WhatsApp"
                     className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white transition-colors hover:border-[#FF4D00] hover:bg-[#FF4D00]"
                   >
                     <svg
                       viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
+                      fill="currentColor"
                       aria-hidden="true"
                       className="h-4 w-4"
                     >
-                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
-                      <rect x="2" y="9" width="4" height="12" />
-                      <circle cx="4" cy="4" r="2" />
+                      <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.12c-.25.7-1.44 1.34-2 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.37-5.15-4.57-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38.2 0 .4 0 .58.01.19.01.44-.07.69.53.25.61.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.37 2.45 1.52.3.15.48.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.07.13.07.73-.18 1.43z" />
                     </svg>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="tel:+265999440210"
-                    aria-label="Call Studio"
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white transition-colors hover:border-[#FF4D00] hover:bg-[#FF4D00]"
-                  >
-                    <Phone className="h-4 w-4" />
                   </a>
                 </li>
               </ul>
@@ -242,17 +243,18 @@ export default function Footer() {
                   </li>
                   <li>
                     <a
-                      href="mailto:studio@ruledlines.mw"
+                      href="mailto:ruledlinesstudio@gmail.com"
                       className="font-display text-lg font-medium text-white/85 transition-colors hover:text-[#FF4D00]"
                     >
-                      studio@ruledlines.mw
+                      ruledlinesstudio@gmail.com
                     </a>
                   </li>
                 </ul>
 
                 <div className="mt-2 space-y-1 font-body text-xs leading-relaxed text-white/65">
                   <p>Area 47, Sector 4, Lilongwe, Malawi</p>
-                  <p>Mon – Fri · 08:00 – 17:00 CAT</p>
+                  <p>+265 991 664 223 · +265 882 011 965</p>
+                  <p>WhatsApp: +265 985 555 854</p>
                 </div>
               </div>
             </nav>
@@ -260,7 +262,7 @@ export default function Footer() {
 
           {/* Bottom Legal & Developer Credit Row */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6 font-body text-xs text-white/65">
-            <p>© 2026 Ruled Lines Studio · Malawi</p>
+            <p>© 2026 Ruled Lines Studio · Precision in every direction</p>
             <div className="flex flex-wrap items-center gap-5">
               <Link
                 href="/terms-and-conditions"
@@ -274,7 +276,7 @@ export default function Footer() {
               >
                 Privacy Policy
               </Link>
-              <span className="text-white/75">+265 999 440 210</span>
+              <span className="text-white/75">+265 991 664 223</span>
               <span>
                 Developed by{" "}
                 <strong className="text-white font-medium">

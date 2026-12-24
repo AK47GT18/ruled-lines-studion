@@ -5,58 +5,49 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Minus, Plus } from "lucide-react";
 import WaveText from "@/components/WaveText";
-import CountUp from "@/components/CountUp";
 
 const INTERIOR_SLIDES = [
   {
-    src: "/images/build-04-3d.jpg",
-    title: "Timber & Concrete Living Pavilion",
-    meta: "01 / 03 · Interior Architecture",
+    src: "/images/projects/mr-nyasulu-interior-offices/02.webp",
+    title: "Mr Nyasulu Interior Offices",
+    meta: "01 / 03 · Executive Interior Architecture",
   },
   {
-    src: "/images/hero-house.jpg",
-    title: "Twilight Cantilevered Courtyard",
-    meta: "02 / 03 · Blackened Steel & Cedar",
+    src: "/images/projects/illusions-final-images/02.webp",
+    title: "ILLUSIONS FINAL IMAGES",
+    meta: "02 / 03 · Spatial Lighting & Joinery",
   },
   {
-    src: "/images/studio-desk.jpg",
-    title: "Studio Drafting & CAD Detailing",
-    meta: "03 / 03 · Technical Documentation",
+    src: "/images/projects/bridget-area-43-4-bedroom-house-images/02.webp",
+    title: "Bridget Area 43 4 Bedroom House Images",
+    meta: "03 / 03 · Residential Interior Volume",
   },
-];
-
-const METRICS = [
-  { value: 18, padZero: false, label: "Years of Practice" },
-  { value: 64, padZero: false, label: "Built Works" },
-  { value: 11, padZero: false, label: "Design Awards" },
-  { value: 9, padZero: true, label: "Partner Studios" },
-  { value: 27, padZero: false, label: "Active Sites" },
 ];
 
 const DISCIPLINES = [
   {
     num: "01",
-    title: "Architecture",
+    title: "Exterior",
     detail:
-      "Full-scope residential, cultural, and pavilion architecture—from topographic site analysis and schematic massing to construction administration.",
+      "All elevations, not just the street face. We design complete exterior envelopes so every side of the building reads with intention.",
   },
   {
     num: "02",
-    title: "Spatial Engineering",
+    title: "Interior",
     detail:
-      "Long-span steel cantilevers, post-tensioned concrete slabs, and seismic-resilient structural systems integrated seamlessly into clean geometry.",
+      "Space planning and interior detail integrated from day one so the inside and outside speak the exact same architectural language.",
   },
   {
     num: "03",
-    title: "Interior Systems",
+    title: "Landscape",
     detail:
-      "Bespoke architectural millwork, board-formed concrete surfaces, hidden acoustic treatments, and 2700K indirect lighting.",
+      "Gardens, hardscape, and outdoor transitions designed from the first sketch—where the garden talks to the building and the building talks back.",
   },
   {
     num: "04",
-    title: "Landscape & Site",
+    title: "Boundary",
     detail:
-      "Reflecting water courts, basalt hardscaping, native drought-tolerant planting, and microclimate solar orientation.",
+      "Boundary walls, fences, gates, and driveways designed from day one—receiving as much thought as the façade itself.",
   },
 ];
 
@@ -104,12 +95,12 @@ export default function ProjectsAndStudio() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Large Primary Card */}
             <Link
-              href="/projects/kuro-courtyard-pavilion"
+              href="/projects/area-43-5-bedroom-renders"
               className="scroll-reveal-card lg:col-span-7 group relative min-h-[420px] sm:min-h-[540px] rounded-[22px] overflow-hidden bg-[#F6F5F1] block"
             >
               <Image
-                src="/images/project-01.jpg"
-                alt="Cedar Courtyard Residence"
+                src="/images/projects/area-43-5-bedroom-renders/02.webp"
+                alt="AREA 43 5 BEDROOM RENDERS"
                 fill
                 sizes="(max-width: 1024px) 100vw, 58vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -117,19 +108,19 @@ export default function ProjectsAndStudio() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
               <div className="absolute top-5 left-5 flex items-center gap-2">
                 <span className="rounded-full bg-[#FF4D00] px-3 py-1 font-mono-tech text-[10px] font-medium uppercase tracking-[0.14em] text-white">
-                  Project №85
+                  Residential
                 </span>
                 <span className="rounded-full bg-white/90 backdrop-blur-md px-3 py-1 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#0A0A0A]">
-                  484 m² · Lilongwe
+                  540 m² · Lilongwe
                 </span>
               </div>
               <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 flex items-end justify-between gap-4">
                 <div>
                   <h3 className="font-display text-2xl sm:text-3xl font-semibold text-white">
-                    Kuro Courtyard Pavilion
+                    AREA 43 5 BEDROOM RENDERS
                   </h3>
                   <p className="mt-1 text-sm text-white/80">
-                    Board-formed concrete, blackened steel & reflecting pool.
+                    Cantilevered eaves, courtyard deck & floor-to-ceiling glazing.
                   </p>
                 </div>
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-[#0A0A0A] group-hover:bg-[#FF4D00] group-hover:text-white transition-colors">
@@ -141,12 +132,12 @@ export default function ProjectsAndStudio() {
             {/* Right 2 Stacked Cards */}
             <div className="lg:col-span-5 flex flex-col gap-6">
               <Link
-                href="/projects/cedar-basalt-living-atrium"
+                href="/projects/mr-nyasulu-interior-offices"
                 className="scroll-reveal-card group relative min-h-[258px] flex-1 rounded-[22px] overflow-hidden bg-[#F6F5F1] block"
               >
                 <Image
-                  src="/images/build-04-3d.jpg"
-                  alt="Cedar & Basalt Living Atrium"
+                  src="/images/projects/mr-nyasulu-interior-offices/01.webp"
+                  alt="Mr Nyasulu Interior Offices"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -154,16 +145,16 @@ export default function ProjectsAndStudio() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
                 <div className="absolute top-4 left-4">
                   <span className="rounded-full bg-white/92 backdrop-blur-md px-3 py-1 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#0A0A0A]">
-                    Project №79 · Zomba
+                    Interior · Lilongwe
                   </span>
                 </div>
                 <div className="absolute inset-x-0 bottom-0 p-6 flex items-end justify-between">
                   <div>
                     <h3 className="font-display text-xl font-semibold text-white">
-                      Zomba Plateau Living Atrium
+                      Mr Nyasulu Interior Offices
                     </h3>
                     <p className="text-xs text-white/80 mt-0.5">
-                      Mulanje cedar wall & sliding steel glazing
+                      Fluted hardwood acoustic paneling & 2700K linear lighting
                     </p>
                   </div>
                   <ArrowUpRight className="h-5 w-5 text-[#FF4D00]" />
@@ -171,12 +162,12 @@ export default function ProjectsAndStudio() {
               </Link>
 
               <Link
-                href="/projects/ridge-coastal-terrace"
+                href="/projects/3-bedroom-flats-in-nyambadwe-blantyre"
                 className="scroll-reveal-card group relative min-h-[258px] flex-1 rounded-[22px] overflow-hidden bg-[#F6F5F1] block"
               >
                 <Image
-                  src="/images/build-05-finished.jpg"
-                  alt="Ridge Coastal Terrace"
+                  src="/images/projects/3-bedroom-flats-in-nyambadwe-blantyre/01.webp"
+                  alt="3 BEDROOM FLATS IN NYAMBADWE, BLANTYRE"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -184,16 +175,16 @@ export default function ProjectsAndStudio() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
                 <div className="absolute top-4 left-4">
                   <span className="rounded-full bg-white/92 backdrop-blur-md px-3 py-1 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#0A0A0A]">
-                    Project №74 · Mzuzu
+                    Residential · Blantyre
                   </span>
                 </div>
                 <div className="absolute inset-x-0 bottom-0 p-6 flex items-end justify-between">
                   <div>
                     <h3 className="font-display text-xl font-semibold text-white">
-                      Nyika Ridge Terrace
+                      3 BEDROOM FLATS IN NYAMBADWE, BLANTYRE
                     </h3>
                     <p className="text-xs text-white/80 mt-0.5">
-                      Cantilevered limestone terrace & pool
+                      Multi-unit apartments with recessed balconies
                     </p>
                   </div>
                   <ArrowUpRight className="h-5 w-5 text-[#FF4D00]" />
@@ -290,53 +281,39 @@ export default function ProjectsAndStudio() {
 
           {/* Inline Image Pill Editorial Statement */}
           <div className="font-display text-2xl sm:text-4xl md:text-[3rem] font-semibold leading-[1.2] tracking-[-0.03em] text-[#0A0A0A] max-w-5xl">
-            We design contemporary residences where{" "}
-            <span className="text-white">geometry,</span>{" "}
+            We don&apos;t design fronts. We design{" "}
+            <span className="text-white">wholes</span>{" "}
             <span className="inline-block relative align-middle h-9 w-20 sm:h-11 sm:w-28 rounded-full overflow-hidden border-2 border-white/60 mx-1">
               <Image
-                src="/images/hero-house.jpg"
-                alt="Architectural light"
+                src="/images/projects/p-and-l-kusani-chitedze-4-bedroom-house/02.webp"
+                alt="360 exterior and interior design"
                 fill
                 sizes="120px"
                 className="object-cover"
               />
             </span>{" "}
-            light and concrete{" "}
+            — interior, exterior, landscape,{" "}
             <span className="inline-block relative align-middle h-9 w-20 sm:h-11 sm:w-28 rounded-full overflow-hidden border-2 border-white/60 mx-1">
               <Image
-                src="/images/build-02-plan.jpg"
-                alt="Drafting precision"
+                src="/images/projects/commercial-building-in-area-43/03.webp"
+                alt="Ruled-line CAD precision"
                 fill
                 sizes="120px"
                 className="object-cover"
               />
             </span>{" "}
-            exist in quiet <span className="text-white">balance.</span>
-          </div>
-
-          {/* 5-Column Clean Hairline Metrics Strip */}
-          <div className="mt-16 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 border-y border-black/20 divide-y sm:divide-y-0 sm:divide-x divide-black/20">
-            {METRICS.map((m) => (
-              <div key={m.label} className="py-8 px-5">
-                <div className="font-display text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-white">
-                  <CountUp end={m.value} padZero={m.padZero} />
-                </div>
-                <div className="mt-2 font-body text-xs font-semibold uppercase tracking-[0.12em] text-[#0A0A0A]">
-                  {m.label}
-                </div>
-              </div>
-            ))}
+            and <span className="text-white">boundary.</span>
           </div>
 
           {/* Disciplines Accordion */}
-          <div className="mt-16 grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="mt-14 pt-12 border-t border-black/20 grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-4">
               <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#0A0A0A]">
-                Practice Disciplines
+                360 Design · Four Parts
               </h3>
               <p className="mt-3 text-sm text-white/90 leading-relaxed">
-                Ruled Lines Studio integrates architectural design, structural
-                engineering, and interior craft under one roof.
+                One studio, one drawing set, and one intent—resolving exterior,
+                interior, landscape, and boundary together.
               </p>
             </div>
 

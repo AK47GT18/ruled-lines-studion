@@ -11,26 +11,26 @@ const REVIEWS = [
       "Ruled Lines Studio translated our Area 43 ridge plot into a calm, sunlit concrete pavilion. Walking through the 3D BIM model months before pouring concrete gave us total confidence.",
     author: "Kondwani & Thandiwe Banda",
     role: "Homeowners",
-    project: "Kuro Courtyard Pavilion · Lilongwe, Malawi",
-    image: "/images/hero-house.jpg",
+    project: "AREA 43 5 BEDROOM RENDERS · Lilongwe, Malawi",
+    image: "/images/projects/area-43-5-bedroom-renders/04.webp",
   },
   {
     num: "02",
     quote:
-      "Their precision on blackened steel cantilevers and concealed lighting is unmatched. Every sightline overlooking Lake Malawi feels deliberate and effortless.",
-    author: "Chisomo Phiri",
-    role: "Private Collector",
-    project: "Mangochi Lakefront Villa · Mangochi, Malawi",
-    image: "/images/project-01.jpg",
+      "Their precision on fluted timber joinery and concealed lighting transformed our executive suites. Every sightline feels deliberate and effortless.",
+    author: "Mr. Nyasulu",
+    role: "Managing Director",
+    project: "Mr Nyasulu Interior Offices · Lilongwe, Malawi",
+    image: "/images/projects/mr-nyasulu-interior-offices/03.webp",
   },
   {
     num: "03",
     quote:
-      "From zoning feasibility to final Mulanje cedar millwork inspection, the team operated as one unified studio. Zero change-order surprises and extraordinary craft.",
-    author: "Chimwemwe Mwale",
-    role: "Principal",
-    project: "Zomba Plateau Living Atrium · Zomba, Malawi",
-    image: "/images/build-04-3d.jpg",
+      "From zoning feasibility to final site inspection in Chitedze, the team operated as one unified studio. Zero change-order surprises and extraordinary craft.",
+    author: "P & L Kusani",
+    role: "Homeowners",
+    project: "P & L Kusani Chitedze 4 Bedroom House · Lilongwe, Malawi",
+    image: "/images/projects/p-and-l-kusani-chitedze-4-bedroom-house/03.webp",
   },
 ];
 

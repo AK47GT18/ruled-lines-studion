@@ -78,7 +78,7 @@ export default function ProjectsCatalog() {
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-body text-xs font-semibold uppercase tracking-[0.14em] text-[#FF4D00]">
-                    {leadProject.code}
+                    {leadProject.category}
                   </span>
                   <span className="font-body text-xs font-medium text-[#66645E]">
                     {leadProject.location} · {leadProject.year}
@@ -135,7 +135,7 @@ export default function ProjectsCatalog() {
                   <div>
                     <div className="flex items-center justify-between font-body text-xs font-medium text-[#66645E]">
                       <span className="text-[#FF4D00] font-semibold">
-                        {project.code}
+                        {project.category}
                       </span>
                       <span>
                         {project.location} · {project.area}

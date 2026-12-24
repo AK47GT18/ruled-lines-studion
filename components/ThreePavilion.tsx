@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import { Box, Eye, Layers, RotateCw } from "lucide-react";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { Box, Eye, Layers, Play, RotateCw } from "lucide-react";
 
 type ViewMode = "wireframe" | "structural" | "massing";
 
@@ -10,8 +12,14 @@ export default function ThreePavilion() {
   const mountRef = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<ViewMode>("structural");
   const [autoRotate, setAutoRotate] = useState(true);
+  const [cinematicActive, setCinematicActive] = useState(false);
+  const [modelSource, setModelSource] = useState<"glb" | "procedural">(
+    "procedural"
+  );
+
   const modeRef = useRef<ViewMode>(mode);
   const autoRotateRef = useRef<boolean>(autoRotate);
+  const cinematicTriggerRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     modeRef.current = mode;
@@ -29,9 +37,8 @@ export default function ThreePavilion() {
     const height = container.clientHeight || 500;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
-    camera.position.set(11.5, 6.8, 12.5);
-    camera.lookAt(0, 1.0, 0);
+    const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 200);
+    camera.position.set(12.5, 6.8, 13.5);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -40,27 +47,42 @@ export default function ThreePavilion() {
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(width, height);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
     container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.maxPolarAngle = Math.PI / 2 - 0.04;
+    controls.minDistance = 5;
+    controls.maxDistance = 30;
+    controls.target.set(0, 1.2, 0);
+    controls.update();
 
     const pavilion = new THREE.Group();
     scene.add(pavilion);
 
-    // Bright Studio Architectural Lighting
-    const ambientLight = new THREE.AmbientLight(0xffffff, 1.15);
+    // Architectural Daylight + Warm Interior Bounce
+    const ambientLight = new THREE.AmbientLight(0xffffff, 1.1);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff5eb, 1.6);
-    keyLight.position.set(10, 16, 8);
+    const keyLight = new THREE.DirectionalLight(0xfff5eb, 1.8);
+    keyLight.position.set(12, 18, 10);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.width = 1024;
+    keyLight.shadow.mapSize.height = 1024;
     scene.add(keyLight);
 
     const rimLight = new THREE.DirectionalLight(0xff4d00, 0.55);
     rimLight.position.set(-10, 6, -8);
     scene.add(rimLight);
 
-    // Subtle Architectural Grid on White/Alabaster
-    const gridHelper = new THREE.GridHelper(18, 18, 0xff4d00, 0xd8d5ce);
+    const gridHelper = new THREE.GridHelper(20, 20, 0xff4d00, 0xd8d5ce);
     gridHelper.position.y = -0.02;
-    pavilion.add(gridHelper);
+    scene.add(gridHelper);
 
     const solidMat = new THREE.MeshStandardMaterial({
       color: 0xfaf9f6,
@@ -83,7 +105,7 @@ export default function ThreePavilion() {
       roughness: 0.15,
       metalness: 0.1,
       transparent: true,
-      opacity: 0.16,
+      opacity: 0.18,
     });
 
     const edgeOrangeMat = new THREE.LineBasicMaterial({
@@ -105,128 +127,144 @@ export default function ThreePavilion() {
       x: number,
       y: number,
       z: number,
-      variant: "light" | "dark" | "glass",
-      accentEdge = false
+      mat: THREE.Material,
+      edgeMat: THREE.LineBasicMaterial
     ) => {
-      const geo = new THREE.BoxGeometry(w, h, d);
-      const mat =
-        variant === "glass" ? glassMat : variant === "dark" ? darkMat : solidMat;
-      const mesh = new THREE.Mesh(geo, mat);
+      const geom = new THREE.BoxGeometry(w, h, d);
+      const mesh = new THREE.Mesh(geom, mat);
       mesh.position.set(x, y, z);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
       pavilion.add(mesh);
 
-      const edgesGeo = new THREE.EdgesGeometry(geo);
-      const line = new THREE.LineSegments(
-        edgesGeo,
-        accentEdge ? edgeOrangeMat : edgeInkMat
-      );
-      line.position.copy(mesh.position);
+      const edges = new THREE.EdgesGeometry(geom);
+      const line = new THREE.LineSegments(edges, edgeMat);
+      line.position.set(x, y, z);
       pavilion.add(line);
+      return mesh;
     };
 
-    // Base Plinth
-    addVolume(10.4, 0.32, 7.2, 0, 0.16, 0, "light", false);
-    // West Monolith Wing
-    addVolume(4.2, 2.1, 5.4, -2.6, 1.38, -0.3, "dark", true);
-    // Glazed Living Pavilion
-    addVolume(4.8, 2.0, 4.4, 2.0, 1.32, 0.2, "glass", true);
-    // Cantilevered Upper Volume
-    addVolume(8.6, 1.9, 3.6, 0.8, 3.35, -0.6, "light", true);
-    // Upper Roof Overhang
-    addVolume(9.4, 0.22, 4.2, 0.9, 4.42, -0.6, "dark", false);
-    // Courtyard Reflecting Pool
-    addVolume(4.4, 0.08, 2.4, 2.2, 0.36, 2.2, "glass", false);
-
-    // Steel Columns
-    const colPositions: [number, number][] = [
-      [-4.4, 2.0],
-      [-0.6, 2.0],
-      [4.2, 2.0],
-      [4.2, -2.0],
-    ];
-    colPositions.forEach(([cx, cz]) => {
-      addVolume(0.16, 2.1, 0.16, cx, 1.38, cz, "dark", true);
-    });
-
-    let isDragging = false;
-    let prevX = 0;
-    let prevY = 0;
-    let targetRotY = -0.48;
-    let targetRotX = 0.06;
-    let currentRotY = -0.48;
-    let currentRotX = 0.06;
-
-    const onPointerDown = (e: PointerEvent) => {
-      isDragging = true;
-      prevX = e.clientX;
-      prevY = e.clientY;
+    const buildProceduralFallback = () => {
+      addVolume(9.4, 0.24, 6.2, 0, 0.12, 0, darkMat, edgeInkMat);
+      addVolume(5.4, 2.2, 4.2, -1.2, 1.34, -0.4, solidMat, edgeInkMat);
+      addVolume(2.6, 2.2, 3.8, 2.6, 1.34, 0.5, darkMat, edgeOrangeMat);
+      addVolume(3.2, 2.1, 3.4, 0.2, 1.29, 0.4, glassMat, edgeOrangeMat);
+      addVolume(8.2, 0.22, 4.8, 0.8, 2.75, 0.2, darkMat, edgeOrangeMat);
+      addVolume(5.6, 1.8, 3.8, 1.4, 3.76, -0.2, solidMat, edgeInkMat);
+      addVolume(3.6, 1.7, 3.2, 2.2, 3.71, 0.1, glassMat, edgeOrangeMat);
+      addVolume(6.4, 0.2, 4.4, 1.6, 4.76, -0.1, darkMat, edgeOrangeMat);
+      addVolume(2.4, 0.08, 1.8, -2.5, 0.26, 2.1, glassMat, edgeOrangeMat);
     };
 
-    const onPointerMove = (e: PointerEvent) => {
-      if (!isDragging) return;
-      const dx = e.clientX - prevX;
-      const dy = e.clientY - prevY;
-      prevX = e.clientX;
-      prevY = e.clientY;
-      targetRotY += dx * 0.008;
-      targetRotX = Math.max(-0.35, Math.min(0.45, targetRotX + dy * 0.005));
-    };
+    // Attempt to load external GLB architectural model (/models/modern-house.glb);
+    // gracefully fall back to procedural pavilion when not present.
+    const loader = new GLTFLoader();
+    let isDisposed = false;
 
-    const onPointerUp = () => {
-      isDragging = false;
-    };
+    loader.load(
+      "/models/modern-house.glb",
+      (gltf) => {
+        if (isDisposed) return;
+        const model = gltf.scene;
+        const box = new THREE.Box3().setFromObject(model);
+        const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
+        const maxDim = Math.max(size.x, size.y, size.z) || 1;
+        const scale = 9.5 / maxDim;
 
-    const dom = renderer.domElement;
-    dom.addEventListener("pointerdown", onPointerDown);
-    window.addEventListener("pointermove", onPointerMove);
-    window.addEventListener("pointerup", onPointerUp);
+        model.scale.setScalar(scale);
+        model.position.set(
+          -center.x * scale,
+          -box.min.y * scale,
+          -center.z * scale
+        );
+        model.traverse((child) => {
+          if ((child as THREE.Mesh).isMesh) {
+            child.castShadow = true;
+            child.receiveShadow = true;
+          }
+        });
+        pavilion.add(model);
+        setModelSource("glb");
+      },
+      undefined,
+      () => {
+        if (isDisposed) return;
+        buildProceduralFallback();
+        setModelSource("procedural");
+      }
+    );
+
+    // Cinematic Approach -> Reveal -> Orbit Camera Path
+    let tourProgress = -1;
+    cinematicTriggerRef.current = () => {
+      tourProgress = 0;
+      setCinematicActive(true);
+    };
 
     const onResize = () => {
       if (!container) return;
-      const w = container.clientWidth;
-      const h = container.clientHeight;
+      const w = container.clientWidth || 800;
+      const h = container.clientHeight || 500;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
     window.addEventListener("resize", onResize);
 
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
     let rafId = 0;
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     const animate = () => {
       rafId = requestAnimationFrame(animate);
 
-      if (autoRotateRef.current && !isDragging && !prefersReduced) {
-        targetRotY += 0.0022;
+      if (tourProgress >= 0 && tourProgress < 1 && !prefersReduced) {
+        tourProgress += 0.0045;
+        const t = tourProgress;
+        // Phase 1 (Opening -> Approach) then Phase 2 (Reveal Sweep)
+        const angle = t * Math.PI * 1.35 + 0.65;
+        const radius = 17 - t * 6.5;
+        const heightOffset = 7.5 - Math.sin(t * Math.PI) * 3.0;
+        camera.position.set(
+          Math.cos(angle) * radius,
+          heightOffset,
+          Math.sin(angle) * radius
+        );
+        controls.target.set(0, 1.4, 0);
+        if (tourProgress >= 1) {
+          tourProgress = -1;
+          setCinematicActive(false);
+        }
+      } else {
+        controls.autoRotate = autoRotateRef.current && !prefersReduced;
+        controls.autoRotateSpeed = 0.9;
       }
 
-      currentRotY += (targetRotY - currentRotY) * 0.08;
-      currentRotX += (targetRotX - currentRotX) * 0.08;
-      pavilion.rotation.y = currentRotY;
-      pavilion.rotation.x = currentRotX;
+      controls.update();
 
-      const activeMode = modeRef.current;
-      if (activeMode === "wireframe") {
-        solidMat.opacity = 0.06;
-        darkMat.opacity = 0.08;
-        glassMat.opacity = 0.06;
-        edgeOrangeMat.opacity = 1;
-        edgeInkMat.opacity = 0.85;
-      } else if (activeMode === "structural") {
-        solidMat.opacity = 0.65;
-        darkMat.opacity = 0.72;
-        glassMat.opacity = 0.2;
-        edgeOrangeMat.opacity = 0.9;
-        edgeInkMat.opacity = 0.55;
-      } else {
-        solidMat.opacity = 0.98;
-        darkMat.opacity = 0.96;
-        glassMat.opacity = 0.3;
-        edgeOrangeMat.opacity = 0.3;
-        edgeInkMat.opacity = 0.22;
+      if (modelSource === "procedural") {
+        const activeMode = modeRef.current;
+        if (activeMode === "wireframe") {
+          solidMat.opacity = 0.06;
+          darkMat.opacity = 0.08;
+          glassMat.opacity = 0.06;
+          edgeOrangeMat.opacity = 1;
+          edgeInkMat.opacity = 0.85;
+        } else if (activeMode === "structural") {
+          solidMat.opacity = 0.68;
+          darkMat.opacity = 0.74;
+          glassMat.opacity = 0.22;
+          edgeOrangeMat.opacity = 0.9;
+          edgeInkMat.opacity = 0.55;
+        } else {
+          solidMat.opacity = 0.98;
+          darkMat.opacity = 0.96;
+          glassMat.opacity = 0.3;
+          edgeOrangeMat.opacity = 0.3;
+          edgeInkMat.opacity = 0.22;
+        }
       }
 
       renderer.render(scene, camera);
@@ -235,17 +273,16 @@ export default function ThreePavilion() {
     animate();
 
     return () => {
+      isDisposed = true;
       cancelAnimationFrame(rafId);
-      dom.removeEventListener("pointerdown", onPointerDown);
-      window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("pointerup", onPointerUp);
       window.removeEventListener("resize", onResize);
+      controls.dispose();
       renderer.dispose();
-      if (dom.parentNode === container) {
-        container.removeChild(dom);
+      if (renderer.domElement.parentNode === container) {
+        container.removeChild(renderer.domElement);
       }
     };
-  }, []);
+  }, [modelSource]);
 
   const modes: { id: ViewMode; label: string; icon: typeof Box }[] = [
     { id: "wireframe", label: "Wireframe CAD", icon: Box },
@@ -260,38 +297,53 @@ export default function ThreePavilion() {
     >
       <div className="mx-auto max-w-[1400px]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-10">
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-6">
             <div className="flex items-center gap-2.5 mb-2">
               <span className="h-[2px] w-6 bg-[#FF4D00]" />
               <span className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#66645E]">
-                Interactive 3D Massing
+                Interactive 3D Architecture · GLB / WebGL
               </span>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-[#0A0A0A]">
-              Cantilever Pavilion №09
+              360° Spatial Massing
             </h2>
           </div>
 
-          <div className="lg:col-span-5 flex flex-wrap items-center lg:justify-end gap-2">
-            {modes.map((m) => {
-              const Icon = m.icon;
-              const active = mode === m.id;
-              return (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => setMode(m.id)}
-                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono-tech text-[11px] uppercase tracking-[0.12em] border transition-all ${
-                    active
-                      ? "bg-[#0A0A0A] border-[#0A0A0A] text-white"
-                      : "bg-[#F6F5F1] border-black/10 text-[#0A0A0A]/75 hover:border-[#FF4D00] hover:text-[#FF4D00]"
-                  }`}
-                >
-                  <Icon className="h-3.5 w-3.5" />
-                  {m.label}
-                </button>
-              );
-            })}
+          <div className="lg:col-span-6 flex flex-wrap items-center lg:justify-end gap-2">
+            <button
+              type="button"
+              onClick={() => cinematicTriggerRef.current?.()}
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono-tech text-[11px] uppercase tracking-[0.12em] border transition-all ${
+                cinematicActive
+                  ? "bg-[#FF4D00] border-[#FF4D00] text-white"
+                  : "bg-[#0A0A0A] border-[#0A0A0A] text-white hover:bg-[#FF4D00] hover:border-[#FF4D00]"
+              }`}
+            >
+              <Play className="h-3.5 w-3.5" />
+              Cinematic Tour
+            </button>
+
+            {modelSource === "procedural" &&
+              modes.map((m) => {
+                const Icon = m.icon;
+                const active = mode === m.id;
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => setMode(m.id)}
+                    className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono-tech text-[11px] uppercase tracking-[0.12em] border transition-all ${
+                      active
+                        ? "bg-[#0A0A0A] border-[#0A0A0A] text-white"
+                        : "bg-[#F6F5F1] border-black/10 text-[#0A0A0A]/75 hover:border-[#FF4D00] hover:text-[#FF4D00]"
+                    }`}
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                    {m.label}
+                  </button>
+                );
+              })}
+
             <button
               type="button"
               onClick={() => setAutoRotate((r) => !r)}
@@ -303,7 +355,7 @@ export default function ThreePavilion() {
               }`}
             >
               <RotateCw className="h-3.5 w-3.5" />
-              Orbit
+              360° Orbit
             </button>
           </div>
         </div>
@@ -312,45 +364,18 @@ export default function ThreePavilion() {
         <div className="scroll-curtain relative rounded-[20px] md:rounded-[26px] border border-black/10 bg-[#F6F5F1] bg-ruled-grid-light overflow-hidden">
           <div
             ref={mountRef}
-            className="h-[400px] sm:h-[500px] w-full cursor-grab active:cursor-grabbing"
+            className="h-[420px] sm:h-[520px] w-full cursor-grab active:cursor-grabbing"
           />
 
           <div className="pointer-events-none absolute top-5 left-5 flex flex-col gap-0.5">
             <span className="font-mono-tech text-[10px] tracking-[0.18em] text-[#FF4D00] font-medium">
-              REAL-TIME BIM MASSING
+              {modelSource === "glb"
+                ? "GLB MODEL LOADED · /models/modern-house.glb"
+                : "REAL-TIME 3D MASSING · GLB READY"}
             </span>
             <span className="font-mono-tech text-xs text-[#66645E]">
-              Drag to orbit · Switch CAD / Structural / Massing layers
+              Drag to orbit 360° · Scroll to zoom · Click Cinematic Tour
             </span>
-          </div>
-
-          <div className="pointer-events-none absolute bottom-5 right-5 hidden sm:flex items-center gap-6 rounded-xl border border-black/10 bg-white/92 backdrop-blur-md px-5 py-3 shadow-sm">
-            <div>
-              <div className="font-mono-tech text-[10px] tracking-[0.16em] text-[#66645E]">
-                CANTILEVER
-              </div>
-              <div className="font-mono-tech text-sm font-medium text-[#0A0A0A]">
-                6.40 m
-              </div>
-            </div>
-            <div className="h-6 w-[1px] bg-black/10" />
-            <div>
-              <div className="font-mono-tech text-[10px] tracking-[0.16em] text-[#66645E]">
-                ELEVATION
-              </div>
-              <div className="font-mono-tech text-sm font-medium text-[#FF4D00]">
-                +4.42 m
-              </div>
-            </div>
-            <div className="h-6 w-[1px] bg-black/10" />
-            <div>
-              <div className="font-mono-tech text-[10px] tracking-[0.16em] text-[#66645E]">
-                GRID
-              </div>
-              <div className="font-mono-tech text-sm font-medium text-[#0A0A0A]">
-                1.20 m
-              </div>
-            </div>
           </div>
         </div>
       </div>

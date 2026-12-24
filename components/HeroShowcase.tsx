@@ -8,22 +8,40 @@ import WaveText from "@/components/WaveText";
 
 const HERO_SLIDES = [
   {
-    slug: "kuro-courtyard-pavilion",
+    slug: "area-43-5-bedroom-renders",
     headline: "Architecture shaped by ruled lines and light.",
-    image: "/images/hero-house.jpg",
-    alt: "Kuro Courtyard Pavilion cantilevered residence in Lilongwe, Malawi",
+    image: "/images/projects/area-43-5-bedroom-renders/24.webp",
+    alt: "AREA 43 5 BEDROOM RENDERS nighttime residence with warm LED architectural lighting",
   },
   {
-    slug: "limestone-pool-villa",
-    headline: "Monolithic planes in limestone and glass.",
-    image: "/images/project-01.jpg",
-    alt: "Mangochi Lakefront Villa cantilevered roof slab on Lake Malawi",
+    slug: "bridget-area-43-4-bedroom-house-images",
+    headline: "We design the whole — interior, exterior, landscape, and boundary.",
+    image: "/images/projects/bridget-area-43-4-bedroom-house-images/10.webp",
+    alt: "Bridget Area 43 4 Bedroom House nighttime elevation with warm interior glow",
   },
   {
-    slug: "ridge-coastal-terrace",
-    headline: "Cantilevered terraces anchored to the ridge.",
-    image: "/images/build-05-finished.jpg",
-    alt: "Nyika Ridge Terrace modern residence in Mzuzu, Malawi",
+    slug: "area-43-5-bedroom-renders",
+    headline: "Designed to be seen from every angle.",
+    image: "/images/projects/area-43-5-bedroom-renders/10.webp",
+    alt: "Illuminated nighttime courtyard pool deck and water features in Area 43, Lilongwe",
+  },
+  {
+    slug: "area-43-5-bedroom-renders",
+    headline: "Where the fence gets as much thought as the façade.",
+    image: "/images/projects/area-43-5-bedroom-renders/09.webp",
+    alt: "Illuminated stone boundary wall, gate, and residence at night in Lilongwe",
+  },
+  {
+    slug: "p-and-l-kusani-chitedze-4-bedroom-house",
+    headline: "Spaces built to provoke a reaction, not pass a glance.",
+    image: "/images/projects/p-and-l-kusani-chitedze-4-bedroom-house/01.webp",
+    alt: "P & L Kusani Chitedze 4 Bedroom House indoor-outdoor timber deck and folding glass",
+  },
+  {
+    slug: "illusions-final-images",
+    headline: "Precision in every direction across Malawi.",
+    image: "/images/projects/illusions-final-images/01.webp",
+    alt: "ILLUSIONS FINAL IMAGES sculptural courtyard entrance and timber screen",
   },
 ];
 

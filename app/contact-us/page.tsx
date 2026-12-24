@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Contact Us — Ruled Lines Studio",
   description:
-    "Start a residential, pavilion, or interior architecture commission with Ruled Lines Studio in San Francisco.",
+    "Let us design the whole thing. Start a 360 architecture, interior, landscape, and boundary commission with Ruled Lines Studio in Area 47, Sector 4, Lilongwe, Malawi.",
 };
 
 export default function ContactUsPage() {

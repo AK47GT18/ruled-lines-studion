@@ -39,7 +39,7 @@ const PRIVACY_SECTIONS = [
     id: "your-rights",
     num: "05",
     title: "Your Rights & Contact",
-    body: "You may request access to, correction of, or deletion of any personal information you have shared with Ruled Lines Studio at any time by emailing studio@ruledlines.mw.",
+    body: "You may request access to, correction of, or deletion of any personal information you have shared with Ruled Lines Studio at any time by emailing ruledlinesstudio@gmail.com.",
   },
 ];
 

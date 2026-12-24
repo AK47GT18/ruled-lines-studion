@@ -3,45 +3,35 @@ import Image from "next/image";
 import Link from "next/link";
 import { Compass, Layers } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import AboutFaq from "@/components/AboutFaq";
 import Footer from "@/components/Footer";
-import CountUp from "@/components/CountUp";
 
 export const metadata: Metadata = {
   title: "About Us — Ruled Lines Studio",
   description:
-    "Founded in 2008, Ruled Lines Studio unites architecture, spatial engineering, and interior craft into enduring monolithic residences.",
+    "Ruled Lines Studio — Architecture & Design in Lilongwe, Malawi. A full-service 360 design studio resolving interior, exterior, landscape, and boundary as one coherent design.",
 };
 
 const TEAM_MEMBERS = [
   {
-    name: "Marcus Lindqvist",
-    role: "Founding Principal · Lead Architect",
-    image: "/images/team-1.jpg",
+    name: "Tamanda Yuna Msiska",
+    role: "Team Lead",
+    image: "/images/Tamanda_Yuna_Msiska_Team_Lead.jpg",
   },
   {
-    name: "Sora Takahashi",
-    role: "Partner · Structural Engineering",
-    image: "/images/team-2.jpg",
+    name: "Justina Botha",
+    role: "Project Manager",
+    image: "/images/Justina_Botha_Project_Manager.jpg",
   },
   {
-    name: "Claire Moreau",
-    role: "Director · Interior Architecture",
-    image: "/images/team-3.jpg",
+    name: "Tayamika Alfazema",
+    role: "Site Engineer",
+    image: "/images/Tayamika_Alfazema_Site_Engineer.jpg",
   },
   {
-    name: "Julian Park",
-    role: "Senior Project Architect",
-    image: "/images/team-4.jpg",
-  },
-  {
-    name: "Amara Okafor",
-    role: "Lead BIM & 3D Massing",
-    image: "/images/team-5.jpg",
-  },
-  {
-    name: "Mateo Alvarez",
-    role: "Structural Detailing Engineer",
-    image: "/images/team-6.jpg",
+    name: "Mercy Simfukwe",
+    role: "Accountant",
+    image: "/images/Mercy_Simfukwe_Accountant.jpg",
   },
 ];
 
@@ -51,7 +41,7 @@ export default function AboutUsPage() {
       <Navbar />
 
       <main>
-        {/* 01 // Full-Bleed Architectural Hero Banner (Image 2 1-1) */}
+        {/* 01 // Full-Bleed Architectural Hero Banner */}
         <section className="relative h-[58vh] min-h-[420px] max-h-[620px] w-full overflow-hidden bg-[#0A0A0A]">
           <Image
             src="/images/studio-desk.jpg"
@@ -62,39 +52,50 @@ export default function AboutUsPage() {
             className="object-cover object-center opacity-80"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/20 to-black/60" />
-          <div className="relative z-10 h-full mx-auto max-w-[1400px] px-5 md:px-10 flex items-center justify-center">
-            <h1 className="font-display font-semibold tracking-[-0.04em] text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] text-white text-center select-none">
+          <div className="relative z-10 h-full mx-auto max-w-[1400px] px-5 md:px-10 flex flex-col items-center justify-center text-center">
+            <h1 className="font-display font-semibold tracking-[-0.04em] text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] text-white select-none">
               Ruled Lines
             </h1>
+            <p className="mt-3 font-body text-xs sm:text-sm uppercase tracking-[0.2em] text-white/80">
+              Architecture &amp; Design — Lilongwe, Malawi
+            </p>
           </div>
         </section>
 
-        {/* 02 // About Split Block with Small Square Photo + 2 Pillars (Image 2 1-1) */}
+        {/* 02 // Who We Are & Our Story */}
         <section className="py-20 md:py-28 px-5 md:px-10 bg-white">
           <div className="mx-auto max-w-[1400px]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <div className="lg:col-span-4">
-                <span className="font-body text-xs font-semibold uppercase tracking-[0.16em] text-[#66645E]">
-                  About
+                <span className="font-body text-xs font-semibold uppercase tracking-[0.16em] text-[#FF4D00]">
+                  Who We Are
                 </span>
               </div>
 
               <div className="lg:col-span-8">
                 <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-semibold tracking-[-0.03em] leading-[1.16] text-[#0A0A0A] max-w-2xl">
-                  Built To Sculpt Enduring Space, Our Studio Brings Precision
-                  Architecture Into A Clearer, More Modern Form.
+                  We don&apos;t design fronts. We design wholes — interior,
+                  exterior, landscape, boundary and every detail in between.
                 </h2>
+                <p className="mt-4 text-sm sm:text-base text-[#52504B] leading-relaxed max-w-2xl">
+                  A full-service design studio built on one belief: every line
+                  drawn should mean something. We call it{" "}
+                  <strong className="text-[#0A0A0A] font-semibold">
+                    360 design
+                  </strong>
+                  , and it is the only way we know how to work.
+                </p>
 
                 <div className="mt-6">
                   <Link
                     href="/contact-us"
                     className="inline-flex items-center justify-center rounded-full bg-[#0A0A0A] px-6 py-2.5 font-body text-xs font-medium text-white hover:bg-[#FF4D00] transition-colors"
                   >
-                    Book a Consultation
+                    Let Us Design the Whole Thing
                   </Link>
                 </div>
 
-                {/* Hairline Divider + Square Photo & 2 Pillars */}
+                {/* Hairline Divider + Square Photo & Our Story / Philosophy */}
                 <div className="mt-12 pt-10 border-t border-black/10 grid grid-cols-1 sm:grid-cols-12 gap-8 items-start">
                   <div className="sm:col-span-4">
                     <div className="relative aspect-square w-36 sm:w-40 rounded-2xl overflow-hidden bg-[#F6F5F1]">
@@ -112,24 +113,27 @@ export default function AboutUsPage() {
                     <div>
                       <Compass className="h-5 w-5 text-[#FF4D00] mb-3" />
                       <h3 className="font-display text-base font-semibold text-[#0A0A0A]">
-                        Rooted In Precision
+                        Our Story
                       </h3>
                       <p className="mt-1.5 text-xs sm:text-sm text-[#52504B] leading-relaxed">
-                        Our mission is to resolve geometry, solar orientation,
-                        and structural spans in 3D BIM before a single slab is
-                        poured.
+                        Born out of frustration with design that stops at the
+                        front door—stunning facades hiding unresolved interiors
+                        and abandoned sides—we built a practice where the fence
+                        gets as much thought as the façade, and the garden talks
+                        to the building.
                       </p>
                     </div>
 
                     <div>
                       <Layers className="h-5 w-5 text-[#FF4D00] mb-3" />
                       <h3 className="font-display text-base font-semibold text-[#0A0A0A]">
-                        Built For Permanence
+                        Our Drafting Standard
                       </h3>
                       <p className="mt-1.5 text-xs sm:text-sm text-[#52504B] leading-relaxed">
-                        Our vision unites board-formed concrete, blackened
-                        steel, and warm cedar into residences that age with
-                        quiet authority.
+                        A ruled line knows exactly where it begins and exactly
+                        where it ends. That precision—that refusal to leave
+                        anything unresolved—became our philosophy, our name, and
+                        our standard.
                       </p>
                     </div>
                   </div>
@@ -139,143 +143,152 @@ export default function AboutUsPage() {
           </div>
         </section>
 
-        {/* 03 // Staggered Alabaster Bento Block (Image 2 1-1) */}
+        {/* 03 // 360 Design — Borderless Architectural Staircase Grid */}
         <section className="py-20 md:py-28 px-5 md:px-10 bg-[#F6F5F1]">
           <div className="mx-auto max-w-[1400px]">
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#0A0A0A] max-w-sm mb-12">
-              Modern Architecture Made Clear
-            </h2>
+            <div className="max-w-2xl mb-14">
+              <div className="flex items-center gap-2.5 mb-2">
+                <span className="h-[2px] w-6 bg-[#FF4D00]" />
+                <span className="font-body text-xs font-semibold uppercase tracking-[0.16em] text-[#FF4D00]">
+                  360 Design · Four Parts. One Design.
+                </span>
+              </div>
+              <h2 className="mt-2 font-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-[#0A0A0A]">
+                Designed to be seen from every angle. Built to be remembered
+                from all of them.
+              </h2>
+            </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
-              {/* Row 1: Center-aligned White Card + Photo Card */}
-              <div className="md:col-span-4 hidden md:block" />
-              <div className="md:col-span-4 rounded-2xl bg-white p-7 flex flex-col justify-between min-h-[260px] border border-black/6">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F6F5F1] text-[#FF4D00] font-display text-sm font-semibold">
-                  01
-                </div>
-                <div>
-                  <h3 className="font-display text-xl font-semibold text-[#0A0A0A]">
-                    Electronic CAD & BIM
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 items-start">
+              {[
+                {
+                  num: "01",
+                  title: "Exterior",
+                  desc: "All elevations, not just the street face—complete exterior envelopes resolved in every light and at every hour.",
+                  image: "/images/projects/area-43-5-bedroom-renders/07.webp",
+                  alt: "Complete exterior architectural envelope",
+                  stepClass: "lg:mt-0",
+                },
+                {
+                  num: "02",
+                  title: "Interior",
+                  desc: "Space planning and interior detail integrated from day one so inside and outside speak the exact same language.",
+                  image: "/images/projects/mr-nyasulu-interior-offices/06.webp",
+                  alt: "Integrated interior architecture and joinery",
+                  stepClass: "lg:mt-14",
+                },
+                {
+                  num: "03",
+                  title: "Landscape",
+                  desc: "Gardens, hardscape, and outdoor transitions designed from the very first sketch—never left as an afterthought.",
+                  image: "/images/projects/balaka-landscape-design/04.webp",
+                  alt: "Landscape and outdoor transitions",
+                  stepClass: "lg:mt-28",
+                },
+                {
+                  num: "04",
+                  title: "Boundary",
+                  desc: "Boundary walls, gates, and driveways resolved alongside the building so the whole site reads as one coherent work.",
+                  image:
+                    "/images/projects/area-43-4-bedroom-house-without-swimming-pool/04.webp",
+                  alt: "Boundary walls, gates, and driveway architecture",
+                  stepClass: "lg:mt-42",
+                },
+              ].map((pillar) => (
+                <article
+                  key={pillar.num}
+                  className={`flex flex-col ${pillar.stepClass}`}
+                >
+                  <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-white mb-5">
+                    <Image
+                      src={pillar.image}
+                      alt={pillar.alt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      quality={90}
+                      className="object-cover"
+                    />
+                  </div>
+                  <span className="font-mono-tech text-xs font-semibold text-[#FF4D00]">
+                    {pillar.num}
+                  </span>
+                  <h3 className="mt-1 font-display text-xl font-semibold text-[#0A0A0A]">
+                    {pillar.title}
                   </h3>
-                  <p className="mt-2 text-xs sm:text-sm text-[#52504B] leading-relaxed">
-                    Interactive floor plans and digital twin models let clients
-                    experience every room before construction.
+                  <p className="mt-2 text-sm text-[#52504B] leading-relaxed">
+                    {pillar.desc}
                   </p>
-                </div>
-              </div>
-
-              <div className="md:col-span-4 relative min-h-[260px] rounded-2xl overflow-hidden bg-white">
-                <Image
-                  src="/images/build-04-3d.jpg"
-                  alt="Modern timber and concrete living space"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover"
-                />
-              </div>
-
-              {/* Row 2: White Card + Photo Card + White Card */}
-              <div className="md:col-span-4 rounded-2xl bg-white p-7 flex flex-col justify-between min-h-[260px] border border-black/6">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F6F5F1] text-[#FF4D00] font-display text-sm font-semibold">
-                  02
-                </div>
-                <div>
-                  <h3 className="font-display text-xl font-semibold text-[#0A0A0A]">
-                    Structural Cantilevers
-                  </h3>
-                  <p className="mt-2 text-xs sm:text-sm text-[#52504B] leading-relaxed">
-                    In-house structural engineering enables column-free spans
-                    and crisp horizontal roof overhangs.
-                  </p>
-                </div>
-              </div>
-
-              <div className="md:col-span-4 relative min-h-[260px] rounded-2xl overflow-hidden bg-white">
-                <Image
-                  src="/images/project-01.jpg"
-                  alt="Cantilevered limestone villa"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover"
-                />
-              </div>
-
-              <div className="md:col-span-4 rounded-2xl bg-white p-7 flex flex-col justify-between min-h-[260px] border border-black/6">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F6F5F1] text-[#FF4D00] font-display text-sm font-semibold">
-                  03
-                </div>
-                <div>
-                  <h3 className="font-display text-xl font-semibold text-[#0A0A0A]">
-                    Calibrated Daylight
-                  </h3>
-                  <p className="mt-2 text-xs sm:text-sm text-[#52504B] leading-relaxed">
-                    Every courtyard and skylight is tuned to solar angles and
-                    2700K evening warmth.
-                  </p>
-                </div>
-              </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* 04 // Full-Bleed Architectural Statement Band (Image 2 1-1) */}
+        {/* 04 // Full-Bleed Architectural Statement Band */}
         <section className="relative h-[56vh] min-h-[400px] max-h-[580px] w-full overflow-hidden bg-[#0A0A0A]">
           <Image
-            src="/images/hero-house.jpg"
-            alt="Twilight architectural residence"
+            src="/images/projects/bridget-area-43-4-bedroom-house-images/03.webp"
+            alt="Ruled Lines Studio architectural residence"
             fill
             sizes="100vw"
+            quality={90}
             className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
           <div className="relative z-10 h-full mx-auto max-w-[1400px] px-5 md:px-10 pb-12 flex items-end">
-            <p className="font-display text-xl sm:text-3xl font-medium text-white max-w-xl leading-snug">
-              Built to endure for generations, our studio unites concrete,
-              steel, and light into calm living instruments.
-            </p>
+            <div className="max-w-2xl">
+              <p className="font-display text-xl sm:text-3xl font-medium text-white leading-snug">
+                One studio: not three consultants working apart. One drawing
+                set: built exactly as designed. One intent: every angle, every
+                hour of light.
+              </p>
+            </div>
           </div>
         </section>
 
-        {/* 05 // Centered Trio + Statement (Image 2 1-1) */}
+        {/* 05 // Centered Trio + Who We Work With Statement */}
         <section className="py-20 md:py-24 px-5 md:px-10 bg-white border-b border-black/8">
           <div className="mx-auto max-w-[1400px] flex flex-col items-center text-center">
-            <div className="flex items-center justify-center gap-3 mb-8">
-              <div className="relative h-28 w-20 sm:h-36 sm:w-28 rounded-2xl overflow-hidden bg-[#F6F5F1] -rotate-3 shadow-md">
+            <div className="flex items-center justify-center gap-4 mb-10">
+              <div className="relative h-36 w-28 sm:h-48 sm:w-36 rounded-2xl overflow-hidden bg-[#F6F5F1] -rotate-3 shadow-md">
                 <Image
-                  src="/images/build-01-site.jpg"
-                  alt="Foundation concrete"
+                  src="/images/projects/commercial-building-in-area-43/04.webp"
+                  alt="COMMERCIAL BUILDING IN AREA 43"
                   fill
-                  sizes="120px"
+                  sizes="(max-width: 640px) 220px, 320px"
+                  quality={90}
                   className="object-cover"
                 />
               </div>
-              <div className="relative h-32 w-24 sm:h-44 sm:w-32 rounded-2xl overflow-hidden bg-[#F6F5F1] z-10 shadow-xl border-2 border-white">
+              <div className="relative h-44 w-32 sm:h-56 sm:w-44 rounded-2xl overflow-hidden bg-[#F6F5F1] z-10 shadow-xl border-2 border-white">
                 <Image
-                  src="/images/build-05-finished.jpg"
-                  alt="Completed residence"
+                  src="/images/projects/p-and-l-kusani-chitedze-4-bedroom-house/04.webp"
+                  alt="P & L Kusani Chitedze 4 Bedroom House"
                   fill
-                  sizes="140px"
+                  sizes="(max-width: 640px) 260px, 380px"
+                  quality={90}
                   className="object-cover"
                 />
               </div>
-              <div className="relative h-28 w-20 sm:h-36 sm:w-28 rounded-2xl overflow-hidden bg-[#F6F5F1] rotate-3 shadow-md">
+              <div className="relative h-36 w-28 sm:h-48 sm:w-36 rounded-2xl overflow-hidden bg-[#F6F5F1] rotate-3 shadow-md">
                 <Image
-                  src="/images/build-03-frame.jpg"
-                  alt="Steel curtain wall"
+                  src="/images/projects/mr-nyasulu-interior-offices/05.webp"
+                  alt="Mr Nyasulu Interior Offices"
                   fill
-                  sizes="120px"
+                  sizes="(max-width: 640px) 220px, 320px"
+                  quality={90}
                   className="object-cover"
                 />
               </div>
             </div>
 
-            <h2 className="font-display text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#0A0A0A] max-w-lg">
-              We craft <CountUp end={64} suffix="+" /> bespoke residences with
-              millimeter precision
+            <h2 className="font-display text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#0A0A0A] max-w-xl">
+              Clients who are done with ordinary
             </h2>
-            <p className="mt-3 text-sm text-[#52504B] max-w-md">
-              18 years of architectural practice, 11 design awards, and 16
-              dedicated architects, engineers, and makers.
+            <p className="mt-3 text-sm text-[#52504B] max-w-lg leading-relaxed">
+              From homeowners and developers to institutions and organisations
+              across Malawi—we work with clients who want people to walk around
+              their space, not just past it.
             </p>
             <Link
               href="/projects"
@@ -286,24 +299,29 @@ export default function AboutUsPage() {
           </div>
         </section>
 
-        {/* 06 // Our Team — 4x2 8-Tile Bento Grid (1-1 Image 3 gola.io/HALSA) */}
+        {/* 06 // Our Team — "A small studio. Four people." */}
         <section className="py-20 md:py-28 px-5 md:px-10 bg-white">
           <div className="mx-auto max-w-[1400px]">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {/* Tile 1: Intro Card (Pure White with Hairline Border) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {/* Tile 1: Intro Card */}
               <div className="rounded-[20px] border border-black/10 bg-white p-7 flex flex-col justify-between min-h-[340px]">
-                <h2 className="font-display text-3xl font-semibold tracking-[-0.03em] text-[#0A0A0A]">
-                  Our
-                  <span className="block">Team</span>
-                </h2>
+                <div>
+                  <span className="font-body text-xs font-semibold uppercase tracking-[0.16em] text-[#FF4D00]">
+                    A Small Studio · Four People
+                  </span>
+                  <h2 className="mt-2 font-display text-3xl font-semibold tracking-[-0.03em] text-[#0A0A0A]">
+                    Our
+                    <span className="block">Team</span>
+                  </h2>
+                </div>
                 <p className="text-xs sm:text-sm text-[#52504B] leading-relaxed">
-                  Dedicated architects, structural engineers, and interior
-                  specialists shaping monolithic spaces with discipline and
-                  craft.
+                  One tight-knit studio in Area 47, Sector 4, Lilongwe—resolving
+                  architecture, interiors, landscape, and boundary under one
+                  roof.
                 </p>
               </div>
 
-              {/* Tiles 2–7: Portrait Cards (Clean Text over Gradient, No Glass Box) */}
+              {/* Tiles 2–5: The Four Studio Members */}
               {TEAM_MEMBERS.map((member) => (
                 <div
                   key={member.name}
@@ -313,31 +331,31 @@ export default function AboutUsPage() {
                     src={member.image}
                     alt={member.name}
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
                   <div className="absolute inset-x-5 bottom-5 text-white">
-                    <div className="font-display text-base font-semibold">
+                    <div className="font-display text-lg font-semibold">
                       {member.name}
                     </div>
-                    <div className="font-body text-xs text-white/75 mt-0.5">
+                    <div className="font-body text-xs text-white/80 mt-0.5">
                       {member.role}
                     </div>
                   </div>
                 </div>
               ))}
 
-              {/* Tile 8: Join the Team Accent Card */}
+              {/* Tile 6: Join the Team Accent Card */}
               <div className="rounded-[20px] bg-[#0A0A0A] text-white p-7 flex flex-col justify-between min-h-[340px]">
                 <div>
                   <h3 className="font-display text-2xl font-semibold tracking-[-0.02em]">
-                    Join the
-                    <span className="block text-[#FF4D00]">Team</span>
+                    Work With
+                    <span className="block text-[#FF4D00]">Ruled Lines</span>
                   </h3>
                   <p className="mt-3 text-xs sm:text-sm text-white/70 leading-relaxed">
-                    We are always looking for talented architects, BIM
-                    specialists, and structural engineers in Lilongwe, Malawi.
+                    Precision in every direction. Reach out to collaborate or
+                    join our Lilongwe studio.
                   </p>
                 </div>
 
@@ -345,12 +363,14 @@ export default function AboutUsPage() {
                   href="/contact-us"
                   className="inline-flex items-center justify-center w-full rounded-full bg-white py-2.5 font-body text-xs font-semibold text-[#0A0A0A] hover:bg-[#FF4D00] hover:text-white transition-colors"
                 >
-                  Join Now
+                  Get in Touch
                 </Link>
               </div>
             </div>
           </div>
         </section>
+        {/* 07 // FAQ Section */}
+        <AboutFaq />
       </main>
 
       <Footer />

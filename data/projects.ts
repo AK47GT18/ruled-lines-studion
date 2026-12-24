@@ -17,274 +17,424 @@ export interface ProjectDetail {
   architecturalStory: string[];
   materials: string;
   heroImage: string;
-  gallery: {
-    src: string;
-    caption: string;
-  }[];
+  gallery: { src: string; caption: string }[];
   specs: ProjectSpec[];
 }
 
 export const PROJECTS_DATA: ProjectDetail[] = [
   {
-    slug: "kuro-courtyard-pavilion",
-    code: "PROJECT №85",
-    title: "Kuro Courtyard Pavilion",
+    slug: "area-43-5-bedroom-renders",
+    code: "PROJECT №01",
+    title: "AREA 43 5 BEDROOM RENDERS",
     category: "Residential",
-    location: "Area 43, Lilongwe, Malawi",
+    location: "Area 43, Lilongwe · Malawi",
     year: "2026",
-    area: "484 m²",
-    budget: "MWK 820,000,000",
-    status: "Completed",
+    area: "540 m²",
+    budget: "MWK 680,000,000",
+    status: "Design & 3D Visualization",
     summary:
-      "A two-level cantilevered residence in Lilongwe sculpted from board-formed architectural concrete, blackened steel, and local mukwa timber around a tranquil reflecting court.",
+      "A contemporary five-bedroom family residence in Area 43 pairing deep cantilevered eaves, floor-to-ceiling glazing, and a sheltered courtyard pool deck.",
     architecturalStory: [
-      "Anchored into a quiet ridge in Area 43, Lilongwe, Kuro Courtyard Pavilion organizes daily living around a strict 1,200mm structural grid. A 6.4-meter upper volume cantilevers over the western terrace, framing Malawian sunset skies while shading the central water court.",
-      "Floor-to-ceiling low-iron glazing dissolves the boundary between the mukwa-oak living pavilion and the basalt exterior deck. Concealed 2700K indirect cove lighting illuminates the timber soffits at dusk without visible fixtures.",
+      "Designed for an expansive low-density plot in Area 43, Lilongwe, this five-bedroom residence balances bold horizontal roof planes with shaded outdoor living terraces calibrated for Malawi's highveld sun.",
+      "The ground floor organizes formal reception, double-height dining, and kitchen wings around a central entertaining courtyard, while the upper level houses private en-suite bedrooms overlooking landscaped gardens.",
     ],
-    materials: "Board-formed concrete, blackened steel & mukwa timber",
-    heroImage: "/images/hero-house.jpg",
-    gallery: [
-      {
-        src: "/images/hero-house.jpg",
-        caption: "Twilight elevation showing the cantilevered upper timber volume",
-      },
-      {
-        src: "/images/build-04-3d.jpg",
-        caption: "Open-plan living pavilion with continuous timber & stone hearth",
-      },
-      {
-        src: "/images/build-02-plan.jpg",
-        caption: "Primary spatial axes and electronic floor plan drafting",
-      },
-    ],
+    materials: "Rendered masonry, timber soffits, blackened aluminum glazing & stone cladding",
+    heroImage: "/images/projects/area-43-5-bedroom-renders/01.webp",
+    gallery: Array.from({ length: 28 }, (_, i) => {
+      const n = String(i + 1).padStart(2, "0");
+      return {
+        src: `/images/projects/area-43-5-bedroom-renders/${n}.webp`,
+        caption: `AREA 43 5 BEDROOM RENDERS — Architectural view ${n}`,
+      };
+    }),
     specs: [
-      { label: "TOTAL AREA", value: "484 m²" },
-      { label: "FLOORS", value: "2 + Roof Deck" },
-      { label: "BEDROOMS", value: "3 Suites" },
-      { label: "BATHROOMS", value: "4" },
-      { label: "CEILING HEIGHT", value: "3.4 m – 6.8 m" },
-      { label: "STRUCTURE", value: "Concrete & Blackened Steel" },
-      { label: "COMPLETION", value: "2026" },
-      { label: "ESTIMATED BUILD", value: "MWK 820M" },
+      { label: "Total Area", value: "540 m²" },
+      { label: "Floors", value: "2 Levels" },
+      { label: "Bedrooms", value: "5 En-Suite" },
+      { label: "Location", value: "Area 43, Lilongwe" },
+      { label: "Deliverables", value: "3D BIM & Full Renders" },
+      { label: "Year", value: "2026" },
     ],
   },
   {
-    slug: "limestone-pool-villa",
-    code: "PROJECT №82",
-    title: "Mangochi Lakefront Villa",
+    slug: "area-43-4-bedroom-house-without-swimming-pool",
+    code: "PROJECT №02",
+    title: "AREA 43 4 Bedroom House Without Swimming pool",
     category: "Residential",
-    location: "Mangochi, Malawi",
-    year: "2025",
-    area: "560 m²",
-    budget: "MWK 950,000,000",
-    status: "Completed",
+    location: "Area 43, Lilongwe · Malawi",
+    year: "2026",
+    area: "410 m²",
+    budget: "MWK 490,000,000",
+    status: "Design & Construction Documentation",
     summary:
-      "Crisp honed-limestone planes and deep cantilevered roof overhangs shelter an indoor-outdoor Lake Malawi residence arranged along a linear lap pool.",
+      "A four-bedroom contemporary residence in Area 43 prioritizing generous landscaped lawns, natural cross-ventilation, and crisp ruled-line geometry.",
     architecturalStory: [
-      "Designed for breezy Lake Malawi living, Mangochi Lakefront Villa pairs ultra-slim bronze-anodized sliding glass doors with a 3.8-meter deep cantilevered roof canopy that modulates afternoon solar gain.",
-      "Every room on the ground plane opens directly onto honed travertine paving that runs uninterrupted from the interior gallery out to the water edge.",
+      "Conceived for a client seeking expansive garden lawns in place of a pool court, this four-bedroom home opens its main living pavilion directly onto shaded verandas and native planting.",
+      "Full 3D BIM coordination resolved structural overhangs, rainwater harvesting channels, and solar orientation before construction documentation.",
     ],
-    materials: "Honed limestone, low-iron glass & cantilevered slab",
-    heroImage: "/images/project-01.jpg",
-    gallery: [
-      {
-        src: "/images/project-01.jpg",
-        caption: "Corner glazing pocket and cantilevered limestone roof slab",
-      },
-      {
-        src: "/images/build-05-finished.jpg",
-        caption: "South terrace overlooking the geometric lap pool",
-      },
-      {
-        src: "/images/build-04-3d.jpg",
-        caption: "Interior living core with continuous timber flooring",
-      },
-    ],
+    materials: "Smooth plaster, warm timber louvers, dark standing-seam roof & aluminum frames",
+    heroImage: "/images/projects/area-43-4-bedroom-house-without-swimming-pool/02.webp",
+    gallery: Array.from({ length: 31 }, (_, i) => i + 1)
+      .filter((idx) => idx !== 14 && idx !== 15)
+      .map((idx, order) => {
+        const n = String(idx).padStart(2, "0");
+        const label = String(order + 1).padStart(2, "0");
+        return {
+          src: `/images/projects/area-43-4-bedroom-house-without-swimming-pool/${n}.webp`,
+          caption: `AREA 43 4 Bedroom House Without Swimming pool — View ${label}`,
+        };
+      }),
     specs: [
-      { label: "TOTAL AREA", value: "560 m²" },
-      { label: "FLOORS", value: "2" },
-      { label: "BEDROOMS", value: "4 Suites" },
-      { label: "BATHROOMS", value: "5" },
-      { label: "CEILING HEIGHT", value: "3.6 m" },
-      { label: "STRUCTURE", value: "Post-Tensioned Concrete" },
-      { label: "COMPLETION", value: "2025" },
-      { label: "ESTIMATED BUILD", value: "MWK 950M" },
+      { label: "Total Area", value: "410 m²" },
+      { label: "Floors", value: "2 Levels" },
+      { label: "Bedrooms", value: "4 Bedrooms" },
+      { label: "Location", value: "Area 43, Lilongwe" },
+      { label: "Deliverables", value: "CAD, 3D BIM & Renders" },
+      { label: "Year", value: "2026" },
     ],
   },
   {
-    slug: "cedar-basalt-living-atrium",
-    code: "PROJECT №79",
-    title: "Zomba Plateau Living Atrium",
-    category: "Interior",
-    location: "Zomba, Malawi",
-    year: "2025",
-    area: "340 m²",
-    budget: "MWK 410,000,000",
-    status: "Completed",
-    summary:
-      "An interior architectural transformation on Zomba Plateau uniting warm Mulanje cedar wall paneling, a monolithic basalt hearth, and full-height pocket steel glazing.",
-    architecturalStory: [
-      "Conceived as a calm sanctuary in Zomba's cool highland mist, this interior architecture commission strips back visual noise in favor of three honest materials: Mulanje cedar, split-face basalt, and matte blackened steel.",
-      "A floating hearth anchors the central living zone while concealed perimeter air slots and recessed architectural luminaires preserve clean, unbroken ceiling planes.",
-    ],
-    materials: "Mulanje cedar, honed basalt & concealed lighting",
-    heroImage: "/images/build-04-3d.jpg",
-    gallery: [
-      {
-        src: "/images/build-04-3d.jpg",
-        caption: "Primary living atrium with basalt fireplace and cedar cladding",
-      },
-      {
-        src: "/images/studio-desk.jpg",
-        caption: "Millwork shop drawings and spatial section studies",
-      },
-      {
-        src: "/images/hero-house.jpg",
-        caption: "Exterior garden court connection",
-      },
-    ],
-    specs: [
-      { label: "TOTAL AREA", value: "340 m²" },
-      { label: "FLOORS", value: "1 + Mezzanine" },
-      { label: "BEDROOMS", value: "3" },
-      { label: "BATHROOMS", value: "3" },
-      { label: "CEILING HEIGHT", value: "3.4 m" },
-      { label: "STRUCTURE", value: "Steel & Timber Millwork" },
-      { label: "COMPLETION", value: "2025" },
-      { label: "ESTIMATED BUILD", value: "MWK 410M" },
-    ],
-  },
-  {
-    slug: "ridge-coastal-terrace",
-    code: "PROJECT №74",
-    title: "Nyika Ridge Terrace",
-    category: "Residential",
-    location: "Mzuzu, Malawi",
-    year: "2024",
-    area: "420 m²",
-    budget: "MWK 740,000,000",
-    status: "Completed",
-    summary:
-      "Stepped precast concrete volumes with glass-balustrade roof decks calibrated to capture panoramic northern Malawi highland views.",
-    architecturalStory: [
-      "Perched above the Mzuzu escarpment, Nyika Ridge Terrace steps gracefully down the natural slope in two interlocking volumes. An elevated roof terrace provides protected outdoor dining above the living pavilion.",
-      "Powder-coated aluminum frames and triple-glazed panels ensure acoustic stillness and thermal comfort year-round.",
-    ],
-    materials: "Architectural precast concrete & bronze mullions",
-    heroImage: "/images/build-05-finished.jpg",
-    gallery: [
-      {
-        src: "/images/build-05-finished.jpg",
-        caption: "Stepped upper terrace and water court",
-      },
-      {
-        src: "/images/project-01.jpg",
-        caption: "East pavilion terrace detail",
-      },
-      {
-        src: "/images/build-01-site.jpg",
-        caption: "Structural foundation and rebar grid during build",
-      },
-    ],
-    specs: [
-      { label: "TOTAL AREA", value: "420 m²" },
-      { label: "FLOORS", value: "2 + Sky Deck" },
-      { label: "BEDROOMS", value: "3 Suites" },
-      { label: "BATHROOMS", value: "3.5" },
-      { label: "CEILING HEIGHT", value: "3.2 m" },
-      { label: "STRUCTURE", value: "Precast Concrete" },
-      { label: "COMPLETION", value: "2024" },
-      { label: "ESTIMATED BUILD", value: "MWK 740M" },
-    ],
-  },
-  {
-    slug: "north-bay-glass-curtain-hall",
-    code: "PROJECT №71",
-    title: "Blantyre Civic Curtain Hall",
+    slug: "commercial-building-in-area-43",
+    code: "PROJECT №03",
+    title: "COMMERCIAL BUILDING IN AREA 43",
     category: "Pavilion",
-    location: "Blantyre, Malawi",
-    year: "2024",
+    location: "Area 43, Lilongwe · Malawi",
+    year: "2026",
     area: "1,120 m²",
     budget: "MWK 1,450,000,000",
-    status: "Completed",
+    status: "Concept & Visualization",
     summary:
-      "A rhythmic cultural and exhibition pavilion in Blantyre defined by vertical anodized solar louvers, long-span steel trusses, and a public concrete plaza.",
+      "A multi-level commercial and mixed-use building in Area 43 featuring a rhythmic brise-soleil facade, double-height retail frontage, and shaded parking forecourt.",
     architecturalStory: [
-      "Blantyre Civic Curtain Hall brings civic openness to a central commercial corner. Deep vertical louvers act as kinetic sun-breakers across the double-height facade, casting ruled shadow lines across the interior atrium throughout the day.",
-      "Exposed wide-flange diagonal bracing at the main entry signals the building's structural clarity.",
+      "Positioned along a primary arterial corridor in Area 43, this commercial commission brings disciplined structural grids and high-performance solar shading to contemporary office and retail spaces.",
+      "Deep recessed glazing and vertical louver fins cut western heat gain while establishing a crisp, recognizable street presence.",
     ],
-    materials: "Anodized aluminum louvers & structural steel frame",
-    heroImage: "/images/build-03-frame.jpg",
-    gallery: [
-      {
-        src: "/images/build-03-frame.jpg",
-        caption: "West facade vertical solar louvers and plaza forecourt",
-      },
-      {
-        src: "/images/build-01-site.jpg",
-        caption: "Foundation slab and steel column anchor prep",
-      },
-      {
-        src: "/images/build-02-plan.jpg",
-        caption: "Structural grid & bay rhythm documentation",
-      },
-    ],
+    materials: "Architectural concrete, perforated metal screens, curtain-wall glazing & composite panels",
+    heroImage: "/images/projects/commercial-building-in-area-43/02.webp",
+    gallery: Array.from({ length: 5 }, (_, i) => {
+      const n = String(i + 1).padStart(2, "0");
+      return {
+        src: `/images/projects/commercial-building-in-area-43/${n}.webp`,
+        caption: `COMMERCIAL BUILDING IN AREA 43 — Elevation & perspective ${n}`,
+      };
+    }),
     specs: [
-      { label: "TOTAL AREA", value: "1,120 m²" },
-      { label: "FLOORS", value: "2 Double-Height" },
-      { label: "SPAN", value: "14.2 m Clear Span" },
-      { label: "FACADE", value: "Unitized Curtain Wall" },
-      { label: "CEILING HEIGHT", value: "7.2 m" },
-      { label: "STRUCTURE", value: "Braced Steel Frame" },
-      { label: "COMPLETION", value: "2024" },
-      { label: "ESTIMATED BUILD", value: "MWK 1.45B" },
+      { label: "Total Area", value: "1,120 m²" },
+      { label: "Floors", value: "3 Levels" },
+      { label: "Typology", value: "Commercial & Retail" },
+      { label: "Location", value: "Area 43, Lilongwe" },
+      { label: "Structure", value: "Reinforced Concrete Frame" },
+      { label: "Year", value: "2026" },
     ],
   },
   {
-    slug: "jackson-square-drafting-loft",
-    code: "PROJECT №68",
-    title: "Area 47 Drafting Studio",
+    slug: "mr-nyasulu-interior-offices",
+    code: "PROJECT №04",
+    title: "Mr Nyasulu Interior Offices",
     category: "Interior",
-    location: "Area 47, Lilongwe, Malawi",
-    year: "2024",
-    area: "290 m²",
-    budget: "MWK 240,000,000",
-    status: "Completed",
+    location: "Lilongwe · Malawi",
+    year: "2025",
+    area: "280 m²",
+    budget: "MWK 195,000,000",
+    status: "Completed Interior Architecture",
     summary:
-      "Ruled Lines Studio's own architectural atelier in Lilongwe: a daylight-filled drafting loft built around monolithic white layout tables and acoustic plaster.",
+      "Executive office interior transformation uniting fluted timber acoustic paneling, matte blackened partitions, and 2700K indirect architectural lighting.",
     architecturalStory: [
-      "Occupying a serene corner plot in Area 47, Lilongwe, our studio loft pairs quiet white acoustic plaster surfaces with custom brushed-steel layout tables designed for reviewing physical scale models and large-format CAD sheets.",
-      "North-facing clerestory windows wash the drafting tables in glare-free daylight from morning through dusk.",
+      "Designed for focused executive workflows and client briefings, Mr Nyasulu Interior Offices strips back visual clutter in favor of warm timber joinery, glazed acoustic meeting rooms, and concealed linear illumination.",
+      "Custom reception desks and integrated storage walls were detailed to millimeter tolerances in our CAD workflow.",
     ],
-    materials: "Acoustic plaster, brushed steel & mukwa worktables",
-    heroImage: "/images/studio-desk.jpg",
-    gallery: [
-      {
-        src: "/images/studio-desk.jpg",
-        caption: "Principals reviewing elevation drawings on the main drafting table",
-      },
-      {
-        src: "/images/build-02-plan.jpg",
-        caption: "Hand-annotated architectural detail sheets",
-      },
-      {
-        src: "/images/build-04-3d.jpg",
-        caption: "Client material review lounge",
-      },
-    ],
+    materials: "Fluted hardwood veneer, acoustic glazing, terrazzo flooring & matte black steel",
+    heroImage: "/images/projects/mr-nyasulu-interior-offices/01.webp",
+    gallery: Array.from({ length: 12 }, (_, i) => {
+      const n = String(i + 1).padStart(2, "0");
+      return {
+        src: `/images/projects/mr-nyasulu-interior-offices/${n}.webp`,
+        caption: `Mr Nyasulu Interior Offices — Interior view ${n}`,
+      };
+    }),
     specs: [
-      { label: "TOTAL AREA", value: "290 m²" },
-      { label: "FLOORS", value: "1" },
-      { label: "WORKSTATIONS", value: "16" },
-      { label: "MODEL LAB", value: "Yes · CNC + Laser" },
-      { label: "CEILING HEIGHT", value: "4.1 m" },
-      { label: "STRUCTURE", value: "Timber & Steel" },
-      { label: "COMPLETION", value: "2024" },
-      { label: "ESTIMATED BUILD", value: "MWK 240M" },
+      { label: "Total Area", value: "280 m²" },
+      { label: "Zones", value: "Reception, Boardroom & Suites" },
+      { label: "Typology", value: "Executive Interior" },
+      { label: "Lighting", value: "2700K Concealed Linear" },
+      { label: "Location", value: "Lilongwe, Malawi" },
+      { label: "Year", value: "2025" },
+    ],
+  },
+  {
+    slug: "p-and-l-kusani-chitedze-4-bedroom-house",
+    code: "PROJECT №05",
+    title: "P & L Kusani Chitedze 4 Bedroom House",
+    category: "Residential",
+    location: "Chitedze, Lilongwe · Malawi",
+    year: "2026",
+    area: "390 m²",
+    budget: "MWK 420,000,000",
+    status: "Design & 3D Visualization",
+    summary:
+      "A four-bedroom contemporary residence in Chitedze organized around sheltered verandas, clean cantilevered roof slabs, and indoor-outdoor family living.",
+    architecturalStory: [
+      "Tailored for a serene semi-rural plot in Chitedze, this four-bedroom home pairs crisp white plaster volumes with natural stone accents and deep shaded terraces.",
+      "Each wing is zoned for privacy while maintaining direct visual and spatial continuity to the central garden.",
+    ],
+    materials: "Textured plaster, stacked slate cladding, dark aluminum windows & timber soffits",
+    heroImage: "/images/projects/p-and-l-kusani-chitedze-4-bedroom-house/01.webp",
+    gallery: Array.from({ length: 25 }, (_, i) => {
+      const n = String(i + 1).padStart(2, "0");
+      return {
+        src: `/images/projects/p-and-l-kusani-chitedze-4-bedroom-house/${n}.webp`,
+        caption: `P & L Kusani Chitedze 4 Bedroom House — View ${n}`,
+      };
+    }),
+    specs: [
+      { label: "Total Area", value: "390 m²" },
+      { label: "Floors", value: "1 + Split Pavilion" },
+      { label: "Bedrooms", value: "4 Bedrooms" },
+      { label: "Location", value: "Chitedze, Lilongwe" },
+      { label: "Deliverables", value: "CAD, BIM & 3D Renders" },
+      { label: "Year", value: "2026" },
+    ],
+  },
+  {
+    slug: "bridget-area-43-4-bedroom-house-images",
+    code: "PROJECT №06",
+    title: "Bridget Area 43 4 Bedroom House Images",
+    category: "Residential",
+    location: "Area 43, Lilongwe · Malawi",
+    year: "2025",
+    area: "430 m²",
+    budget: "MWK 510,000,000",
+    status: "Design & Visualization",
+    summary:
+      "A sculptural four-bedroom residence in Area 43 featuring double-height glazing, warm timber accents, and a private rear entertaining terrace.",
+    architecturalStory: [
+      "Bridget's residence in Area 43 explores crisp interlocking volumes that frame morning light into the kitchen and living spaces while shielding western facades.",
+      "Detailed exterior and interior visualizations allowed every material junction and lighting fixture to be signed off prior to site mobilization.",
+    ],
+    materials: "Monolithic render, cedar slats, charcoal roof fascia & low-iron glazing",
+    heroImage: "/images/projects/bridget-area-43-4-bedroom-house-images/01.webp",
+    gallery: Array.from({ length: 20 }, (_, i) => {
+      const n = String(i + 1).padStart(2, "0");
+      return {
+        src: `/images/projects/bridget-area-43-4-bedroom-house-images/${n}.webp`,
+        caption: `Bridget Area 43 4 Bedroom House Images — View ${n}`,
+      };
+    }),
+    specs: [
+      { label: "Total Area", value: "430 m²" },
+      { label: "Floors", value: "2 Levels" },
+      { label: "Bedrooms", value: "4 Bedrooms" },
+      { label: "Location", value: "Area 43, Lilongwe" },
+      { label: "Deliverables", value: "Full Architectural Package" },
+      { label: "Year", value: "2025" },
+    ],
+  },
+  {
+    slug: "felix-3-bedroom-house",
+    code: "PROJECT №07",
+    title: "Felix 3 Bedroom House",
+    category: "Residential",
+    location: "Lilongwe · Malawi",
+    year: "2025",
+    area: "265 m²",
+    budget: "MWK 285,000,000",
+    status: "Completed Design",
+    summary:
+      "A compact yet expressive three-bedroom residence built around efficient structural spans, sheltered entry porches, and sunlit open-plan living.",
+    architecturalStory: [
+      "Felix 3 Bedroom House proves that disciplined architectural proportion works at every scale—maximizing natural light, storage efficiency, and outdoor veranda space on a compact urban plot.",
+      "Clean structural lines reduce formwork complexity and keep construction budgets predictable.",
+    ],
+    materials: "Painted masonry, steel pergola, timber trim & porcelain tilework",
+    heroImage: "/images/projects/felix-3-bedroom-house/01.webp",
+    gallery: Array.from({ length: 17 }, (_, i) => {
+      const n = String(i + 1).padStart(2, "0");
+      return {
+        src: `/images/projects/felix-3-bedroom-house/${n}.webp`,
+        caption: `Felix 3 Bedroom House — View ${n}`,
+      };
+    }),
+    specs: [
+      { label: "Total Area", value: "265 m²" },
+      { label: "Floors", value: "1 Level" },
+      { label: "Bedrooms", value: "3 Bedrooms" },
+      { label: "Location", value: "Lilongwe, Malawi" },
+      { label: "Deliverables", value: "CAD & 3D Renders" },
+      { label: "Year", value: "2025" },
+    ],
+  },
+  {
+    slug: "3-bedroom-flats-in-nyambadwe-blantyre",
+    code: "PROJECT №08",
+    title: "3 BEDROOM FLATS IN NYAMBADWE, BLANTYRE",
+    category: "Residential",
+    location: "Nyambadwe, Blantyre · Malawi",
+    year: "2025",
+    area: "760 m²",
+    budget: "MWK 840,000,000",
+    status: "Multi-Unit Development",
+    summary:
+      "A contemporary multi-unit residential block of three-bedroom apartments in Nyambadwe, Blantyre, featuring private recessed balconies and articulated facade screens.",
+    architecturalStory: [
+      "Designed for a sloped site in Nyambadwe, Blantyre, this multi-family apartment development stacks spacious three-bedroom flats with generous cross-ventilation and private outdoor terraces.",
+      "Uniform structural bays optimize reinforced concrete construction while giving each apartment acoustic privacy and abundant daylight.",
+    ],
+    materials: "Reinforced concrete, textured render, aluminum balustrades & timber louvers",
+    heroImage: "/images/projects/3-bedroom-flats-in-nyambadwe-blantyre/01.webp",
+    gallery: Array.from({ length: 10 }, (_, i) => {
+      const n = String(i + 1).padStart(2, "0");
+      return {
+        src: `/images/projects/3-bedroom-flats-in-nyambadwe-blantyre/${n}.webp`,
+        caption: `3 BEDROOM FLATS IN NYAMBADWE, BLANTYRE — View ${n}`,
+      };
+    }),
+    specs: [
+      { label: "Total Area", value: "760 m²" },
+      { label: "Typology", value: "Multi-Unit Flats" },
+      { label: "Unit Mix", value: "3-Bedroom Apartments" },
+      { label: "Location", value: "Nyambadwe, Blantyre" },
+      { label: "Structure", value: "Reinforced Concrete" },
+      { label: "Year", value: "2025" },
+    ],
+  },
+  {
+    slug: "2-bedroom-and-1-bedroom-semi-detached-in-chileka-blantyr",
+    code: "PROJECT №09",
+    title: "2 BEDROOM AND 1 BEDROOM SEMI DETACHED IN CHILEKA, BLANTYR",
+    category: "Residential",
+    location: "Chileka, Blantyre · Malawi",
+    year: "2025",
+    area: "310 m²",
+    budget: "MWK 240,000,000",
+    status: "Design & Construction Documentation",
+    summary:
+      "A smart semi-detached housing pair combining a two-bedroom unit and a one-bedroom unit in Chileka, Blantyre, under one unified contemporary roofline.",
+    architecturalStory: [
+      "Created for rental yield and flexible family living in Chileka, Blantyre, the semi-detached pair shares a central acoustic party wall while giving each residence its own private entry court and veranda.",
+      "Clean roof geometry and repeatable window schedules keep material waste low during build.",
+    ],
+    materials: "Rendered brick, dark corrugated metal roof, steel casements & paved courts",
+    heroImage: "/images/projects/2-bedroom-and-1-bedroom-semi-detached-in-chileka-blantyr/01.webp",
+    gallery: Array.from({ length: 7 }, (_, i) => {
+      const n = String(i + 1).padStart(2, "0");
+      return {
+        src: `/images/projects/2-bedroom-and-1-bedroom-semi-detached-in-chileka-blantyr/${n}.webp`,
+        caption: `2 BEDROOM AND 1 BEDROOM SEMI DETACHED IN CHILEKA, BLANTYR — View ${n}`,
+      };
+    }),
+    specs: [
+      { label: "Total Area", value: "310 m²" },
+      { label: "Configuration", value: "2-Bed + 1-Bed Semi-Detached" },
+      { label: "Location", value: "Chileka, Blantyre" },
+      { label: "Floors", value: "1 Level" },
+      { label: "Deliverables", value: "CAD & 3D Renders" },
+      { label: "Year", value: "2025" },
+    ],
+  },
+  {
+    slug: "mwatatata-primary-school-luwinga-mzuzu",
+    code: "PROJECT №10",
+    title: "MWATATATA PRIMARY SCHOOL, LUWINGA MZUZU",
+    category: "Pavilion",
+    location: "Luwinga, Mzuzu · Malawi",
+    year: "2025",
+    area: "1,480 m²",
+    budget: "MWK 1,180,000,000",
+    status: "Institutional Masterplan",
+    summary:
+      "An educational campus masterplan in Luwinga, Mzuzu featuring naturally ventilated classroom pavilions, shaded walkways, and a central assembly courtyard.",
+    architecturalStory: [
+      "Designed for Mwatatata Primary School in Luwinga, Mzuzu, the campus breaks traditional institutional blocks into human-scaled classroom pavilions linked by covered colonnades.",
+      "High clerestory louvers and deep roof overhangs maintain comfortable classroom temperatures year-round without mechanical cooling.",
+    ],
+    materials: "Facebrick, exposed steel trusses, long-span roofing & permeable courtyard paving",
+    heroImage: "/images/projects/mwatatata-primary-school-luwinga-mzuzu/01.webp",
+    gallery: Array.from({ length: 10 }, (_, i) => {
+      const n = String(i + 1).padStart(2, "0");
+      return {
+        src: `/images/projects/mwatatata-primary-school-luwinga-mzuzu/${n}.webp`,
+        caption: `MWATATATA PRIMARY SCHOOL, LUWINGA MZUZU — Campus view ${n}`,
+      };
+    }),
+    specs: [
+      { label: "Campus Area", value: "1,480 m²" },
+      { label: "Typology", value: "Educational Campus" },
+      { label: "Location", value: "Luwinga, Mzuzu" },
+      { label: "Ventilation", value: "Passive Clerestory" },
+      { label: "Deliverables", value: "Masterplan & 3D BIM" },
+      { label: "Year", value: "2025" },
+    ],
+  },
+  {
+    slug: "balaka-landscape-design",
+    code: "PROJECT №11",
+    title: "Balaka Landscape Design",
+    category: "Pavilion",
+    location: "Balaka · Malawi",
+    year: "2025",
+    area: "2,400 m²",
+    budget: "MWK 165,000,000",
+    status: "Landscape Architecture",
+    summary:
+      "A comprehensive landscape architecture masterplan in Balaka integrating drought-tolerant native planting, shaded pergolas, stone walkways, and outdoor gathering courts.",
+    architecturalStory: [
+      "Tailored to Balaka's warm climate, this landscape commission structures exterior space with crisp hardscape axes, permeable stone terraces, and drought-resilient Malawian flora.",
+      "Timber pergolas and low architectural lighting extend usability into the evening hours.",
+    ],
+    materials: "Natural quarry stone, treated timber pergolas, gravel courts & native plantings",
+    heroImage: "/images/projects/balaka-landscape-design/01.webp",
+    gallery: Array.from({ length: 15 }, (_, i) => {
+      const n = String(i + 1).padStart(2, "0");
+      return {
+        src: `/images/projects/balaka-landscape-design/${n}.webp`,
+        caption: `Balaka Landscape Design — Landscape view ${n}`,
+      };
+    }),
+    specs: [
+      { label: "Site Area", value: "2,400 m²" },
+      { label: "Typology", value: "Landscape & Hardscaping" },
+      { label: "Location", value: "Balaka, Malawi" },
+      { label: "Features", value: "Pergolas, Courts & Planting" },
+      { label: "Deliverables", value: "Landscape Masterplan & 3D" },
+      { label: "Year", value: "2025" },
+    ],
+  },
+  {
+    slug: "illusions-final-images",
+    code: "PROJECT №12",
+    title: "ILLUSIONS FINAL IMAGES",
+    category: "Pavilion",
+    location: "Lilongwe · Malawi",
+    year: "2026",
+    area: "950 m²",
+    budget: "MWK 1,250,000,000",
+    status: "Hospitality & Spatial Visualization",
+    summary:
+      "A high-impact hospitality and entertainment venue combining dramatic architectural lighting, sculpted ceiling geometries, and bespoke lounge zones.",
+    architecturalStory: [
+      "ILLUSIONS FINAL IMAGES showcases a full spatial and interior-exterior architectural visualization package where dramatic dark planes meet warm amber and orange linear illumination.",
+      "Fifty-two high-resolution renders document every guest arrival sequence, bar counter, VIP lounge, and facade angle.",
+    ],
+    materials: "Matte black steel, architectural timber, backlit stone & acoustic wall panels",
+    heroImage: "/images/projects/illusions-final-images/01.webp",
+    gallery: Array.from({ length: 52 }, (_, i) => {
+      const n = String(i + 1).padStart(2, "0");
+      return {
+        src: `/images/projects/illusions-final-images/${n}.webp`,
+        caption: `ILLUSIONS FINAL IMAGES — Spatial view ${n}`,
+      };
+    }),
+    specs: [
+      { label: "Total Area", value: "950 m²" },
+      { label: "Typology", value: "Hospitality & Pavilion" },
+      { label: "Location", value: "Lilongwe, Malawi" },
+      { label: "Visuals", value: "52 Architectural Renders" },
+      { label: "Lighting", value: "Dynamic Linear & Cove" },
+      { label: "Year", value: "2026" },
     ],
   },
 ];
 
 export function getProjectBySlug(slug: string): ProjectDetail | undefined {
-  return PROJECTS_DATA.find((p) => p.slug === slug);
+  return PROJECTS_DATA.find((project) => project.slug === slug);
 }
