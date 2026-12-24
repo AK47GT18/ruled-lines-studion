@@ -10,38 +10,38 @@ const HERO_SLIDES = [
   {
     slug: "area-43-5-bedroom-renders",
     headline: "Architecture shaped by ruled lines and light.",
-    image: "/images/projects/area-43-5-bedroom-renders/24.webp",
-    alt: "AREA 43 5 BEDROOM RENDERS nighttime residence with warm LED architectural lighting",
-  },
-  {
-    slug: "bridget-area-43-4-bedroom-house-images",
-    headline: "We design the whole — interior, exterior, landscape, and boundary.",
-    image: "/images/projects/bridget-area-43-4-bedroom-house-images/10.webp",
-    alt: "Bridget Area 43 4 Bedroom House nighttime elevation with warm interior glow",
-  },
-  {
-    slug: "area-43-5-bedroom-renders",
-    headline: "Designed to be seen from every angle.",
-    image: "/images/projects/area-43-5-bedroom-renders/10.webp",
-    alt: "Illuminated nighttime courtyard pool deck and water features in Area 43, Lilongwe",
-  },
-  {
-    slug: "area-43-5-bedroom-renders",
-    headline: "Where the fence gets as much thought as the façade.",
-    image: "/images/projects/area-43-5-bedroom-renders/09.webp",
-    alt: "Illuminated stone boundary wall, gate, and residence at night in Lilongwe",
+    image: "/images/projects/area-43-5-bedroom-renders/01.webp",
+    alt: "AREA 43 5 BEDROOM RENDERS contemporary residence in Lilongwe, Malawi",
   },
   {
     slug: "p-and-l-kusani-chitedze-4-bedroom-house",
-    headline: "Spaces built to provoke a reaction, not pass a glance.",
+    headline: "We design the whole — interior, exterior, landscape, and boundary.",
     image: "/images/projects/p-and-l-kusani-chitedze-4-bedroom-house/01.webp",
     alt: "P & L Kusani Chitedze 4 Bedroom House indoor-outdoor timber deck and folding glass",
   },
   {
+    slug: "commercial-building-in-area-43",
+    headline: "Designed to be seen from every angle.",
+    image: "/images/projects/commercial-building-in-area-43/02.webp",
+    alt: "COMMERCIAL BUILDING IN AREA 43 geometric lattice facade in Lilongwe, Malawi",
+  },
+  {
+    slug: "bridget-area-43-4-bedroom-house-images",
+    headline: "Where the fence gets as much thought as the façade.",
+    image: "/images/projects/bridget-area-43-4-bedroom-house-images/01.webp",
+    alt: "Bridget Area 43 4 Bedroom House cantilevered upper balcony and stone column",
+  },
+  {
     slug: "illusions-final-images",
-    headline: "Precision in every direction across Malawi.",
+    headline: "Spaces built to provoke a reaction, not pass a glance.",
     image: "/images/projects/illusions-final-images/01.webp",
     alt: "ILLUSIONS FINAL IMAGES sculptural courtyard entrance and timber screen",
+  },
+  {
+    slug: "area-43-5-bedroom-renders",
+    headline: "Precision in every direction across Malawi.",
+    image: "/images/projects/area-43-5-bedroom-renders/14.webp",
+    alt: "AREA 43 5 BEDROOM RENDERS daytime corner elevation in Lilongwe, Malawi",
   },
 ];
 
@@ -62,7 +62,7 @@ export default function HeroShowcase() {
   const current = HERO_SLIDES[activeSlide];
 
   return (
-    <section className="relative h-screen min-h-[640px] w-full overflow-hidden bg-[#0A0A0A]">
+    <section className="relative h-[82vh] sm:h-[88vh] min-h-[520px] max-h-[820px] w-full overflow-hidden bg-[#0A0A0A]">
       {/* Architectural Clip-Shutter Slider (Only mounts active + previous slide for fast initial load) */}
       {HERO_SLIDES.map((slide, idx) => {
         const isCurrent = idx === activeSlide;
@@ -93,7 +93,7 @@ export default function HeroShowcase() {
       <div className="absolute inset-0 z-10 bg-gradient-to-b from-black/55 via-black/15 to-black/80 pointer-events-none" />
 
       {/* Foreground Headline — Always Visible Above Mobile Notch */}
-      <div className="absolute inset-x-0 bottom-28 sm:bottom-20 px-5 md:px-10 z-20">
+      <div className="absolute inset-x-0 bottom-32 sm:bottom-20 px-5 md:px-10 z-20">
         <div className="mx-auto max-w-[1400px]">
           <div className="max-w-3xl">
             <h1
