@@ -9,27 +9,27 @@ const REVIEWS = [
     num: "01",
     quote:
       "Ruled Lines Studio translated our Area 43 ridge plot into a calm, sunlit concrete pavilion. Walking through the 3D BIM model months before pouring concrete gave us total confidence.",
-    author: "Kondwani & Thandiwe Banda",
-    role: "Homeowners",
-    project: "AREA 43 5 BEDROOM RENDERS · Lilongwe, Malawi",
+    author: "Homeowner",
+    role: "Area 43, Lilongwe",
+    project: "5-Bedroom Residence · Area 43, Lilongwe",
     image: "/images/projects/area-43-5-bedroom-renders/04.webp",
   },
   {
     num: "02",
     quote:
       "Their precision on fluted timber joinery and concealed lighting transformed our executive suites. Every sightline feels deliberate and effortless.",
-    author: "Mr. Nyasulu",
-    role: "Managing Director",
-    project: "Mr Nyasulu Interior Offices · Lilongwe, Malawi",
+    author: "Managing Director",
+    role: "Corporate Office",
+    project: "Executive Office Interior Design · Lilongwe, Malawi",
     image: "/images/projects/mr-nyasulu-interior-offices/03.webp",
   },
   {
     num: "03",
     quote:
       "From zoning feasibility to final site inspection in Chitedze, the team operated as one unified studio. Zero change-order surprises and extraordinary craft.",
-    author: "P & L Kusani",
-    role: "Homeowners",
-    project: "P & L Kusani Chitedze 4 Bedroom House · Lilongwe, Malawi",
+    author: "Homeowner",
+    role: "Chitedze, Lilongwe",
+    project: "4-Bedroom Family Home · Chitedze, Lilongwe",
     image: "/images/projects/p-and-l-kusani-chitedze-4-bedroom-house/03.webp",
   },
 ];

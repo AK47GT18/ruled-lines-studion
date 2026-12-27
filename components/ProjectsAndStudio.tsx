@@ -9,17 +9,17 @@ import WaveText from "@/components/WaveText";
 const INTERIOR_SLIDES = [
   {
     src: "/images/projects/mr-nyasulu-interior-offices/02.webp",
-    title: "Mr Nyasulu Interior Offices",
+    title: "Executive Office Interior Design, Lilongwe",
     meta: "01 / 03 · Executive Interior Architecture",
   },
   {
     src: "/images/projects/illusions-final-images/02.webp",
-    title: "ILLUSIONS FINAL IMAGES",
+    title: "Hospitality & Lounge Spatial Design, Lilongwe",
     meta: "02 / 03 · Spatial Lighting & Joinery",
   },
   {
     src: "/images/projects/bridget-area-43-4-bedroom-house-images/02.webp",
-    title: "Bridget Area 43 4 Bedroom House Images",
+    title: "4-Bedroom Contemporary Residence, Area 43",
     meta: "03 / 03 · Residential Interior Volume",
   },
 ];
@@ -100,7 +100,7 @@ export default function ProjectsAndStudio() {
             >
               <Image
                 src="/images/projects/area-43-5-bedroom-renders/02.webp"
-                alt="AREA 43 5 BEDROOM RENDERS"
+                alt="5-Bedroom Residence, Area 43"
                 fill
                 sizes="(max-width: 1024px) 100vw, 58vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -117,7 +117,7 @@ export default function ProjectsAndStudio() {
               <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 flex items-end justify-between gap-4">
                 <div>
                   <h3 className="font-display text-2xl sm:text-3xl font-semibold text-white">
-                    AREA 43 5 BEDROOM RENDERS
+                    5-Bedroom Residence, Area 43
                   </h3>
                   <p className="mt-1 text-sm text-white/80">
                     Cantilevered eaves, courtyard deck & floor-to-ceiling glazing.
@@ -137,7 +137,7 @@ export default function ProjectsAndStudio() {
               >
                 <Image
                   src="/images/projects/mr-nyasulu-interior-offices/01.webp"
-                  alt="Mr Nyasulu Interior Offices"
+                  alt="Executive Office Interior Design, Lilongwe"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -151,7 +151,7 @@ export default function ProjectsAndStudio() {
                 <div className="absolute inset-x-0 bottom-0 p-6 flex items-end justify-between">
                   <div>
                     <h3 className="font-display text-xl font-semibold text-white">
-                      Mr Nyasulu Interior Offices
+                      Executive Office Interior Design, Lilongwe
                     </h3>
                     <p className="text-xs text-white/80 mt-0.5">
                       Fluted hardwood acoustic paneling & 2700K linear lighting
@@ -167,7 +167,7 @@ export default function ProjectsAndStudio() {
               >
                 <Image
                   src="/images/projects/3-bedroom-flats-in-nyambadwe-blantyre/01.webp"
-                  alt="3 BEDROOM FLATS IN NYAMBADWE, BLANTYRE"
+                  alt="3-Bedroom Flats, Nyambadwe"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -181,7 +181,7 @@ export default function ProjectsAndStudio() {
                 <div className="absolute inset-x-0 bottom-0 p-6 flex items-end justify-between">
                   <div>
                     <h3 className="font-display text-xl font-semibold text-white">
-                      3 BEDROOM FLATS IN NYAMBADWE, BLANTYRE
+                      3-Bedroom Flats, Nyambadwe
                     </h3>
                     <p className="text-xs text-white/80 mt-0.5">
                       Multi-unit apartments with recessed balconies

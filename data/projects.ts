@@ -25,7 +25,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
   {
     slug: "area-43-5-bedroom-renders",
     code: "PROJECT №01",
-    title: "AREA 43 5 BEDROOM RENDERS",
+    title: "5-Bedroom Residence, Area 43",
     category: "Residential",
     location: "Area 43, Lilongwe · Malawi",
     year: "2026",
@@ -44,7 +44,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
       const n = String(i + 1).padStart(2, "0");
       return {
         src: `/images/projects/area-43-5-bedroom-renders/${n}.webp`,
-        caption: `AREA 43 5 BEDROOM RENDERS — Architectural view ${n}`,
+        caption: `5-Bedroom Residence, Area 43 — Architectural view ${n}`,
       };
     }),
     specs: [
@@ -59,7 +59,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
   {
     slug: "area-43-4-bedroom-house-without-swimming-pool",
     code: "PROJECT №02",
-    title: "AREA 43 4 Bedroom House Without Swimming pool",
+    title: "4-Bedroom House, Area 43",
     category: "Residential",
     location: "Area 43, Lilongwe · Malawi",
     year: "2026",
@@ -81,7 +81,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
         const label = String(order + 1).padStart(2, "0");
         return {
           src: `/images/projects/area-43-4-bedroom-house-without-swimming-pool/${n}.webp`,
-          caption: `AREA 43 4 Bedroom House Without Swimming pool — View ${label}`,
+          caption: `4-Bedroom House, Area 43 — View ${label}`,
         };
       }),
     specs: [
@@ -96,7 +96,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
   {
     slug: "commercial-building-in-area-43",
     code: "PROJECT №03",
-    title: "COMMERCIAL BUILDING IN AREA 43",
+    title: "Proposed Commercial Building, Area 43",
     category: "Pavilion",
     location: "Area 43, Lilongwe · Malawi",
     year: "2026",
@@ -115,7 +115,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
       const n = String(i + 1).padStart(2, "0");
       return {
         src: `/images/projects/commercial-building-in-area-43/${n}.webp`,
-        caption: `COMMERCIAL BUILDING IN AREA 43 — Elevation & perspective ${n}`,
+        caption: `Proposed Commercial Building, Area 43 — Elevation & perspective ${n}`,
       };
     }),
     specs: [
@@ -130,7 +130,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
   {
     slug: "mr-nyasulu-interior-offices",
     code: "PROJECT №04",
-    title: "Mr Nyasulu Interior Offices",
+    title: "Executive Office Interior Design, Lilongwe",
     category: "Interior",
     location: "Lilongwe · Malawi",
     year: "2025",
@@ -140,7 +140,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
     summary:
       "Executive office interior transformation uniting fluted timber acoustic paneling, matte blackened partitions, and 2700K indirect architectural lighting.",
     architecturalStory: [
-      "Designed for focused executive workflows and client briefings, Mr Nyasulu Interior Offices strips back visual clutter in favor of warm timber joinery, glazed acoustic meeting rooms, and concealed linear illumination.",
+      "Designed for focused executive workflows and client briefings, this office interior design strips back visual clutter in favor of warm timber joinery, glazed acoustic meeting rooms, and concealed linear illumination.",
       "Custom reception desks and integrated storage walls were detailed to millimeter tolerances in our CAD workflow.",
     ],
     materials: "Fluted hardwood veneer, acoustic glazing, terrazzo flooring & matte black steel",
@@ -149,7 +149,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
       const n = String(i + 1).padStart(2, "0");
       return {
         src: `/images/projects/mr-nyasulu-interior-offices/${n}.webp`,
-        caption: `Mr Nyasulu Interior Offices — Interior view ${n}`,
+        caption: `Executive Office Interior Design, Lilongwe — Interior view ${n}`,
       };
     }),
     specs: [
@@ -164,7 +164,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
   {
     slug: "p-and-l-kusani-chitedze-4-bedroom-house",
     code: "PROJECT №05",
-    title: "P & L Kusani Chitedze 4 Bedroom House",
+    title: "4-Bedroom Family Home, Chitedze",
     category: "Residential",
     location: "Chitedze, Lilongwe · Malawi",
     year: "2026",
@@ -183,7 +183,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
       const n = String(i + 1).padStart(2, "0");
       return {
         src: `/images/projects/p-and-l-kusani-chitedze-4-bedroom-house/${n}.webp`,
-        caption: `P & L Kusani Chitedze 4 Bedroom House — View ${n}`,
+        caption: `4-Bedroom Family Home, Chitedze — View ${n}`,
       };
     }),
     specs: [
@@ -198,7 +198,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
   {
     slug: "bridget-area-43-4-bedroom-house-images",
     code: "PROJECT №06",
-    title: "Bridget Area 43 4 Bedroom House Images",
+    title: "4-Bedroom Contemporary Residence, Area 43",
     category: "Residential",
     location: "Area 43, Lilongwe · Malawi",
     year: "2025",
@@ -208,7 +208,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
     summary:
       "A sculptural four-bedroom residence in Area 43 featuring double-height glazing, warm timber accents, and a private rear entertaining terrace.",
     architecturalStory: [
-      "Bridget's residence in Area 43 explores crisp interlocking volumes that frame morning light into the kitchen and living spaces while shielding western facades.",
+      "This four-bedroom residence in Area 43 explores crisp interlocking volumes that frame morning light into the kitchen and living spaces while shielding western facades.",
       "Detailed exterior and interior visualizations allowed every material junction and lighting fixture to be signed off prior to site mobilization.",
     ],
     materials: "Monolithic render, cedar slats, charcoal roof fascia & low-iron glazing",
@@ -217,7 +217,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
       const n = String(i + 1).padStart(2, "0");
       return {
         src: `/images/projects/bridget-area-43-4-bedroom-house-images/${n}.webp`,
-        caption: `Bridget Area 43 4 Bedroom House Images — View ${n}`,
+        caption: `4-Bedroom Contemporary Residence, Area 43 — View ${n}`,
       };
     }),
     specs: [
@@ -232,7 +232,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
   {
     slug: "felix-3-bedroom-house",
     code: "PROJECT №07",
-    title: "Felix 3 Bedroom House",
+    title: "3-Bedroom House, Lilongwe",
     category: "Residential",
     location: "Lilongwe · Malawi",
     year: "2025",
@@ -242,7 +242,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
     summary:
       "A compact yet expressive three-bedroom residence built around efficient structural spans, sheltered entry porches, and sunlit open-plan living.",
     architecturalStory: [
-      "Felix 3 Bedroom House proves that disciplined architectural proportion works at every scale—maximizing natural light, storage efficiency, and outdoor veranda space on a compact urban plot.",
+      "This three-bedroom house proves that disciplined architectural proportion works at every scale—maximizing natural light, storage efficiency, and outdoor veranda space on a compact urban plot.",
       "Clean structural lines reduce formwork complexity and keep construction budgets predictable.",
     ],
     materials: "Painted masonry, steel pergola, timber trim & porcelain tilework",
@@ -251,7 +251,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
       const n = String(i + 1).padStart(2, "0");
       return {
         src: `/images/projects/felix-3-bedroom-house/${n}.webp`,
-        caption: `Felix 3 Bedroom House — View ${n}`,
+        caption: `3-Bedroom House, Lilongwe — View ${n}`,
       };
     }),
     specs: [
@@ -266,7 +266,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
   {
     slug: "3-bedroom-flats-in-nyambadwe-blantyre",
     code: "PROJECT №08",
-    title: "3 BEDROOM FLATS IN NYAMBADWE, BLANTYRE",
+    title: "3-Bedroom Flats, Nyambadwe",
     category: "Residential",
     location: "Nyambadwe, Blantyre · Malawi",
     year: "2025",
@@ -285,7 +285,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
       const n = String(i + 1).padStart(2, "0");
       return {
         src: `/images/projects/3-bedroom-flats-in-nyambadwe-blantyre/${n}.webp`,
-        caption: `3 BEDROOM FLATS IN NYAMBADWE, BLANTYRE — View ${n}`,
+        caption: `3-Bedroom Flats, Nyambadwe — View ${n}`,
       };
     }),
     specs: [
@@ -300,7 +300,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
   {
     slug: "2-bedroom-and-1-bedroom-semi-detached-in-chileka-blantyr",
     code: "PROJECT №09",
-    title: "2 BEDROOM AND 1 BEDROOM SEMI DETACHED IN CHILEKA, BLANTYR",
+    title: "2- & 1-Bedroom Semi-Detached Homes, Chileka",
     category: "Residential",
     location: "Chileka, Blantyre · Malawi",
     year: "2025",
@@ -319,7 +319,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
       const n = String(i + 1).padStart(2, "0");
       return {
         src: `/images/projects/2-bedroom-and-1-bedroom-semi-detached-in-chileka-blantyr/${n}.webp`,
-        caption: `2 BEDROOM AND 1 BEDROOM SEMI DETACHED IN CHILEKA, BLANTYR — View ${n}`,
+        caption: `2- & 1-Bedroom Semi-Detached Homes, Chileka — View ${n}`,
       };
     }),
     specs: [
@@ -334,7 +334,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
   {
     slug: "mwatatata-primary-school-luwinga-mzuzu",
     code: "PROJECT №10",
-    title: "MWATATATA PRIMARY SCHOOL, LUWINGA MZUZU",
+    title: "Mwatatata Primary School, Luwinga",
     category: "Pavilion",
     location: "Luwinga, Mzuzu · Malawi",
     year: "2025",
@@ -353,7 +353,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
       const n = String(i + 1).padStart(2, "0");
       return {
         src: `/images/projects/mwatatata-primary-school-luwinga-mzuzu/${n}.webp`,
-        caption: `MWATATATA PRIMARY SCHOOL, LUWINGA MZUZU — Campus view ${n}`,
+        caption: `Mwatatata Primary School, Luwinga — Campus view ${n}`,
       };
     }),
     specs: [
@@ -368,7 +368,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
   {
     slug: "balaka-landscape-design",
     code: "PROJECT №11",
-    title: "Balaka Landscape Design",
+    title: "Landscape Architecture Masterplan, Balaka",
     category: "Pavilion",
     location: "Balaka · Malawi",
     year: "2025",
@@ -387,7 +387,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
       const n = String(i + 1).padStart(2, "0");
       return {
         src: `/images/projects/balaka-landscape-design/${n}.webp`,
-        caption: `Balaka Landscape Design — Landscape view ${n}`,
+        caption: `Landscape Architecture Masterplan, Balaka — Landscape view ${n}`,
       };
     }),
     specs: [
@@ -402,7 +402,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
   {
     slug: "illusions-final-images",
     code: "PROJECT №12",
-    title: "ILLUSIONS FINAL IMAGES",
+    title: "Hospitality & Lounge Spatial Design, Lilongwe",
     category: "Pavilion",
     location: "Lilongwe · Malawi",
     year: "2026",
@@ -412,7 +412,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
     summary:
       "A high-impact hospitality and entertainment venue combining dramatic architectural lighting, sculpted ceiling geometries, and bespoke lounge zones.",
     architecturalStory: [
-      "ILLUSIONS FINAL IMAGES showcases a full spatial and interior-exterior architectural visualization package where dramatic dark planes meet warm amber and orange linear illumination.",
+      "This hospitality and lounge spatial design presents a full interior-exterior architectural visualization package where dramatic dark planes meet warm amber and orange linear illumination.",
       "Fifty-two high-resolution renders document every guest arrival sequence, bar counter, VIP lounge, and facade angle.",
     ],
     materials: "Matte black steel, architectural timber, backlit stone & acoustic wall panels",
@@ -421,7 +421,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
       const n = String(i + 1).padStart(2, "0");
       return {
         src: `/images/projects/illusions-final-images/${n}.webp`,
-        caption: `ILLUSIONS FINAL IMAGES — Spatial view ${n}`,
+        caption: `Hospitality & Lounge Spatial Design, Lilongwe — Spatial view ${n}`,
       };
     }),
     specs: [

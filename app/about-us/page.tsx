@@ -255,7 +255,7 @@ export default function AboutUsPage() {
               <div className="relative h-36 w-28 sm:h-48 sm:w-36 rounded-2xl overflow-hidden bg-[#F6F5F1] -rotate-3 shadow-md">
                 <Image
                   src="/images/projects/commercial-building-in-area-43/04.webp"
-                  alt="COMMERCIAL BUILDING IN AREA 43"
+                  alt="Proposed Commercial Building, Area 43"
                   fill
                   sizes="(max-width: 640px) 220px, 320px"
                   quality={90}
@@ -265,7 +265,7 @@ export default function AboutUsPage() {
               <div className="relative h-44 w-32 sm:h-56 sm:w-44 rounded-2xl overflow-hidden bg-[#F6F5F1] z-10 shadow-xl border-2 border-white">
                 <Image
                   src="/images/projects/p-and-l-kusani-chitedze-4-bedroom-house/04.webp"
-                  alt="P & L Kusani Chitedze 4 Bedroom House"
+                  alt="4-Bedroom Family Home, Chitedze"
                   fill
                   sizes="(max-width: 640px) 260px, 380px"
                   quality={90}
@@ -275,7 +275,7 @@ export default function AboutUsPage() {
               <div className="relative h-36 w-28 sm:h-48 sm:w-36 rounded-2xl overflow-hidden bg-[#F6F5F1] rotate-3 shadow-md">
                 <Image
                   src="/images/projects/mr-nyasulu-interior-offices/05.webp"
-                  alt="Mr Nyasulu Interior Offices"
+                  alt="Executive Office Interior Design, Lilongwe"
                   fill
                   sizes="(max-width: 640px) 220px, 320px"
                   quality={90}

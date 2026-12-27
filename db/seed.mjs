@@ -12,6 +12,24 @@ const escMy = (val) =>
     .replace(/\\/g, "\\\\")
     .replace(/'/g, "''");
 
+const TITLE_MAP = {
+  "area-43-5-bedroom-renders": "5-Bedroom Residence, Area 43",
+  "area-43-4-bedroom-house-without-swimming-pool": "4-Bedroom House, Area 43",
+  "commercial-building-in-area-43": "Proposed Commercial Building, Area 43",
+  "mr-nyasulu-interior-offices": "Executive Office Interior Design, Lilongwe",
+  "p-and-l-kusani-chitedze-4-bedroom-house": "4-Bedroom Family Home, Chitedze",
+  "bridget-area-43-4-bedroom-house-images":
+    "4-Bedroom Contemporary Residence, Area 43",
+  "felix-3-bedroom-house": "3-Bedroom House, Lilongwe",
+  "3-bedroom-flats-in-nyambadwe-blantyre": "3-Bedroom Flats, Nyambadwe",
+  "2-bedroom-and-1-bedroom-semi-detached-in-chileka-blantyr":
+    "2- & 1-Bedroom Semi-Detached Homes, Chileka",
+  "mwatatata-primary-school-luwinga-mzuzu":
+    "Mwatatata Primary School, Luwinga",
+  "balaka-landscape-design": "Landscape Architecture Masterplan, Balaka",
+  "illusions-final-images": "Hospitality & Lounge Spatial Design, Lilongwe",
+};
+
 const inferCategory = (name) => {
   const upper = name.toUpperCase();
   if (upper.includes("INTERIOR") || upper.includes("OFFICE")) return "Interior";
@@ -144,7 +162,7 @@ let totalGalleryCount = 0;
 
 rawManifest.forEach((item, idx) => {
   const projId = detUuid(`project:${item.slug}`);
-  const title = item.folderName.trim();
+  const title = TITLE_MAP[item.slug] || item.folderName.trim();
   const category = inferCategory(title);
   const location = inferLocation(title);
   const hero = item.images[0] || "";
@@ -205,7 +223,7 @@ const myLines = [
 myLines.push("-- Projects & Gallery Images");
 rawManifest.forEach((item, idx) => {
   const projId = detUuid(`project:${item.slug}`);
-  const title = item.folderName.trim();
+  const title = TITLE_MAP[item.slug] || item.folderName.trim();
   const category = inferCategory(title);
   const location = inferLocation(title);
   const hero = item.images[0] || "";
