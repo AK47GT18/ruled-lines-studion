@@ -245,8 +245,8 @@ export default function ThreePavilion() {
       // Because the Archicad GLB includes a ~50m site/plot around the ~25m house,
       // frame tighter so the actual building fills the viewport dramatically.
       baseDist = Math.max(
-        horizSpan * (window.innerWidth < 768 ? 0.72 : 0.50),
-        scaledSize.y * 1.9
+        horizSpan * (window.innerWidth < 768 ? 0.92 : 0.68),
+        scaledSize.y * 2.0
       );
 
       const { pos, target } = computePresetPose("iso");
