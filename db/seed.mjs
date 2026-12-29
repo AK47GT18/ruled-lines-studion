@@ -28,6 +28,7 @@ const TITLE_MAP = {
     "Mwatatata Primary School, Luwinga",
   "balaka-landscape-design": "Landscape Architecture Masterplan, Balaka",
   "illusions-final-images": "Hospitality & Lounge Spatial Design, Lilongwe",
+  "3-bedroom-house-design-nalikule": "3-Bedroom House, Nalikule",
 };
 
 const inferCategory = (name) => {
@@ -52,6 +53,7 @@ const inferLocation = (name) => {
     return "Luwinga, Mzuzu · Malawi";
   }
   if (upper.includes("BALAKA")) return "Balaka · Malawi";
+  if (upper.includes("NALIKULE")) return "Nalikule, Lilongwe · Malawi";
   if (upper.includes("CHITEDZE")) return "Chitedze, Lilongwe · Malawi";
   if (upper.includes("AREA 43")) return "Area 43, Lilongwe · Malawi";
   return "Lilongwe · Malawi";

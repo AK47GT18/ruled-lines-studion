@@ -744,6 +744,55 @@ INSERT INTO project_gallery_images (id, project_id, src, caption, sort_order)
 VALUES ('88be43e2-c3a7-4bdb-aad4-5bccf4bd8244', '530240f1-ca79-4280-aea3-e2042cd82753', '/images/projects/p-and-l-kusani-chitedze-4-bedroom-house/25.webp', '4-Bedroom Family Home, Chitedze — View 25', 25)
 ON CONFLICT (id) DO NOTHING;
 
+INSERT INTO projects (id, slug, code, title, category, location, year, area, status, summary, architectural_story, materials, hero_image, specs, sort_order, is_featured)
+VALUES ('8f5bb126-0120-4a19-abfc-6fc9f22f38c5', '3-bedroom-house-design-nalikule', '', '3-Bedroom House, Nalikule', 'Residential', 'Nalikule, Lilongwe · Malawi', '2026', 'TBD', 'Published', '360 design project in Nalikule, Lilongwe · Malawi — 3-Bedroom House, Nalikule.', '[]'::jsonb, '', '/images/projects/3-bedroom-house-design-nalikule/01.webp', '[]'::jsonb, 13, FALSE)
+ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, hero_image = EXCLUDED.hero_image, updated_at = NOW();
+INSERT INTO project_gallery_images (id, project_id, src, caption, sort_order)
+VALUES ('501235bf-7b03-40d7-ad37-fc31cb3f161b', '8f5bb126-0120-4a19-abfc-6fc9f22f38c5', '/images/projects/3-bedroom-house-design-nalikule/01.webp', '3-Bedroom House, Nalikule — View 01', 1)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO project_gallery_images (id, project_id, src, caption, sort_order)
+VALUES ('ffc4578a-918e-45ed-a0e8-d3d074a5d778', '8f5bb126-0120-4a19-abfc-6fc9f22f38c5', '/images/projects/3-bedroom-house-design-nalikule/02.webp', '3-Bedroom House, Nalikule — View 02', 2)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO project_gallery_images (id, project_id, src, caption, sort_order)
+VALUES ('51ba28bc-3dfc-44c6-a257-869a47c4df89', '8f5bb126-0120-4a19-abfc-6fc9f22f38c5', '/images/projects/3-bedroom-house-design-nalikule/03.webp', '3-Bedroom House, Nalikule — View 03', 3)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO project_gallery_images (id, project_id, src, caption, sort_order)
+VALUES ('039e7a16-a958-4478-ae29-2b8e311ec41a', '8f5bb126-0120-4a19-abfc-6fc9f22f38c5', '/images/projects/3-bedroom-house-design-nalikule/04.webp', '3-Bedroom House, Nalikule — View 04', 4)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO project_gallery_images (id, project_id, src, caption, sort_order)
+VALUES ('f11ba993-3a6b-4cc9-ae1f-445f7c13c164', '8f5bb126-0120-4a19-abfc-6fc9f22f38c5', '/images/projects/3-bedroom-house-design-nalikule/05.webp', '3-Bedroom House, Nalikule — View 05', 5)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO project_gallery_images (id, project_id, src, caption, sort_order)
+VALUES ('5c86911f-d817-4e28-ad80-5723eefd2b57', '8f5bb126-0120-4a19-abfc-6fc9f22f38c5', '/images/projects/3-bedroom-house-design-nalikule/06.webp', '3-Bedroom House, Nalikule — View 06', 6)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO project_gallery_images (id, project_id, src, caption, sort_order)
+VALUES ('f5fa9e74-e792-403a-a441-15216124f5f7', '8f5bb126-0120-4a19-abfc-6fc9f22f38c5', '/images/projects/3-bedroom-house-design-nalikule/07.webp', '3-Bedroom House, Nalikule — View 07', 7)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO project_gallery_images (id, project_id, src, caption, sort_order)
+VALUES ('b00ada37-c1e6-49a5-a76e-c268ee93d10a', '8f5bb126-0120-4a19-abfc-6fc9f22f38c5', '/images/projects/3-bedroom-house-design-nalikule/08.webp', '3-Bedroom House, Nalikule — View 08', 8)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO project_gallery_images (id, project_id, src, caption, sort_order)
+VALUES ('d8811da1-08d0-4e61-a6b2-51fdbd6b34cc', '8f5bb126-0120-4a19-abfc-6fc9f22f38c5', '/images/projects/3-bedroom-house-design-nalikule/09.webp', '3-Bedroom House, Nalikule — View 09', 9)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO project_gallery_images (id, project_id, src, caption, sort_order)
+VALUES ('07b97325-cd89-4bbd-a370-8acc5b1fc8ca', '8f5bb126-0120-4a19-abfc-6fc9f22f38c5', '/images/projects/3-bedroom-house-design-nalikule/10.webp', '3-Bedroom House, Nalikule — View 10', 10)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO project_gallery_images (id, project_id, src, caption, sort_order)
+VALUES ('b79f3bb2-dcc6-4d18-ae73-cf083b59ac0c', '8f5bb126-0120-4a19-abfc-6fc9f22f38c5', '/images/projects/3-bedroom-house-design-nalikule/11.webp', '3-Bedroom House, Nalikule — View 11', 11)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO project_gallery_images (id, project_id, src, caption, sort_order)
+VALUES ('47eac715-b904-4dbd-aea0-96abb09be7aa', '8f5bb126-0120-4a19-abfc-6fc9f22f38c5', '/images/projects/3-bedroom-house-design-nalikule/12.webp', '3-Bedroom House, Nalikule — View 12', 12)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO project_gallery_images (id, project_id, src, caption, sort_order)
+VALUES ('0bbda943-5d1d-4004-a96a-802b79d4cbc1', '8f5bb126-0120-4a19-abfc-6fc9f22f38c5', '/images/projects/3-bedroom-house-design-nalikule/13.webp', '3-Bedroom House, Nalikule — View 13', 13)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO project_gallery_images (id, project_id, src, caption, sort_order)
+VALUES ('ff63cb7c-c9e6-4fa5-afbf-693023ea4d91', '8f5bb126-0120-4a19-abfc-6fc9f22f38c5', '/images/projects/3-bedroom-house-design-nalikule/14.webp', '3-Bedroom House, Nalikule — View 14', 14)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO project_gallery_images (id, project_id, src, caption, sort_order)
+VALUES ('0a97e05a-60a1-4cde-aeaf-3483280b31ef', '8f5bb126-0120-4a19-abfc-6fc9f22f38c5', '/images/projects/3-bedroom-house-design-nalikule/15.webp', '3-Bedroom House, Nalikule — View 15', 15)
+ON CONFLICT (id) DO NOTHING;
+
 -- Services
 INSERT INTO services (id, num, title, tagline, description, deliverables, image, sort_order)
 VALUES ('91d14397-cf58-43bb-a68a-c363f9eaafe5', '01', 'Architectural Design', 'Residential, Commercial & Institutional', 'We design complete exterior envelopes—all elevations, not just the street face. Every building is resolved to provoke a reaction from every angle.', '["Residential, Commercial & Institutional","All-Elevation Exterior Envelopes","Design Consulting & Concept Development"]'::jsonb, '/images/projects/area-43-5-bedroom-renders/05.webp', 1)

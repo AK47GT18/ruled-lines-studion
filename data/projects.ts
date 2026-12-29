@@ -433,6 +433,41 @@ export const PROJECTS_DATA: ProjectDetail[] = [
       { label: "Year", value: "2026" },
     ],
   },
+  {
+    slug: "3-bedroom-house-design-nalikule",
+    code: "PROJECT №13",
+    title: "3-Bedroom House, Nalikule",
+    category: "Residential",
+    location: "Nalikule, Lilongwe · Malawi",
+    year: "2026",
+    area: "240 m²",
+    budget: "MWK 275,000,000",
+    status: "Design & 3D Visualization",
+    summary:
+      "A crisp three-bedroom contemporary residence in Nalikule pairing warm facebrick piers, white geometric framing bands, charcoal fascias, and full-height glazing around a sheltered entry veranda.",
+    architecturalStory: [
+      "Designed for a quiet residential plot in Nalikule, Lilongwe, this three-bedroom home resolves all four elevations with strong horizontal ruled lines, stepped relief wall panels, and warm terracotta brick accents.",
+      "Fifteen daytime and twilight renders document the full 360° envelope—including cantilevered porch steps, perimeter landscaping, boundary wall integration, and warm indirect LED step and parapet lighting at night.",
+    ],
+    materials: "Smooth render, facebrick piers, charcoal fascia bands, black aluminum glazing & tiled veranda steps",
+    heroImage: "/images/projects/3-bedroom-house-design-nalikule/01.webp",
+    gallery: Array.from({ length: 15 }, (_, i) => {
+      const n = String(i + 1).padStart(2, "0");
+      const timeLabel = i >= 10 ? "Night view" : "Architectural view";
+      return {
+        src: `/images/projects/3-bedroom-house-design-nalikule/${n}.webp`,
+        caption: `3-Bedroom House, Nalikule — ${timeLabel} ${n}`,
+      };
+    }),
+    specs: [
+      { label: "Total Area", value: "240 m²" },
+      { label: "Floors", value: "1 Level" },
+      { label: "Bedrooms", value: "3 Bedrooms" },
+      { label: "Location", value: "Nalikule, Lilongwe" },
+      { label: "Visuals", value: "15 Day & Night Renders" },
+      { label: "Year", value: "2026" },
+    ],
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectDetail | undefined {

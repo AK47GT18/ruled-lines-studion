@@ -80,6 +80,7 @@ const ASSET_PICKER = [
   "/images/projects/mwatatata-primary-school-luwinga-mzuzu/01.webp",
   "/images/projects/balaka-landscape-design/01.webp",
   "/images/projects/illusions-final-images/01.webp",
+  "/images/projects/3-bedroom-house-design-nalikule/01.webp",
   "/images/hero-house.jpg",
   "/images/project-01.jpg",
   "/images/build-01-site.jpg",

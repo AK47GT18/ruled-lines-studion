@@ -9,9 +9,7 @@ import Footer from "@/components/Footer";
 
 const ThreePavilion = dynamic(() => import("@/components/ThreePavilion"), {
   loading: () => (
-    <section className="py-20 md:py-28 px-5 md:px-10 bg-white border-t border-black/8">
-      <div className="mx-auto max-w-[1400px] h-[500px] rounded-[24px] bg-[#F6F5F1] animate-pulse" />
-    </section>
+    <section className="w-full h-[68vh] min-h-[500px] sm:h-[78vh] sm:min-h-[620px] max-h-[880px] bg-[#ECEAE4] border-y border-black/10 animate-pulse" />
   ),
 });
 
