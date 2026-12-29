@@ -201,17 +201,17 @@ export default function ThreePavilion() {
       let pos: THREE.Vector3;
 
       if (preset === "front") {
-        pos = new THREE.Vector3(0, modelCenterY + baseDist * 0.14, baseDist * 0.88);
+        pos = new THREE.Vector3(0, modelCenterY + baseDist * 0.16, baseDist * 0.92);
       } else if (preset === "side") {
-        pos = new THREE.Vector3(baseDist * 0.9, modelCenterY + baseDist * 0.16, 0);
+        pos = new THREE.Vector3(baseDist * 0.94, modelCenterY + baseDist * 0.18, 0);
       } else if (preset === "aerial") {
-        pos = new THREE.Vector3(baseDist * 0.56, baseDist * 0.78, baseDist * 0.56);
+        pos = new THREE.Vector3(baseDist * 0.58, baseDist * 0.85, baseDist * 0.58);
       } else {
-        // Closer hero 3/4 view so the house fills the edge-to-edge canvas
+        // Close, prominent 3/4 view framing the actual house (ignoring outer 50m plot margin)
         pos = new THREE.Vector3(
-          baseDist * 0.62,
-          modelCenterY + baseDist * 0.28,
-          baseDist * 0.62
+          baseDist * 0.64,
+          modelCenterY + baseDist * 0.30,
+          baseDist * 0.64
         );
       }
       return { pos, target };
@@ -240,19 +240,20 @@ export default function ThreePavilion() {
         -scaledCenter.z
       );
 
-      modelCenterY = scaledSize.y * 0.42;
+      modelCenterY = scaledSize.y * 0.45;
       const horizSpan = Math.max(scaledSize.x, scaledSize.z);
-      // Tighter framing multiplier so the house sits much closer on initial load
+      // Because the Archicad GLB includes a ~50m site/plot around the ~25m house,
+      // frame tighter so the actual building fills the viewport dramatically.
       baseDist = Math.max(
-        horizSpan * (window.innerWidth < 768 ? 1.18 : 0.88),
-        scaledSize.y * 2.1
+        horizSpan * (window.innerWidth < 768 ? 0.72 : 0.50),
+        scaledSize.y * 1.9
       );
 
       const { pos, target } = computePresetPose("iso");
       camera.position.copy(pos);
       controls.target.copy(target);
-      controls.minDistance = baseDist * 0.32;
-      controls.maxDistance = baseDist * 2.3;
+      controls.minDistance = baseDist * 0.28;
+      controls.maxDistance = baseDist * 2.8;
       controls.update();
     };
 
