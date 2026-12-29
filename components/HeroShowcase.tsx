@@ -68,7 +68,7 @@ export default function HeroShowcase() {
   const current = HERO_SLIDES[activeSlide];
 
   return (
-    <section className="relative h-[100svh] min-h-[680px] sm:h-[98svh] sm:min-h-[600px] w-full overflow-hidden bg-[#0A0A0A]">
+    <section className="relative h-[100svh] min-h-[680px] sm:h-[100svh] sm:min-h-[660px] w-full overflow-hidden bg-[#0A0A0A]">
       {/* Full-Bleed Image Viewport on Both Mobile & Desktop */}
       <div className="absolute inset-0">
         {HERO_SLIDES.map((slide, idx) => {
