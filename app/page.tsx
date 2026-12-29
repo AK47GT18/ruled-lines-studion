@@ -16,6 +16,12 @@ const ThreePavilion = dynamic(() => import("@/components/ThreePavilion"), {
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-white text-[#0A0A0A]">
+      <link
+        rel="preload"
+        href="/models/residence-study.glb"
+        as="fetch"
+        crossOrigin="anonymous"
+      />
       <Navbar />
 
       <main>

@@ -68,7 +68,7 @@ export default function HeroShowcase() {
   const current = HERO_SLIDES[activeSlide];
 
   return (
-    <section className="relative h-[100svh] min-h-[680px] sm:h-screen sm:min-h-[720px] w-full overflow-hidden bg-[#0A0A0A]">
+    <section className="relative h-[100svh] min-h-[680px] sm:h-[94svh] sm:min-h-[560px] w-full overflow-hidden bg-[#0A0A0A]">
       {/* Full-Bleed Image Viewport on Both Mobile & Desktop */}
       <div className="absolute inset-0">
         {HERO_SLIDES.map((slide, idx) => {
@@ -112,7 +112,7 @@ export default function HeroShowcase() {
       </div>
 
       {/* Foreground Headline — Positioned Cleanly Above Bottom-Center Notch */}
-      <div className="absolute inset-x-0 bottom-24 sm:bottom-20 px-5 md:px-10 z-20">
+      <div className="absolute inset-x-0 bottom-24 sm:bottom-28 px-5 md:px-10 z-20">
         <div className="mx-auto max-w-[1400px]">
           <div className="max-w-3xl">
             <h1
@@ -126,7 +126,7 @@ export default function HeroShowcase() {
       </div>
 
       {/* Bottom-Center Architectural Notch Cutout (Mobile & Desktop) */}
-      <div className="flex absolute bottom-0 left-1/2 -translate-x-1/2 z-30 bg-white rounded-t-[24px] px-4 pt-3 pb-1.5 items-center gap-2 shadow-[0_-8px_24px_rgba(0,0,0,0.08)]">
+      <div className="flex absolute bottom-0 left-1/2 -translate-x-1/2 z-30 bg-white rounded-t-[24px] px-4 pt-3 pb-1.5 sm:px-5 sm:pt-3 sm:pb-2.5 items-center gap-2 shadow-[0_-8px_24px_rgba(0,0,0,0.08)]">
         <a
           href="#process"
           className="group inline-flex items-center gap-2 rounded-full bg-[#FF4D00] px-5 py-2 font-body text-xs font-medium text-white hover:bg-[#E04400] transition-colors active:scale-95 whitespace-nowrap"

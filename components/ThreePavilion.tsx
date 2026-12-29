@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 
 const MODEL_PATH = "/models/residence-study.glb";
-const MODEL_SIZE_FALLBACK_BYTES = 9840000;
+const MODEL_SIZE_FALLBACK_BYTES = 6740000;
 const FULL_ROTATION_SECONDS = 38;
 
 type ViewPreset = "iso" | "front" | "side" | "aerial";
@@ -38,6 +38,8 @@ export default function ThreePavilion() {
 
   const autoRotateRef = useRef<boolean>(autoRotate);
   const isVisibleRef = useRef<boolean>(true);
+  const controlsRef = useRef<OrbitControls | null>(null);
+  const domElementRef = useRef<HTMLCanvasElement | null>(null);
   const actionsRef = useRef<{
     zoomIn: () => void;
     zoomOut: () => void;
@@ -49,6 +51,22 @@ export default function ThreePavilion() {
   useEffect(() => {
     autoRotateRef.current = autoRotate;
   }, [autoRotate]);
+
+  // Keep mobile vertical page scrolling completely free until user taps "Tap to Orbit"
+  useEffect(() => {
+    const controls = controlsRef.current;
+    const dom = domElementRef.current;
+    if (!controls || !dom) return;
+
+    const isTouchMobile = window.innerWidth < 768;
+    if (isTouchMobile) {
+      controls.enabled = touchOrbitEnabled;
+      dom.style.touchAction = touchOrbitEnabled ? "none" : "pan-y";
+    } else {
+      controls.enabled = true;
+      dom.style.touchAction = "pan-y";
+    }
+  }, [touchOrbitEnabled, isLoaded]);
 
   useEffect(() => {
     const onFsChange = () => {
@@ -161,6 +179,11 @@ export default function ThreePavilion() {
     controls.enableZoom = false;
     controls.minPolarAngle = 0.18;
     controls.maxPolarAngle = Math.PI / 2 - 0.04;
+    // Override OrbitControls' default inline `touch-action: none` so users can scroll over the 3D render
+    controls.enabled = !isMobile;
+    renderer.domElement.style.touchAction = "pan-y";
+    controlsRef.current = controls;
+    domElementRef.current = renderer.domElement;
 
     const modelPivot = new THREE.Group();
     scene.add(modelPivot);
@@ -350,6 +373,13 @@ export default function ThreePavilion() {
       camera.updateProjectionMatrix();
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1.5 : 2));
       renderer.setSize(w, h);
+      if (mobile) {
+        controls.enabled = false;
+        renderer.domElement.style.touchAction = "pan-y";
+      } else {
+        controls.enabled = true;
+        renderer.domElement.style.touchAction = "pan-y";
+      }
     };
     window.addEventListener("resize", onResize);
 
@@ -414,6 +444,8 @@ export default function ThreePavilion() {
       controls.removeEventListener("start", onStartInteract);
       controls.removeEventListener("end", onEndInteract);
       controls.dispose();
+      controlsRef.current = null;
+      domElementRef.current = null;
       dracoLoader.dispose();
 
       if (loadedRoot) {
